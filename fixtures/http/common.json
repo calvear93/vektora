@@ -1,0 +1,171 @@
+{
+	"requests": [
+		{
+			"id": "",
+			"name": "Takes all of it",
+			"line": 10,
+			"method": "GET",
+			"url": "https://api.example.com/a",
+			"headers": [],
+			"body": null,
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "",
+			"timeoutMs": null,
+			"follow": false
+		},
+		{
+			"id": "",
+			"name": "Its own header, and its own way to say who it is",
+			"line": 14,
+			"method": "GET",
+			"url": "https://api.example.com/b",
+			"headers": [["x-tenant", "south"]],
+			"body": null,
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "",
+			"timeoutMs": null,
+			"follow": false,
+			"auth": {
+				"kind": "basic",
+				"user": "{{ user }}",
+				"password": "{{secret:PASSWORD}} and more"
+			}
+		},
+		{
+			"id": "",
+			"name": "None of it",
+			"line": 22,
+			"method": "GET",
+			"url": "https://api.example.com/c",
+			"headers": [],
+			"body": null,
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "",
+			"timeoutMs": null,
+			"follow": false,
+			"auth": {
+				"kind": "none"
+			},
+			"without": ["Accept", "X-Trace", "X-Tenant"],
+			"noCookies": true
+		},
+		{
+			"id": "",
+			"name": "Digest",
+			"line": 26,
+			"method": "GET",
+			"url": "https://api.example.com/d",
+			"headers": [],
+			"body": null,
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "",
+			"timeoutMs": null,
+			"follow": false,
+			"auth": {
+				"kind": "digest",
+				"user": "ana",
+				"password": ""
+			}
+		},
+		{
+			"id": "",
+			"name": "OAuth",
+			"line": 30,
+			"method": "GET",
+			"url": "https://api.example.com/e",
+			"headers": [],
+			"body": null,
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "",
+			"timeoutMs": null,
+			"follow": false,
+			"auth": {
+				"kind": "oauth2",
+				"name": "the main one"
+			}
+		},
+		{
+			"id": "",
+			"name": "AWS",
+			"line": 34,
+			"method": "GET",
+			"url": "https://api.example.com/f",
+			"headers": [],
+			"body": null,
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "",
+			"timeoutMs": null,
+			"follow": false,
+			"auth": {
+				"kind": "aws",
+				"accessKey": "AKIDEXAMPLE",
+				"secretKey": "{{ secret:AWS_KEY }}",
+				"region": "{{ region }}",
+				"service": "execute-api",
+				"session": "{{secret:AWS_SESSION}}"
+			}
+		},
+		{
+			"id": "",
+			"name": "Not understood",
+			"line": 38,
+			"method": "GET",
+			"url": "https://api.example.com/g",
+			"headers": [],
+			"body": null,
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "",
+			"timeoutMs": null,
+			"follow": false,
+			"auth": {
+				"kind": "unknown",
+				"text": "aws AKIDEXAMPLE {{secret:AWS_KEY}} service=s3"
+			}
+		},
+		{
+			"id": "",
+			"name": "Not understood either",
+			"line": 42,
+			"method": "GET",
+			"url": "https://api.example.com/h",
+			"headers": [],
+			"body": null,
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "",
+			"timeoutMs": null,
+			"follow": false,
+			"auth": {
+				"kind": "unknown",
+				"text": "bearer"
+			}
+		}
+	],
+	"variables": [["tenant", "north"]],
+	"common": {
+		"headers": [
+			["Accept", "application/json"],
+			["X-Tenant", "{{tenant}}"],
+			["X-Trace", "a: b"]
+		],
+		"auth": {
+			"kind": "bearer",
+			"token": "{{ secret:TOKEN }}"
+		}
+	}
+}

@@ -1,0 +1,58 @@
+.profile {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-8) var(--ui-space-12);
+	align-items: center;
+	justify-content: space-between;
+	margin-block-end: var(--ui-space-12);
+
+	& > :first-child {
+		flex: 1;
+		min-inline-size: 180px;
+		max-inline-size: 320px;
+	}
+}
+
+.note {
+	margin: 0;
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-13);
+}
+
+.table {
+	inline-size: 100%;
+	font-size: var(--ui-font-size-13);
+	margin-block-end: var(--ui-space-12);
+	border-collapse: collapse;
+
+	& th {
+		padding: var(--ui-space-12) var(--ui-space-8) var(--ui-space-4);
+		color: var(--ui-color-foreground-soft);
+		font-weight: 600;
+		text-align: start;
+		vertical-align: middle;
+	}
+
+	& td {
+		padding: var(--ui-space-2) var(--ui-space-8);
+		vertical-align: top;
+		overflow-wrap: anywhere;
+		border-block-start: 1px solid var(--ui-color-line-soft);
+	}
+
+	/* on the line of the name, which is the one of a check box */
+	& td:not(:first-child) {
+		padding-block: calc(var(--ui-space-2) + var(--ui-space-8));
+		font-size: var(--ui-font-size-14);
+		line-height: 1.4;
+		inline-size: 27%;
+	}
+}
+
+.now {
+	color: var(--ui-color-foreground-soft);
+}
+
+.next {
+	font-weight: 600;
+}

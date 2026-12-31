@@ -1,0 +1,216 @@
+/* The look of the dialogs that ask something: AlertDialog, ChoiceDialog and PromptDialog share
+   this sheet, so they stay one. A panel with air, centered: the icon of what it is about, the
+   question, what it means, and the answers, as wide as each other. */
+@layer ui.components {
+	.panel {
+		/* what asks something pops, as it did: the other dialogs only settle */
+		--ui-modal-enter: var(--ui-duration-spring);
+		--ui-modal-easing: var(--ui-easing-spring);
+		--ui-modal-scale: 0.88;
+		--ui-modal-from: 0 0;
+
+		position: relative;
+		max-inline-size: 400px;
+		max-block-size: calc(100dvh - var(--ui-space-32));
+		padding: var(--ui-space-32) 1.75rem 1.75rem;
+		overflow: hidden auto;
+		color: var(--ui-color-popover-foreground);
+		text-align: center;
+
+		/* a path or an address has nowhere to break: it is cut where it must, so the panel
+		   never scrolls sideways */
+		overflow-wrap: anywhere;
+		background-color: color-mix(
+			in srgb,
+			var(--ui-color-popover) var(--ui-material-ask),
+			transparent
+		);
+		background-image: var(--ui-material-face);
+		backdrop-filter: var(--ui-material-menu-filter);
+		border: 1px solid var(--ui-float-line, var(--ui-color-line-soft));
+		border-radius: var(--ui-radius-surface);
+		corner-shape: var(--ui-corner-shape);
+		box-shadow: var(--ui-material-edge), var(--ui-shadow-xl);
+		inline-size: 100%;
+
+		@media (forced-colors: active) {
+			border-color: CanvasText;
+		}
+	}
+
+	/* a list of answers that explain themselves needs more room than a row of buttons */
+	.wide {
+		max-inline-size: 460px;
+	}
+
+	/* a field to type in needs some more too */
+	.asks {
+		max-inline-size: 420px;
+	}
+
+	/* what the dialog is about, said by a shape too */
+	.icon {
+		display: grid;
+		place-items: center;
+		margin: 0 auto 1.125rem;
+		color: var(--ui-color-foreground);
+		background: color-mix(in srgb, currentcolor 11%, transparent);
+		border-radius: var(--ui-radius-full);
+		inline-size: 3.5rem;
+		block-size: 3.5rem;
+
+		&[data-tone='neutral'] {
+			color: var(--ui-accent-default);
+			background: color-mix(in srgb, currentcolor 15%, transparent);
+		}
+
+		&[data-tone='danger'] {
+			color: var(--ui-color-danger-text);
+			background: var(--ui-color-danger-subtle);
+		}
+
+		&[data-tone='info'] {
+			color: var(--ui-color-info-text);
+			background: var(--ui-color-info-subtle);
+		}
+
+		&[data-tone='success'] {
+			color: var(--ui-color-success-text);
+			background: var(--ui-color-success-subtle);
+		}
+
+		&[data-tone='warning'] {
+			color: var(--ui-color-warning-text);
+			background: var(--ui-color-warning-subtle);
+		}
+
+		@media (forced-colors: active) {
+			border: 1px solid CanvasText;
+		}
+	}
+
+	.title {
+		margin: 0;
+		color: var(--ui-color-foreground);
+		font-weight: 600;
+		font-size: 1.125rem;
+		font-family: var(--ui-font-heading);
+		line-height: 1.35;
+		text-wrap: balance;
+	}
+
+	.description {
+		color: var(--ui-color-foreground-soft);
+		font-size: var(--ui-font-size-14);
+		line-height: 1.55;
+		text-wrap: pretty;
+		margin-block-start: var(--ui-space-8);
+
+		& > :last-child {
+			margin-block-end: 0;
+		}
+
+		& strong {
+			color: var(--ui-color-danger-text);
+		}
+	}
+
+	/* the text to type, or the text asked for */
+	.field {
+		text-align: start;
+		margin-block-start: var(--ui-space-20);
+	}
+
+	.options {
+		display: flex;
+		flex-direction: column;
+		gap: var(--ui-space-8);
+		margin-block-start: var(--ui-space-20);
+	}
+
+	.option {
+		display: flex;
+		gap: var(--ui-space-12);
+		align-items: center;
+		padding: var(--ui-space-12) var(--ui-space-14);
+		color: var(--ui-color-foreground);
+		font-family: inherit;
+		text-align: start;
+		background-color: var(--ui-color-card);
+		border: 1px solid var(--ui-color-input);
+		border-radius: var(--ui-radius-control);
+		corner-shape: var(--ui-corner-shape);
+		cursor: pointer;
+		transition:
+			border-color var(--ui-duration-fast) var(--ui-easing-default),
+			background-color var(--ui-duration-fast) var(--ui-easing-default);
+		inline-size: 100%;
+		min-block-size: var(--ui-size-touch-min);
+
+		&:hover {
+			background-color: var(--ui-color-hover);
+			border-color: var(--ui-color-control-checked);
+		}
+
+		&:focus-visible {
+			outline: var(--ui-ring-width) solid var(--ui-color-ring);
+			outline-offset: 2px;
+		}
+
+		/* the answer that destroys something: its own ink, and its border on hover */
+		&[data-tone='danger'] {
+			color: var(--ui-color-danger-text);
+
+			&:hover {
+				border-color: var(--ui-color-danger-line);
+			}
+		}
+	}
+
+	.optionText {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: var(--ui-space-2);
+		min-inline-size: 0;
+	}
+
+	.optionLabel {
+		font-weight: 600;
+		font-size: var(--ui-font-size-14);
+		line-height: 1.4;
+	}
+
+	.optionDescription {
+		color: var(--ui-color-foreground-soft);
+		font-size: var(--ui-font-size-13);
+		line-height: 1.4;
+	}
+
+	.optionArrow {
+		color: var(--ui-color-foreground-soft);
+	}
+
+	/* two answers share a line as long as both fit in half of it; otherwise each has its own,
+	   the one that acts first */
+	.actions {
+		/* over glass the quiet fill would be lost */
+		--ui-color-secondary: color-mix(
+			in srgb,
+			var(--ui-color-foreground) 16%,
+			var(--ui-color-popover)
+		);
+
+		display: flex;
+		flex-wrap: wrap-reverse;
+		gap: 0.625rem;
+		margin-block-start: 1.625rem;
+
+		.panel > & > * {
+			padding-inline: var(--ui-space-12);
+			flex: 1 1 calc(50% - 0.625rem);
+			min-inline-size: max-content;
+			min-block-size: 2.625rem;
+		}
+	}
+}

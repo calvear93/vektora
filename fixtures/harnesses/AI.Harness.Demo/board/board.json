@@ -1,0 +1,12 @@
+{
+	"items": [
+		{
+			"title": "Read the harness",
+			"state": "done"
+		},
+		{
+			"title": "Answer the command",
+			"state": "pending"
+		}
+	]
+}

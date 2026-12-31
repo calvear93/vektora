@@ -1,0 +1,216 @@
+.find {
+	flex: 1;
+	max-inline-size: 16rem;
+	min-inline-size: 8rem;
+}
+
+.space {
+	flex: 1;
+}
+
+.list {
+	flex: 1;
+	overflow-y: auto;
+	min-block-size: 0;
+
+	& ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+}
+
+/* every row has the same height: one line of what was said, and when */
+.row {
+	block-size: 3.25rem;
+}
+
+/* the day of the ones after it, at the foot of its row: near them */
+.day {
+	display: flex;
+	align-items: flex-end;
+	block-size: 3.25rem;
+	padding: 0 var(--ui-space-10) var(--ui-space-6);
+
+	& > h3 {
+		margin: 0;
+		color: var(--ui-color-muted-foreground);
+		font-weight: 600;
+		font-size: var(--ui-font-size-12);
+	}
+}
+
+/* what a message is: its icon, on a ground of the colour of its kind */
+.mark {
+	--mark: var(--ui-color-muted-foreground);
+
+	display: grid;
+	flex: none;
+	place-items: center;
+	color: color-mix(in srgb, var(--mark) 70%, var(--ui-color-foreground));
+	background: color-mix(in srgb, var(--mark) 16%, transparent);
+	border-radius: var(--ui-radius-control);
+	inline-size: 1.75rem;
+	block-size: 1.75rem;
+
+	&[data-kind='person'] {
+		--mark: var(--ui-accent-default);
+	}
+
+	&[data-kind='agent'] {
+		--mark: var(--ui-accent-purple);
+	}
+
+	&[data-kind='claude'] {
+		--mark: var(--ui-accent-green);
+	}
+
+	&[data-kind='command'] {
+		--mark: var(--ui-accent-orange);
+	}
+}
+
+.kinds {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-6);
+
+	/* five of them, and the search, in a narrow window */
+	@media (max-width: 56rem) {
+		gap: var(--ui-space-2);
+
+		& button {
+			padding-inline: var(--ui-space-6);
+		}
+	}
+}
+
+.kind {
+	position: relative;
+	display: inline-flex;
+	gap: var(--ui-space-6);
+	align-items: center;
+	padding: 0 var(--ui-space-10);
+	color: var(--ui-color-foreground-soft);
+	font: inherit;
+	font-weight: 500;
+	font-size: var(--ui-font-size-12);
+	white-space: nowrap;
+	background: var(--ui-color-card);
+	border: 1px solid var(--ui-color-line);
+	border-radius: var(--ui-radius-full);
+	cursor: pointer;
+	block-size: 1.75rem;
+
+	&:hover {
+		border-color: var(--ui-color-input-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: 2px;
+	}
+
+	&[aria-pressed='true'] {
+		color: color-mix(
+			in srgb,
+			var(--ui-accent-default) 70%,
+			var(--ui-color-foreground)
+		);
+		background: color-mix(
+			in srgb,
+			var(--ui-accent-default) 14%,
+			var(--ui-color-card)
+		);
+		border-color: var(--ui-accent-default);
+	}
+}
+
+.count {
+	color: var(--ui-color-muted-foreground);
+	font-variant-numeric: tabular-nums;
+
+	[aria-pressed='true'] > & {
+		color: inherit;
+	}
+}
+
+/* with no room for them all, the icon and how many: the name is told by its title */
+.kindName {
+	@media (max-width: 66rem) {
+		position: absolute;
+		overflow: hidden;
+		clip-path: inset(50%);
+		inline-size: 1px;
+		block-size: 1px;
+	}
+}
+
+.item {
+	block-size: 100%;
+}
+
+.line[data-kind='command'],
+.text[data-kind='command'] {
+	font-size: var(--ui-font-size-13);
+	font-family: var(--ui-font-mono, ui-monospace, consolas, monospace);
+}
+
+.line {
+	display: block;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.also {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-8);
+	align-items: center;
+	margin-block-start: var(--ui-space-8);
+	padding: var(--ui-space-8) var(--ui-space-10) 0;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	border-block-start: 1px solid var(--ui-color-line-soft);
+}
+
+.prompt {
+	padding: var(--ui-space-20) var(--ui-space-24);
+}
+
+.head {
+	display: flex;
+	gap: var(--ui-space-12);
+	align-items: center;
+	margin-block-end: var(--ui-space-16);
+
+	& h3 {
+		margin: 0;
+		font-weight: 600;
+		font-size: var(--ui-font-size-14);
+	}
+}
+
+.when {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-4) var(--ui-space-16);
+	margin: 0;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+}
+
+.text {
+	margin: 0;
+	font-size: var(--ui-font-size-14);
+	line-height: 1.6;
+	white-space: pre-wrap;
+	max-inline-size: 46rem;
+	overflow-wrap: anywhere;
+	user-select: text;
+}
+
+.empty {
+	margin: auto;
+}

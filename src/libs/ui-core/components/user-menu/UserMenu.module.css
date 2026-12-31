@@ -1,0 +1,101 @@
+@layer ui.components {
+	.root {
+		min-inline-size: 0;
+	}
+
+	/* a pill: the negative block margin keeps the height of the header as without it */
+	.trigger {
+		display: flex;
+		gap: var(--ui-space-12);
+		align-items: center;
+		padding-block: var(--ui-space-6);
+		padding-inline: var(--ui-space-16) var(--ui-space-10);
+		color: var(--ui-color-foreground);
+		font-family: var(--ui-font-body);
+		text-align: end;
+		background: none;
+		border: 0;
+		border-radius: var(--ui-radius-full);
+		cursor: pointer;
+		transition: background-color var(--ui-duration-fast)
+			var(--ui-easing-default);
+		min-inline-size: 0;
+		margin-block: -2px;
+
+		@media (width <= 600px) {
+			gap: var(--ui-space-4);
+			padding: var(--ui-space-4);
+		}
+
+		&:hover,
+		&[aria-expanded='true'] {
+			background-color: var(--ui-color-hover);
+		}
+
+		&:focus-visible {
+			outline: var(--ui-ring-width) solid var(--ui-color-ring);
+			outline-offset: 2px;
+		}
+	}
+
+	.texts {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		min-inline-size: 0;
+		line-height: 1.25;
+
+		/* only the avatar shows, so the texts never meet the title at the center of the header; they
+		   still name the button */
+		@media (width <= 1279px) {
+			position: absolute;
+			inline-size: 1px;
+			block-size: 1px;
+			overflow: hidden;
+			white-space: nowrap;
+			clip-path: inset(50%);
+		}
+
+		/* a long name is cut before it reaches the title */
+		@media (width > 1279px) {
+			max-inline-size: calc(var(--ui-space-80) * 2);
+		}
+	}
+
+	.name,
+	.role {
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		max-inline-size: 100%;
+	}
+
+	.name {
+		font-weight: 600;
+		font-size: var(--ui-font-size-13);
+	}
+
+	.role {
+		color: var(--ui-color-foreground-soft);
+		font-size: var(--ui-font-size-12);
+	}
+
+	.chevron {
+		color: var(--ui-color-foreground-soft);
+		transition: rotate var(--ui-duration-fast) var(--ui-easing-default);
+
+		[aria-expanded='true'] > & {
+			rotate: 180deg;
+		}
+	}
+
+	.fullName,
+	.detail {
+		display: block;
+	}
+
+	.detail {
+		color: var(--ui-color-foreground-soft);
+		font-size: var(--ui-font-size-12);
+	}
+}

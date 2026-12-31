@@ -1,0 +1,708 @@
+.run {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-inline-size: 0;
+	min-block-size: 0;
+	container: run / inline-size;
+}
+
+.head {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-12);
+	align-items: center;
+	padding: var(--ui-space-16) var(--ui-space-16) var(--ui-space-12);
+}
+
+.title {
+	flex: 1;
+	min-inline-size: 0;
+
+	& h2 {
+		margin: 0;
+		overflow: hidden;
+		font-weight: 650;
+		font-size: var(--ui-font-size-16);
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+
+	& p {
+		margin: var(--ui-space-2) 0 0;
+		color: var(--ui-color-foreground-soft);
+		font-size: var(--ui-font-size-12);
+	}
+}
+
+.options {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	gap: var(--ui-space-12) var(--ui-space-20);
+	align-items: flex-start;
+	padding: 0 var(--ui-space-16) var(--ui-space-16);
+	border-block-end: 1px solid var(--app-edge);
+
+	& > :nth-child(-n + 2) {
+		inline-size: 8.5rem;
+	}
+
+	/* it goes along the fields, not along their names */
+	& > :last-child {
+		margin-block-start: 1.625rem;
+	}
+}
+
+.data {
+	display: flex;
+	gap: var(--ui-space-4);
+	align-items: center;
+
+	& > :first-child {
+		max-inline-size: 14rem;
+	}
+}
+
+.problem {
+	flex: none;
+	padding: var(--ui-space-12) var(--ui-space-16) 0;
+}
+
+.summary {
+	position: relative;
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	gap: var(--ui-space-8) var(--ui-space-16);
+	align-items: center;
+	padding: var(--ui-space-8) var(--ui-space-12);
+	border-block-end: 1px solid var(--app-edge);
+	min-block-size: var(--app-size-viewer-bar);
+}
+
+.counts {
+	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	gap: var(--ui-space-4) var(--ui-space-12);
+	align-items: center;
+	margin: 0;
+	min-inline-size: 10rem;
+	color: var(--ui-color-foreground-soft);
+	font-variant-numeric: tabular-nums;
+
+	& button {
+		padding: var(--ui-space-2) var(--ui-space-8);
+		font: inherit;
+		background: transparent;
+		border: 1px solid currentcolor;
+		border-radius: 999px;
+		cursor: default;
+
+		&:hover {
+			background: var(--ui-color-hover);
+		}
+
+		&[aria-pressed='true'] {
+			background: color-mix(in srgb, currentcolor 14%, transparent);
+		}
+
+		&:focus-visible {
+			outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		}
+	}
+}
+
+.run [data-tone='success'] {
+	color: var(--ui-color-success-text);
+}
+
+.run [data-tone='info'] {
+	color: var(--ui-color-info-text);
+}
+
+.run [data-tone='warning'] {
+	color: var(--ui-color-warning-text);
+}
+
+.run [data-tone='danger'] {
+	color: var(--ui-color-danger-text);
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-6);
+}
+
+/* along the edge, so that nothing moves when it comes and goes */
+.progress {
+	position: absolute;
+	inset-inline: 0;
+	inset-block-end: -1px;
+}
+
+.halves {
+	flex: 1;
+	min-block-size: 0;
+}
+
+.list {
+	flex: 1;
+	margin: 0;
+	padding: var(--ui-space-6) var(--ui-space-8);
+	overflow: hidden auto;
+	list-style: none;
+	user-select: none;
+	min-block-size: 0;
+	block-size: 100%;
+}
+
+/* a line goes through what is run, one after another */
+.planned,
+.result > button {
+	position: relative;
+	display: flex;
+	gap: var(--ui-space-10);
+	align-items: center;
+	padding: 0 var(--ui-space-8);
+	border-radius: var(--ui-radius-base);
+	block-size: 2.75rem;
+}
+
+.planned {
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+
+	&[data-off] > :not(.grip, :nth-child(2)) {
+		opacity: 0.55;
+	}
+
+	&[data-drop]:after {
+		position: absolute;
+		background: var(--ui-color-primary);
+		content: '';
+		block-size: 2px;
+		inset-inline: 0;
+	}
+
+	&[data-drop='before']:after {
+		inset-block-start: -1px;
+	}
+
+	&[data-drop='after']:after {
+		inset-block-end: -1px;
+	}
+}
+
+.grip {
+	display: grid;
+	flex: none;
+	place-items: center;
+	padding: 0;
+	color: var(--ui-color-muted-foreground);
+	background: transparent;
+	border: 0;
+	border-radius: 0.375rem;
+	inline-size: 1.25rem;
+	block-size: 1.5rem;
+	cursor: grab;
+	touch-action: none;
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+
+	&:disabled {
+		visibility: hidden;
+	}
+}
+
+.method {
+	flex: none;
+	color: var(--app-method-other);
+	font-weight: 700;
+	font-size: 0.6875rem;
+	font-family: var(
+		--ui-font-mono,
+		ui-monospace,
+		'Cascadia Mono',
+		consolas,
+		monospace
+	);
+	min-inline-size: 3rem;
+
+	&[data-method='GET'] {
+		color: var(--app-method-get);
+	}
+
+	&[data-method='POST'] {
+		color: var(--app-method-post);
+	}
+
+	&[data-method='PUT'] {
+		color: var(--app-method-put);
+	}
+
+	&[data-method='PATCH'] {
+		color: var(--app-method-patch);
+	}
+
+	&[data-method='DELETE'] {
+		color: var(--app-method-delete);
+	}
+
+	&:is(
+		[data-method='GRPC'],
+		[data-method='WEBSOCKET'],
+		[data-method='SSE'],
+		[data-method='SOCKETIO'],
+		[data-method='MQTT']
+	) {
+		color: var(--app-method-live);
+	}
+}
+
+.what {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	align-items: flex-start;
+	min-inline-size: 0;
+
+	& > * {
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		max-inline-size: 100%;
+	}
+
+	& > button {
+		padding: 0;
+		color: inherit;
+		font: inherit;
+		text-align: start;
+		background: transparent;
+		border: 0;
+		cursor: default;
+
+		&:hover {
+			text-decoration: underline;
+		}
+
+		&:focus-visible {
+			outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		}
+	}
+
+	& > small {
+		color: var(--ui-color-foreground-soft);
+		font-size: var(--ui-font-size-12);
+	}
+}
+
+/* what a request takes for the ones after it */
+.gives {
+	flex: 0 1 auto;
+	padding: var(--ui-space-2) var(--ui-space-8);
+	overflow: hidden;
+	color: var(--ui-color-info-text);
+	font-size: var(--ui-font-size-12);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	background: color-mix(in srgb, var(--ui-color-info-base) 12%, transparent);
+	border-radius: 999px;
+	max-inline-size: 18rem;
+}
+
+.of {
+	flex: 0 1 auto;
+	overflow: hidden;
+	color: var(--ui-color-muted-foreground);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	max-inline-size: 12rem;
+}
+
+.pass {
+	display: flex;
+	gap: var(--ui-space-10);
+	align-items: center;
+	padding: var(--ui-space-8) var(--ui-space-8) 0;
+	font-size: var(--ui-font-size-12);
+	block-size: 2.75rem;
+
+	& strong {
+		font-weight: 650;
+	}
+}
+
+.result > button {
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	background: transparent;
+	border: 0;
+	inline-size: 100%;
+	cursor: default;
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+
+	&[aria-current] {
+		background: color-mix(
+			in srgb,
+			var(--ui-color-primary) 14%,
+			transparent
+		);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: calc(var(--ui-ring-width) * -1);
+	}
+}
+
+.mark {
+	display: grid;
+	flex: none;
+	place-items: center;
+	border-radius: 50%;
+	inline-size: 1.375rem;
+	block-size: 1.375rem;
+
+	&[data-outcome='passed'] {
+		color: var(--ui-color-success-text);
+		background: color-mix(
+			in srgb,
+			var(--ui-color-success-base) 18%,
+			transparent
+		);
+	}
+
+	&[data-outcome='failed'] {
+		color: var(--ui-color-danger-text);
+		background: color-mix(
+			in srgb,
+			var(--ui-color-danger-base) 16%,
+			transparent
+		);
+	}
+
+	&[data-outcome='skipped'] {
+		color: var(--ui-color-foreground-soft);
+		background: var(--ui-color-hover);
+	}
+}
+
+.status {
+	flex: none;
+	font-weight: 650;
+	font-variant-numeric: tabular-nums;
+}
+
+.number {
+	flex: none;
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-12);
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+	min-inline-size: 3.5rem;
+}
+
+.going {
+	display: flex;
+	gap: var(--ui-space-10);
+	align-items: center;
+	padding: 0 var(--ui-space-10);
+	color: var(--ui-color-foreground-soft);
+	block-size: 2.75rem;
+}
+
+.nothing {
+	display: grid;
+	flex: 1;
+	place-items: center;
+	margin: 0;
+	padding: var(--ui-space-20);
+	color: var(--ui-color-foreground-soft);
+	text-align: center;
+}
+
+.weight {
+	display: inline-flex;
+	flex: none;
+	gap: var(--ui-space-6);
+	align-items: center;
+	color: var(--ui-color-muted-foreground);
+
+	inline-size: 7rem;
+
+	& > :last-child {
+		flex: 1;
+		min-inline-size: 0;
+	}
+}
+
+@container run (inline-size < 36rem) {
+	.gives,
+	.of {
+		display: none;
+	}
+}
+
+.options[hidden] {
+	display: none;
+}
+
+/* how a server is tried: its kind, how many and for how long */
+.load {
+	display: grid;
+	flex: none;
+	gap: var(--ui-space-12);
+	padding: 0 var(--ui-space-16) var(--ui-space-12);
+	border-block-end: 1px solid var(--app-edge);
+	animation: load-in var(--ui-duration-normal) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.kinds {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-8) var(--ui-space-12);
+	align-items: center;
+
+	& p {
+		flex: 1;
+		margin: 0;
+		color: var(--ui-color-foreground-soft);
+		font-size: var(--ui-font-size-13);
+		min-inline-size: 14rem;
+	}
+}
+
+.loadFields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-12) var(--ui-space-20);
+	align-items: flex-end;
+
+	& > :not(svg) {
+		inline-size: 8.5rem;
+	}
+}
+
+/* who asks through the try, from its start to its end */
+.shape {
+	flex: none;
+	margin-inline-start: auto;
+	inline-size: 10rem;
+	block-size: 2.25rem;
+
+	& polygon {
+		fill: color-mix(in oklab, var(--ui-color-primary) 16%, transparent);
+	}
+
+	& polyline {
+		fill: none;
+		stroke: var(--ui-color-primary);
+		stroke-width: 1.5;
+		stroke-linejoin: round;
+		vector-effect: non-scaling-stroke;
+	}
+}
+
+.loadNote {
+	margin: 0;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+}
+
+.loadResults {
+	display: grid;
+	flex: 1;
+	gap: var(--ui-space-16);
+	align-content: start;
+	padding: var(--ui-space-16);
+	overflow: auto;
+	min-block-size: 0;
+	font-size: var(--ui-font-size-13);
+	font-variant-numeric: tabular-nums;
+	animation: load-in var(--ui-duration-normal) cubic-bezier(0.2, 0.8, 0.2, 1);
+
+	& h3 {
+		display: flex;
+		gap: var(--ui-space-8);
+		align-items: baseline;
+		margin: 0 0 var(--ui-space-8);
+		color: var(--ui-color-foreground-soft);
+		font-weight: 600;
+		font-size: var(--ui-font-size-12);
+
+		& small {
+			color: var(--ui-color-muted-foreground);
+			font-weight: normal;
+		}
+	}
+}
+
+.loadTiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+	gap: var(--ui-space-8);
+	margin: 0;
+
+	& > div {
+		display: grid;
+		gap: var(--ui-space-2);
+		padding: var(--ui-space-8) var(--ui-space-12);
+		background: var(--ui-color-muted);
+		border-radius: var(--ui-radius-base);
+	}
+
+	& dt {
+		color: var(--ui-color-muted-foreground);
+		font-size: var(--ui-font-size-11);
+	}
+
+	& dd {
+		margin: 0;
+		font-weight: 600;
+		font-size: var(--ui-font-size-16);
+	}
+}
+
+/* a bar for each second: as tall as what came in it, with what failed at its foot */
+.loadChart {
+	display: flex;
+	gap: 2px;
+	align-items: stretch;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	block-size: 7rem;
+	border-block-end: 1px solid var(--app-edge);
+
+	& > li {
+		position: relative;
+		display: flex;
+		flex: 1 1 0;
+		align-items: flex-end;
+		max-inline-size: 1.25rem;
+		min-inline-size: 2px;
+	}
+}
+
+.loadBar {
+	display: flex;
+	flex: 1;
+	align-items: flex-end;
+	background: color-mix(in oklab, var(--ui-color-primary) 70%, transparent);
+	border-radius: 2px 2px 0 0;
+	transform-origin: bottom;
+	transition: block-size var(--ui-duration-normal)
+		cubic-bezier(0.2, 0.8, 0.2, 1);
+	animation: load-bar var(--ui-duration-normal) cubic-bezier(0.2, 0.8, 0.2, 1)
+		backwards;
+
+	& > span {
+		flex: 1;
+		background: var(--ui-color-danger-text);
+	}
+}
+
+/* how long the slow ones took in that second: a mark over its bar */
+.loadTime {
+	position: absolute;
+	z-index: 1;
+	background: var(--ui-color-warning-text);
+	border-radius: 1px;
+	inset-inline: 0;
+	block-size: 2px;
+	transition: inset-block-end var(--ui-duration-normal);
+}
+
+.loadLegend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-4) var(--ui-space-16);
+	margin: var(--ui-space-8) 0 0;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+
+	& > span:before {
+		display: inline-block;
+		margin-inline-end: var(--ui-space-4);
+		background: var(--ui-color-primary);
+		border-radius: 2px;
+		content: '';
+		inline-size: 0.625rem;
+		block-size: 0.625rem;
+	}
+
+	& > [data-mark='failed']:before {
+		background: var(--ui-color-danger-text);
+	}
+
+	& > [data-mark='time']:before {
+		vertical-align: middle;
+		background: var(--ui-color-warning-text);
+		block-size: 2px;
+	}
+}
+
+.loadFacts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-8) var(--ui-space-20);
+	margin: 0;
+
+	& > div {
+		display: grid;
+		gap: var(--ui-space-2);
+	}
+
+	& dt {
+		color: var(--ui-color-muted-foreground);
+		font-size: var(--ui-font-size-11);
+	}
+
+	& dd {
+		margin: 0;
+	}
+}
+
+.loadStatuses,
+.loadProblems {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-8) var(--ui-space-16);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	& > li {
+		display: flex;
+		gap: var(--ui-space-8);
+		align-items: baseline;
+	}
+}
+
+.loadProblems {
+	flex-direction: column;
+}
+
+@keyframes load-in {
+	from {
+		transform: translateY(4px);
+		opacity: 0;
+	}
+}
+
+@keyframes load-bar {
+	from {
+		transform: scaleY(0);
+	}
+}

@@ -1,0 +1,115 @@
+.viewer {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	inline-size: 100%;
+	block-size: 100%;
+	min-inline-size: 0;
+	min-block-size: 0;
+}
+
+.stage {
+	position: relative;
+	flex: 1;
+	overflow: hidden;
+	background: radial-gradient(
+			circle,
+			color-mix(in srgb, var(--ui-color-foreground) 13%, transparent) 1px,
+			transparent 1px
+		)
+		0 0 / 20px 20px var(--app-desk);
+	min-block-size: 0;
+}
+
+.loading {
+	display: grid;
+	place-items: center;
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+.pane {
+	inline-size: 100%;
+	block-size: 100%;
+
+	&:focus-visible {
+		outline: 2px solid var(--ui-color-control-checked);
+		outline-offset: -2px;
+	}
+}
+
+.canvas {
+	display: block;
+	cursor: grab;
+	user-select: none;
+	inline-size: 100%;
+	block-size: 100%;
+
+	/* the wheel and the drag are the diagram's: the touch does not scroll the page */
+	touch-action: none;
+
+	&:active {
+		cursor: grabbing;
+	}
+}
+
+.find {
+	display: flex;
+	flex: 0 1 auto;
+	gap: var(--ui-space-2);
+	align-items: center;
+	min-inline-size: 0;
+}
+
+.sought {
+	flex: 0 1 12rem;
+	min-inline-size: 6rem;
+}
+
+.count {
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	padding-inline: var(--ui-space-6);
+}
+
+.choose {
+	flex: 0 1 14rem;
+	min-inline-size: 6rem;
+}
+
+.said {
+	position: absolute;
+	margin: 0;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	pointer-events: none;
+	inset-block-start: var(--ui-space-8);
+	inset-inline: var(--ui-space-12);
+}
+
+.empty {
+	position: absolute;
+	display: flex;
+	pointer-events: none;
+	inset: 0;
+}
+
+.problem {
+	position: absolute;
+	z-index: 5;
+	margin: 0;
+	padding: var(--ui-space-8) var(--ui-space-12);
+	color: var(--ui-color-danger-text);
+	font-size: var(--ui-font-size-12);
+	overflow-wrap: anywhere;
+	background: var(--ui-color-danger-subtle);
+	border: 1px solid var(--ui-color-danger-line);
+	border-radius: var(--ui-radius-base);
+
+	/* over the drawing it is about, away from its zoom */
+	inset-block-start: var(--ui-space-8);
+	inset-inline: var(--ui-space-8);
+}

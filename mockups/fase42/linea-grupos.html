@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8" />
+<title>La línea de los grupos: opciones</title>
+<style>
+	:root { font: 13px/1.4 Inter, 'Segoe UI', sans-serif; }
+	body { margin: 0; padding: 24px 32px 48px; background: #fff; color: #1c1f26; }
+	h1 { font-size: 20px; margin: 0 0 4px; }
+	body > p { margin: 0 0 20px; max-inline-size: 75ch; color: #565b66; }
+	.option { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-block: 16px; border-block-start: 1px solid #e3e5ea; }
+	.option > div:first-child { grid-column: 1 / -1; }
+	.option h2 { font-size: 15px; margin: 0 0 4px; }
+	.option p { margin: 0; color: #565b66; }
+	.stage { display: grid; grid-template-columns: 64px 200px minmax(0, 1fr); gap: 12px; padding: 12px; border-radius: 10px;
+		--bg: #e6e9ee; --card: #f8f9fc; --ink: #1c1f26; --soft: #565b66; --line: #d5d8df; color: var(--ink); background: var(--bg); }
+	.stage.dark { --bg: #0b0d11; --card: #171a1f; --ink: #edeef1; --soft: #c1c3c6; --line: #24272d; }
+	.blue { --c: #2e62c9; } .purple { --c: #7a56c8; } .pink { --c: #c93a79; }
+	.orange { --c: #b9560a; } .green { --c: #1e8449; } .graphite { --c: #5f6168; }
+	.bars { display: grid; gap: 14px; align-content: start; min-inline-size: 0; }
+	.strip, .folded { display: flex; gap: 6px; align-items: center; }
+	.folded { flex-wrap: wrap; gap: 12px; }
+	/* the pieces, as they are in the app */
+	.tab { display: flex; align-items: center; box-sizing: border-box; block-size: 40px; inline-size: 84px; padding-inline: 8px;
+		color: var(--soft); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); border-radius: var(--r); }
+	.g .tab { inline-size: 62px; } .g .tab, .cg .tab { color: color-mix(in srgb, var(--c) 45%, var(--ink)); background: color-mix(in srgb, var(--c) 12%, transparent); border-color: color-mix(in srgb, var(--c) 30%, transparent); }
+	.g .tab.on, .cg .tab.on { color: var(--ink); background: color-mix(in srgb, var(--c) 22%, var(--card)); border-color: var(--c); }
+	.g { position: relative; display: flex; gap: 2px; align-items: center; block-size: 40px; border-radius: var(--r);
+		background: color-mix(in srgb, var(--c) 18%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent); }
+	.g.open:after { content: ''; position: absolute; inset: auto 4px -3px; block-size: 2px; border-radius: 9px; background: var(--c); }
+	.name { display: flex; gap: 6px; align-items: center; block-size: 40px; padding-inline: 12px; font-size: 12px; font-weight: 500; border-radius: var(--r); white-space: nowrap; }
+	.name i { inline-size: 8px; block-size: 8px; border-radius: 9px; background: var(--c); }
+	.name small { font-weight: 400; opacity: .8; } .name:after { content: '⌄'; line-height: 1; translate: 0 -2px; }
+	.rail { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+	.rg { position: relative; display: flex; flex-direction: column; gap: 4px; border-radius: var(--rr); background: color-mix(in srgb, var(--c) 15%, transparent); }
+	.rg.open:after { content: ''; position: absolute; inset: 6px auto 6px 0; inline-size: 2px; border-radius: 9px; background: var(--c); }
+	.rn, .rt { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: var(--rr); font-weight: 600; }
+	.rn { color: color-mix(in srgb, var(--c) 45%, var(--ink)); }
+	.rt { color: var(--soft); } .rg .rt { background: color-mix(in srgb, var(--c) 12%, transparent); }
+	.rg .rt.on { color: var(--ink); background: var(--card); box-shadow: inset 0 0 0 1.5px var(--c); }
+	.stage { --r: 9px; --rr: 13px; }
+	.column { display: grid; gap: 10px; align-content: start; }
+	/* the column of tabs, with their names */
+	.cg { position: relative; display: grid; gap: 4px; padding: 4px; border-radius: 13px; background: color-mix(in srgb, var(--c) 15%, transparent); inline-size: 190px; box-sizing: border-box; }
+	.cg .name { block-size: 30px; padding-inline: 8px; }
+	.cg .tab, .column > .tab { inline-size: auto; block-size: 34px; }
+	.g.open:after, .rg.open:after { content: none; }
+	/* now: the line lies on the edge of the tabs */
+	.now .g.open:after { content: ''; inset: auto 9px -3px; }
+	.now .rg.open:after { content: ''; inset: 13px auto 13px 0; }
+	.now .cg.open:after { content: ''; position: absolute; inset: 13px auto 13px 0; inline-size: 2px; border-radius: 9px; background: var(--c); }
+	/* A: a lane of its own, out of the tabs, that is born at the name */
+	.a .g.open { margin-block-end: 9px; }
+	.a .g.open:after { content: ''; inset: auto 12px -9px; block-size: 3px; }
+	.a .rg.open, .a .cg.open { margin-inline-start: 0; }
+	.a .rg.open:after { content: ''; inset: 14px auto 14px -8px; inline-size: 3px; }
+	.a .cg.open { margin-inline-start: 9px; inline-size: 181px; }
+	.a .cg.open:after { content: ''; position: absolute; inset: 12px auto 12px -9px; inline-size: 3px; border-radius: 9px; background: var(--c); }
+	/* B: a fine outline around it all */
+	.b .g.open { outline: 1.5px solid color-mix(in srgb, var(--c) 70%, transparent); outline-offset: 3px; }
+	.b .rg.open, .b .cg.open { outline: 1.5px solid color-mix(in srgb, var(--c) 70%, transparent); outline-offset: 2px; }
+	/* C: a short line at the name alone */
+	.c .open .name, .c .open .rn { position: relative; }
+	.c .open .name i { display: none; }
+	.c .open .name:before { content: ''; inline-size: 3px; block-size: 16px; border-radius: 9px; background: var(--c); }
+	.c .open .rn:after { content: ''; position: absolute; inset: auto 13px 5px; block-size: 3px; border-radius: 9px; background: var(--c); }
+	/* D: the ground alone, a little stronger */
+	.d .open { background: color-mix(in srgb, var(--c) 26%, transparent); }
+	.d .g.open { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 26%, transparent); }
+</style>
+<h1>La línea de los grupos: cuatro opciones</h1>
+<p>Cada fila muestra lo mismo: la barra de íconos, la columna de pestañas y las pestañas de arriba, con un grupo abierto y su pestaña activa. Abajo, los seis colores plegados.</p>
+<main></main>
+<script>
+	const OPTIONS = [
+		['now', 'Ahora', 'La línea va pegada al borde de las pestañas y choca con sus cuadrados.'],
+		['a', 'A. Carril propio', 'Recomendada. La línea sale de las pestañas, con aire entre ambas.'],
+		['b', 'B. Contorno', 'Sin línea: un borde fino rodea todo el grupo.'],
+		['c', 'C. Solo en el nombre', 'Una marca corta junto al nombre. Las pestañas quedan limpias.'],
+		['d', 'D. Solo el tinte', 'Sin línea ni borde: el fondo, algo más marcado.'],
+	];
+	const COLORS = [['blue', 'Vektora'], ['purple', 'Clínica'], ['pink', 'Correos'], ['orange', 'Integración'], ['green', 'Datos'], ['graphite', 'Otros']];
+	const name = (text, count = '') => `<span class="name"><i></i>${text}${count && ` <small>${count}</small>`}</span>`;
+	const stage = (option, theme) => `<div class="stage ${option} ${theme}">
+		<div class="rail"><span class="rt">Ps</span>
+			<div class="rg open blue"><span class="rn"><span>Ve</span></span><span class="rt on">Ap</span><span class="rt">Do</span></div>
+			<div class="rg orange"><span class="rn"><span>In</span></span></div><div class="rg green"><span class="rn"><span>Da</span></span></div></div>
+		<div class="column"><span class="tab">PowerShell</span><div class="cg open blue">${name('Vektora')}<span class="tab on">api</span><span class="tab">docs</span></div><div class="cg orange">${name('Integración', 5)}</div></div>
+		<div class="bars"><div class="strip"><span class="tab">PowerShell</span>
+			<div class="g open blue">${name('Vektora')}<span class="tab on">api</span><span class="tab">docs</span></div><span class="tab">notas</span></div>
+			<div class="folded">${COLORS.map(([color, text], at) => `<div class="g ${color}">${name(text, at + 2)}</div>`).join('')}</div></div></div>`;
+	document.querySelector('main').innerHTML = OPTIONS.map(([id, title, text]) =>
+		`<section class="option"><div><h2>${title}</h2><p>${text}</p></div>${stage(id, 'light')}${stage(id, 'dark')}</section>`).join('');
+</script>
+</html>

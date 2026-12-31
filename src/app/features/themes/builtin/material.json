@@ -1,0 +1,51 @@
+{
+	"id": "material",
+	"ansi": {
+		"black": "#000000",
+		"red": "#f07178",
+		"green": "#c3e88d",
+		"yellow": "#ffcb6b",
+		"blue": "#82aaff",
+		"magenta": "#c792ea",
+		"cyan": "#89ddff",
+		"white": "#ffffff",
+		"brightBlack": "#546e7a",
+		"brightRed": "#f07178",
+		"brightGreen": "#c3e88d",
+		"brightYellow": "#ffcb6b",
+		"brightBlue": "#82aaff",
+		"brightMagenta": "#c792ea",
+		"brightCyan": "#89ddff",
+		"brightWhite": "#ffffff"
+	},
+	"colors": {
+		"background": "#263238",
+		"page": "#263238",
+		"surface": "#263238",
+		"foreground": "#eeffff",
+		"border": "#263238",
+		"accent": "#80cbc4",
+		"success": "#c3e88d",
+		"warning": "#ffcb6b",
+		"danger": "#f07178",
+		"info": "#89ddff"
+	},
+	"name": "Material",
+	"syntax": {
+		"comment": "#546e7a",
+		"keyword": "#89ddff",
+		"string": "#c3e88d",
+		"number": "#f78c6c",
+		"type": "#ffcb6b",
+		"function": "#82aaff",
+		"name": "#eeffff",
+		"meta": "#89ddff",
+		"invalid": "#f07178",
+		"variable": "#eeffff",
+		"constant": "#ff9cac",
+		"decorator": "#82aaff",
+		"tag": "#f07178",
+		"attribute": "#c792ea"
+	},
+	"type": "dark"
+}

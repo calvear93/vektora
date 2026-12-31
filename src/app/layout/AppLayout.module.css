@@ -1,0 +1,92 @@
+.app {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	overflow: clip;
+	color: var(--ui-color-foreground);
+	background: var(--ui-color-page);
+	block-size: 100%;
+
+	/* the bars are the frame of what is set into them. A window of a material keeps the
+	   ground of the page, which lets it through */
+	:global(:root:not([data-backdrop]))
+		&:is([data-tabs='rail'], [data-surface='islands']) {
+		--app-bar-ground: var(--app-frame);
+
+		background: var(--app-frame);
+	}
+
+	/* the bars are what lets the window through: twice would be once too many */
+	:global(:root[data-backdrop]) & {
+		background: transparent;
+	}
+}
+
+.notice {
+	inline-size: auto;
+	margin: var(--ui-space-8) var(--ui-space-12);
+}
+
+.body {
+	position: relative;
+	display: flex;
+	flex: 1;
+	min-block-size: 0;
+}
+
+/* what is inside the bars: the panes and what is worked on, in one block */
+.shell {
+	position: relative;
+	display: flex;
+	flex: 1;
+	gap: var(--app-gap);
+	min-inline-size: 0;
+	min-block-size: 0;
+
+	/* beside the rail, it is set into the frame: a corner, and its edges */
+	[data-tabs='rail'] & {
+		border: solid var(--app-edge);
+		border-width: 1px 0 1px 1px;
+		border-start-start-radius: var(--app-radius-block);
+		border-end-start-radius: var(--app-radius-block);
+		overflow: clip;
+	}
+}
+
+/* each part on its own, with the frame seen between them */
+.app[data-surface='islands'] {
+	--app-gap: var(--ui-space-8);
+
+	& .shell {
+		padding-inline: var(--app-gap);
+		overflow: visible;
+		border: 0;
+		border-radius: 0;
+	}
+
+	&[data-tabs='rail'] .shell {
+		padding-inline-start: 0;
+	}
+
+	& .main {
+		overflow: hidden;
+		border: 1px solid var(--app-edge);
+		border-radius: var(--app-radius-block);
+	}
+}
+
+/* what is worked on, over the bar at the bottom */
+.center {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--app-gap);
+	min-inline-size: 0;
+	min-block-size: 0;
+}
+
+.main {
+	flex: 1;
+	min-inline-size: 0;
+	min-block-size: 0;
+}

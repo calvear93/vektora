@@ -1,0 +1,125 @@
+/*
+ * How a Mermaid diagram is dressed: the colours, the letter and the corners of the app.
+ * Mermaid draws with `var(--mermaid-…)` and a colour of its own behind each, so what is
+ * set here is taken at once, and a change of theme needs no new drawing.
+ */
+.look {
+	--diagram-line: var(--ui-color-muted-foreground);
+	--diagram-edge: color-mix(
+		in srgb,
+		var(--ui-color-primary) 42%,
+		var(--ui-color-line)
+	);
+	--diagram-soft: color-mix(
+		in srgb,
+		var(--ui-color-primary) 8%,
+		var(--ui-color-card)
+	);
+	--mermaid-fontFamily: var(--ui-font-body);
+	--mermaid-background: transparent;
+	--mermaid-mainBkg: var(--ui-color-card);
+	--mermaid-primaryColor: var(--ui-color-card);
+	--mermaid-secondaryColor: var(--diagram-soft);
+	--mermaid-tertiaryColor: var(--ui-color-page);
+	--mermaid-nodeBorder: var(--diagram-edge);
+	--mermaid-primaryBorderColor: var(--diagram-edge);
+	--mermaid-nodeTextColor: var(--ui-color-foreground);
+	--mermaid-primaryTextColor: var(--ui-color-foreground);
+	--mermaid-textColor: var(--ui-color-foreground);
+	--mermaid-titleColor: var(--ui-color-foreground);
+	--mermaid-lineColor: var(--diagram-line);
+	--mermaid-arrowheadColor: var(--diagram-line);
+	--mermaid-strokeWidth: 1.25px;
+	--mermaid-edgeLabelBackground: var(--ui-color-page);
+	--mermaid-flowchartEdgeLabelBackground: var(--ui-color-page);
+	--mermaid-flowchartEdgeLabelColor: var(--ui-color-muted-foreground);
+	--mermaid-clusterBkg: color-mix(
+		in srgb,
+		var(--ui-color-primary) 5%,
+		transparent
+	);
+	--mermaid-clusterBorder: var(--ui-color-line);
+	--mermaid-noteBkgColor: color-mix(
+		in srgb,
+		var(--ui-color-warning, #d9a400) 16%,
+		var(--ui-color-card)
+	);
+	--mermaid-noteBorderColor: var(--ui-color-line);
+	--mermaid-noteTextColor: var(--ui-color-foreground);
+	--mermaid-actorBkg: var(--ui-color-card);
+	--mermaid-actorBorder: var(--diagram-edge);
+	--mermaid-actorTextColor: var(--ui-color-foreground);
+	--mermaid-actorLineColor: var(--ui-color-line);
+	--mermaid-signalColor: var(--diagram-line);
+	--mermaid-signalTextColor: var(--ui-color-foreground);
+	--mermaid-labelBoxBkgColor: var(--diagram-soft);
+	--mermaid-labelBoxBorderColor: var(--ui-color-line);
+	--mermaid-labelTextColor: var(--ui-color-foreground);
+	--mermaid-loopTextColor: var(--ui-color-muted-foreground);
+	--mermaid-activationBkgColor: var(--diagram-soft);
+	--mermaid-activationBorderColor: var(--diagram-edge);
+	--mermaid-sequenceNumberColor: var(--ui-color-card);
+	--mermaid-classText: var(--ui-color-foreground);
+	--mermaid-labelColor: var(--ui-color-foreground);
+	--mermaid-altBackground: var(--diagram-soft);
+	--mermaid-attributeBackgroundColorOdd: var(--ui-color-card);
+	--mermaid-attributeBackgroundColorEven: var(--diagram-soft);
+	--mermaid-sectionBkgColor: var(--diagram-soft);
+	--mermaid-altSectionBkgColor: var(--ui-color-card);
+	--mermaid-gridColor: var(--ui-color-line-soft);
+	--mermaid-taskBkgColor: color-mix(
+		in srgb,
+		var(--ui-color-primary) 70%,
+		var(--ui-color-card)
+	);
+	--mermaid-taskBorderColor: var(--ui-color-primary);
+	--mermaid-taskTextColor: var(--ui-color-primary-foreground, #fff);
+	--mermaid-taskTextOutsideColor: var(--ui-color-foreground);
+	--mermaid-taskTextDarkColor: var(--ui-color-foreground);
+	--mermaid-todayLineColor: var(--ui-color-danger-text);
+	--mermaid-pieTitleTextColor: var(--ui-color-foreground);
+	--mermaid-pieSectionTextColor: var(--ui-color-card);
+	--mermaid-pieLegendTextColor: var(--ui-color-foreground);
+	--mermaid-pieStrokeColor: var(--ui-color-card);
+	--mermaid-pieOuterStrokeColor: var(--ui-color-line);
+	--mermaid-git0: var(--ui-color-primary);
+	--mermaid-gitBranchLabel0: var(--ui-color-primary-foreground, #fff);
+	--mermaid-commitLabelColor: var(--ui-color-foreground);
+	--mermaid-commitLabelBackground: var(--ui-color-page);
+	--mermaid-tagLabelColor: var(--ui-color-foreground);
+	--mermaid-tagLabelBackground: var(--diagram-soft);
+	--mermaid-tagLabelBorder: var(--diagram-edge);
+
+	& svg {
+		font-family: var(--ui-font-body);
+	}
+
+	/* the corners of a card, and its quiet shadow, on what is a box: the names are Mermaid's */
+	& svg :global(:is(.node, .cluster, .note, .actor) > rect),
+	& svg :global(:is(rect.actor, rect.note, rect.labelBox, rect.task)) {
+		rx: 8px;
+		ry: 8px;
+	}
+
+	&
+		svg
+		:global(.node > :is(rect, polygon, circle, ellipse, path):first-child),
+	& svg :global(rect.actor) {
+		filter: drop-shadow(0 1px 2px rgb(0 0 0 / 12%));
+	}
+
+	& svg :global(.cluster > rect) {
+		stroke-dasharray: 5 4;
+	}
+
+	/* what a line says sits on it as a small pill, with no edge of its own */
+	& svg :global(.edgeLabel > rect) {
+		rx: 9px;
+		ry: 9px;
+		stroke: var(--ui-color-line);
+	}
+
+	& svg :global(.edgeLabel > text) {
+		font-size: var(--ui-font-size-12);
+	}
+}

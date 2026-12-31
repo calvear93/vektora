@@ -1,0 +1,46 @@
+/* the buttons at the head of a panel: each on a small island of its own, quiet until it is used, in
+   the order the person dragged them to */
+.tools {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-4);
+	align-items: center;
+}
+
+.tool {
+	background: color-mix(in srgb, var(--ui-color-foreground) 5%, transparent);
+	border-radius: var(--ui-radius-control);
+	transition:
+		background-color var(--ui-duration-fast),
+		box-shadow var(--ui-duration-fast),
+		transform var(--ui-duration-fast);
+	touch-action: none;
+
+	@media (forced-colors: active) {
+		border: 1px solid ButtonBorder;
+	}
+
+	&:hover {
+		background: color-mix(
+			in srgb,
+			var(--ui-color-foreground) 10%,
+			transparent
+		);
+	}
+
+	&[aria-pressed='true'] {
+		color: var(--ui-color-control-checked);
+		background: color-mix(
+			in srgb,
+			var(--ui-color-control-checked) 14%,
+			transparent
+		);
+	}
+
+	/* the one that is being taken to another place */
+	&[data-tool-dragged] {
+		z-index: 1;
+		box-shadow: var(--ui-shadow-md);
+		transform: scale(1.08);
+	}
+}

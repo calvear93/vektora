@@ -1,0 +1,57 @@
+.document {
+	display: flex;
+	flex-direction: column;
+	background: var(--ui-color-background);
+	block-size: 100%;
+	min-inline-size: 0;
+}
+
+/* a word, and a point that is seen from afar */
+.unsaved {
+	display: inline-flex;
+	gap: var(--ui-space-6);
+	align-items: center;
+
+	&::before {
+		background: var(--ui-color-warning-base);
+		border-radius: var(--ui-radius-full);
+		content: '';
+		inline-size: 7px;
+		block-size: 7px;
+	}
+}
+
+.save {
+	margin-inline: var(--ui-space-6);
+}
+
+.body {
+	display: flex;
+	flex: 1;
+	min-block-size: 0;
+}
+
+.side {
+	flex: 1 1 0;
+	min-inline-size: 0;
+	min-block-size: 0;
+	overflow: auto;
+
+	& + & {
+		border-inline-start: 1px solid var(--app-edge);
+	}
+}
+
+/* what comes at once is not announced */
+.loading {
+	display: grid;
+	flex: 1;
+	place-items: center;
+	animation: appear 0.2s 0.25s both;
+}
+
+@keyframes appear {
+	from {
+		opacity: 0;
+	}
+}

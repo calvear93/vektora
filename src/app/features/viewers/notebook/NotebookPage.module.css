@@ -1,0 +1,284 @@
+.root {
+	display: flex;
+	flex-direction: column;
+	block-size: 100%;
+	min-inline-size: 0;
+}
+
+.loading {
+	display: grid;
+	place-items: center;
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+.tools {
+	display: flex;
+	gap: var(--ui-space-2);
+	align-items: center;
+}
+
+.language {
+	padding-inline: var(--ui-space-8);
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	white-space: nowrap;
+}
+
+/* said by the status bar too: it is the first to give way */
+@container (inline-size < 72rem) {
+	.language {
+		display: none;
+	}
+}
+
+.scroller {
+	flex: 1;
+	padding: var(--ui-space-16) var(--ui-space-12) 40vh;
+	overflow: hidden auto;
+	background: var(--ui-color-background);
+	min-block-size: 0;
+}
+
+/* a cell: which run it was, what it says, and what can be done with it over its corner */
+.cell {
+	position: relative;
+	display: grid;
+	grid-template-columns: 2.75rem minmax(0, 1fr);
+	gap: var(--ui-space-8);
+	box-sizing: border-box;
+	padding: var(--ui-space-8) var(--ui-space-16) var(--ui-space-8) 0;
+	border-radius: var(--app-radius-block);
+	outline: none;
+	margin-inline: auto;
+	max-inline-size: 64rem;
+
+	/* the one the keys are for: a mark beside it, no box around */
+	&::before {
+		position: absolute;
+		inset-block: var(--ui-space-8);
+		inset-inline-start: 0;
+		background: transparent;
+		border-radius: var(--ui-radius-full);
+		content: '';
+		inline-size: 3px;
+	}
+
+	&[aria-current]::before {
+		background: var(--ui-color-control-checked);
+	}
+
+	&:focus-visible {
+		background: color-mix(
+			in srgb,
+			var(--ui-color-control-checked) 6%,
+			transparent
+		);
+	}
+}
+
+.count {
+	padding-block-start: var(--ui-space-8);
+	color: var(--ui-color-muted-foreground);
+	font-size: calc(var(--ui-font-size-12) * var(--content-zoom, 1));
+	font-family: var(--viewer-font, var(--ui-font-mono, monospace));
+	text-align: end;
+	white-space: pre;
+}
+
+.gutter {
+	display: grid;
+	align-content: start;
+	justify-items: end;
+
+	& > * {
+		grid-area: 1 / 1;
+	}
+}
+
+/* it takes the place of the number of the run when it may be wanted */
+.run {
+	padding-block-start: var(--ui-space-4);
+	opacity: 0;
+
+	.cell:hover &,
+	.cell[data-state='running'] &,
+	&:focus-within {
+		opacity: 1;
+	}
+}
+
+.cell:hover:has(.run) .count,
+.cell[data-state='running'] .count,
+.gutter:has(.run:focus-within) .count {
+	visibility: hidden;
+}
+
+.cell[data-state='running'] {
+	&::before {
+		background: var(--ui-color-control-checked);
+	}
+
+	& .source {
+		border-color: var(--ui-color-control-checked);
+	}
+}
+
+.alert {
+	flex: none;
+	padding: var(--ui-space-8) var(--ui-space-12);
+
+	& pre {
+		margin: var(--ui-space-6) 0 0;
+		overflow: auto;
+		font-size: var(--ui-font-size-12);
+		font-family: var(--ui-font-mono, monospace);
+		white-space: pre-wrap;
+		max-block-size: 10rem;
+	}
+}
+
+.content {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-8);
+	min-inline-size: 0;
+}
+
+.source {
+	overflow: hidden;
+	background: var(--app-code-ground);
+	border: 1px solid transparent;
+	border-radius: var(--app-radius-tile);
+	transition: border-color var(--ui-duration-fast);
+
+	.cell:hover > .content > & {
+		border-color: var(--app-edge);
+	}
+
+	&:focus-within {
+		border-color: var(--ui-color-control-checked);
+	}
+
+	/* until it comes near, its text holds the room of its editor */
+	& > pre {
+		margin: 0;
+		padding: var(--ui-space-10) var(--ui-space-16);
+		overflow: hidden;
+		font-size: calc(var(--code-size, 13.5px) * var(--content-zoom, 1));
+		font-family: var(--viewer-font, var(--ui-font-mono, monospace));
+		line-height: var(--code-line-height, 1.6);
+	}
+
+	/* the editor is as tall as its text, and the notebook is what scrolls */
+	& [data-code-viewer] {
+		overflow: visible;
+		background: transparent;
+		block-size: auto;
+	}
+
+	& :global(.cm-editor) {
+		background: transparent;
+		block-size: auto;
+	}
+
+	& :global(.cm-gutters) {
+		display: none;
+	}
+
+	& :global(.cm-content) {
+		padding-block: var(--ui-space-10);
+	}
+
+	& :global(.cm-line) {
+		padding-inline: var(--ui-space-16);
+	}
+
+	& :global(.cm-editor:not(.cm-focused) .cm-activeLine) {
+		background: transparent;
+	}
+}
+
+.page {
+	padding-block: var(--ui-space-4);
+}
+
+.outputs {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-8);
+	align-items: flex-start;
+	min-inline-size: 0;
+
+	& > * {
+		max-inline-size: 100%;
+	}
+}
+
+.text {
+	margin: 0;
+	box-sizing: border-box;
+	padding: 0 var(--ui-space-16);
+	overflow: auto;
+	color: var(--ui-color-foreground);
+	font-size: calc(var(--ui-font-size-13) * var(--content-zoom, 1));
+	font-family: var(--viewer-font, var(--ui-font-mono, monospace));
+	line-height: 1.45;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	max-block-size: 40rem;
+	inline-size: 100%;
+
+	&[data-tone='error'] {
+		padding-block: var(--ui-space-12);
+		background: color-mix(
+			in srgb,
+			var(--ui-color-danger-base) 7%,
+			transparent
+		);
+		border-radius: var(--app-radius-tile);
+	}
+}
+
+/* a figure is drawn for a page: its own ground is kept, and a clear one is white */
+.image {
+	background: #ffffff;
+	border-radius: var(--ui-radius-base);
+	margin-inline-start: var(--ui-space-16);
+	max-inline-size: calc(100% - var(--ui-space-16));
+	block-size: auto;
+}
+
+.frame {
+	display: block;
+	border: 0;
+	margin-inline-start: var(--ui-space-16);
+	inline-size: calc(100% - var(--ui-space-16));
+	max-block-size: 40rem;
+}
+
+.note {
+	margin: 0;
+	padding-inline: var(--ui-space-16);
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+}
+
+.actions {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	background: var(--ui-color-card);
+	border: 1px solid var(--app-edge);
+	border-radius: var(--ui-radius-control);
+	box-shadow: var(--ui-shadow-sm);
+	opacity: var(--app-quiet);
+	transition: opacity var(--ui-duration-fast);
+	inset-block-start: calc(var(--ui-space-10) * -1);
+	inset-inline-end: var(--ui-space-24);
+
+	.cell:hover > &,
+	&:focus-within {
+		opacity: 1;
+	}
+}

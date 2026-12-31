@@ -1,0 +1,51 @@
+{
+	"id": "fiordo-dark",
+	"name": "Fiordo",
+	"type": "dark",
+	"colors": {
+		"background": "#071624",
+		"page": "#020f1d",
+		"surface": "#0c1b2a",
+		"foreground": "#e7f0f8",
+		"border": "#203244",
+		"accent": "#63bbf5",
+		"success": "#84dfa5",
+		"warning": "#efcd79",
+		"danger": "#fa9296",
+		"info": "#81d5f0",
+		"fill": "#0076af"
+	},
+	"syntax": {
+		"comment": "#8fa2b6",
+		"keyword": "#77c7fe",
+		"string": "#6ed5ab",
+		"number": "#f1ae6b",
+		"type": "#bcb2fe",
+		"function": "#4dd4db",
+		"name": "#e7f0f8",
+		"meta": "#b0c0d0",
+		"invalid": "#fa9296",
+		"property": "#b2e2e4",
+		"decorator": "#f1ae6b",
+		"tag": "#4dd4db",
+		"attribute": "#f1ae6b"
+	},
+	"ansi": {
+		"black": "#384a5a",
+		"red": "#fc9192",
+		"green": "#75ca8e",
+		"yellow": "#efc876",
+		"blue": "#84b6ff",
+		"magenta": "#d998e8",
+		"cyan": "#5ac7d2",
+		"white": "#b0c0d0",
+		"brightBlack": "#8498ab",
+		"brightRed": "#ffbebd",
+		"brightGreen": "#9ae6ae",
+		"brightYellow": "#fedb92",
+		"brightBlue": "#b5d3ff",
+		"brightMagenta": "#f2b9ff",
+		"brightCyan": "#85e2ed",
+		"brightWhite": "#e7f0f8"
+	}
+}

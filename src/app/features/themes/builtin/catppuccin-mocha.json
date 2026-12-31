@@ -1,0 +1,50 @@
+{
+	"id": "catppuccin-mocha",
+	"ansi": {
+		"black": "#45475a",
+		"red": "#f38ba8",
+		"green": "#a6e3a1",
+		"yellow": "#f9e2af",
+		"blue": "#89b4fa",
+		"magenta": "#f5c2e7",
+		"cyan": "#94e2d5",
+		"white": "#a6adc8",
+		"brightBlack": "#585b70",
+		"brightRed": "#f37799",
+		"brightGreen": "#89d88b",
+		"brightYellow": "#ebd391",
+		"brightBlue": "#74a8fc",
+		"brightMagenta": "#f2aede",
+		"brightCyan": "#6bd7ca",
+		"brightWhite": "#bac2de"
+	},
+	"colors": {
+		"background": "#1e1e2e",
+		"page": "#181825",
+		"surface": "#181825",
+		"foreground": "#cdd6f4",
+		"border": "#1e1e2e",
+		"accent": "#cba6f7",
+		"success": "#a6e3a1",
+		"warning": "#f9e2af",
+		"danger": "#f38ba8",
+		"info": "#94e2d5"
+	},
+	"name": "Catppuccin Mocha",
+	"syntax": {
+		"comment": "#9399b2",
+		"keyword": "#cba6f7",
+		"string": "#a6e3a1",
+		"number": "#fab387",
+		"type": "#f9e2af",
+		"function": "#89b4fa",
+		"name": "#cdd6f4",
+		"meta": "#9399b2",
+		"invalid": "#f38ba8",
+		"property": "#f9e2af",
+		"decorator": "#89b4fa",
+		"tag": "#89b4fa",
+		"operator": "#94e2d5"
+	},
+	"type": "dark"
+}

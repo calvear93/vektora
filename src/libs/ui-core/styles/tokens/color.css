@@ -1,0 +1,115 @@
+/*
+ * Colors of the light theme that are not those of the app: the neutral scale, the surfaces and
+ * the status colors. The color of the app and everything that follows it are in primary.css; the
+ * dark theme and the high contrast redefine these tokens (themes/).
+ *
+ * The neutrals are a gray with a cool cast, a breath of the blue of the app: enough to tell the
+ * page from what lies on it, and not a tint of it.
+ */
+
+@layer ui.tokens {
+	:root {
+		--ui-color-neutral-50: #edeef0;
+		--ui-color-neutral-100: #d9dadd;
+		--ui-color-neutral-200: #c7c8cc;
+		--ui-color-neutral-300: #818186;
+		--ui-color-neutral-400: #4b4e54;
+		--ui-color-neutral-500: #30343a;
+		--ui-color-neutral-900: #000000;
+
+		/* surfaces */
+		--ui-color-background: #fdfdff;
+		--ui-color-card: #f8f9fc;
+		--ui-color-popover: #ffffff;
+
+		/* a window that holds cards: its ground, and what is raised from it. In every theme
+		   the card is the lighter of the two */
+		--ui-color-sheet: var(--ui-color-page);
+		--ui-color-sheet-card: var(--ui-color-popover);
+		--ui-color-muted: var(--ui-color-neutral-50);
+		--ui-color-border: var(--ui-color-neutral-100);
+
+		/* the edge of a control is what tells it from the page: 3:1 on every surface */
+		--ui-color-input: var(--ui-color-neutral-300);
+		--ui-color-input-hover: var(--ui-color-neutral-400);
+
+		/* the rest of a track (a slider): its knob and its fill tell the value, not this */
+		--ui-color-input-subtle: var(--ui-color-neutral-100);
+		--ui-color-placeholder: #63666b;
+
+		/* a hovered row, item or day: a breath of its own ink, visible on any surface */
+		--ui-color-hover: color-mix(in srgb, currentcolor 8%, transparent);
+		--ui-color-overlay: rgb(0, 0, 0, 0.32);
+		--ui-color-disabled: var(--ui-color-neutral-200);
+		--ui-color-disabled-subtle: var(--ui-color-neutral-50);
+
+		/* the knob of a switch, the text on a solid fill: light in every theme */
+		--ui-color-on-fill: #ffffff;
+		--ui-color-knob: #ffffff;
+		--ui-color-knob-checked: #ffffff;
+
+		/* the thumb that slides under the chosen segment */
+		--ui-color-thumb: #ffffff;
+
+		/* destructive: a red for accents, a deeper fill for buttons with white text */
+		--ui-color-destructive: #d93848;
+		--ui-color-destructive-foreground: #ffffff;
+		--ui-color-destructive-fill: #c12a3a;
+
+		/* what goes ahead and lets more happen than the usual: an orange, with its text */
+		--ui-color-caution-fill: #b9560a;
+		--ui-color-caution-foreground: #ffffff;
+		--ui-color-warning-fill: #f2c037;
+		--ui-color-warning-fill-foreground: #2a1e00;
+
+		/* status: strong (lines, icons), base (borders), subtle (fills), text (AA on subtle).
+		   The information is a teal: a blue would be taken for the color of the app */
+		--ui-color-info-strong: #0d7fa8;
+		--ui-color-info-base: #7cc3dc;
+		--ui-color-info-subtle: #d9eff7;
+		--ui-color-info-text: #0b617f;
+		--ui-color-success-strong: #1c8a52;
+		--ui-color-success-base: #84c9a3;
+		--ui-color-success-subtle: #d5f5de;
+		--ui-color-success-text: #136a3d;
+		--ui-color-warning-strong: #e3a008;
+		--ui-color-warning-base: #ecc55a;
+		--ui-color-warning-subtle: #fbefcf;
+		--ui-color-warning-text: #7a5200;
+		--ui-color-danger-strong: #d93848;
+		--ui-color-danger-base: #f0a0a8;
+		--ui-color-danger-subtle: #ffe1e2;
+		--ui-color-danger-text: #a41f2d;
+
+		/* the border of an invalid control, a danger graphic: 3:1 on every surface */
+		--ui-color-danger-line: #d02f40;
+
+		/* the chart palette (categorical, in this order): no color of the app, so a series
+		   keeps its color whatever accent the person chose; each 3.9:1 or more on the card
+		   and the page, white */
+		--ui-chart-1: #2b6bdc;
+		--ui-chart-2: #c75f00;
+		--ui-chart-3: #00808a;
+		--ui-chart-4: #c2367f;
+		--ui-chart-5: #6e4fc4;
+		--ui-chart-6: #27933e;
+
+		/* what is changed and not applied yet */
+		--ui-color-pending: #c2560a;
+		--ui-color-pending-text: #a04604;
+
+		/* the kinds of action and of thing, by the colour of their icon: 3:1 or more on what
+		   floats, also under the pointer */
+		--ui-tone-agent: #b9560a;
+		--ui-tone-create: #007e7a;
+		--ui-tone-edit: #c2367f;
+		--ui-tone-git: #7a56c8;
+		--ui-tone-open: #2e62c9;
+		--ui-tone-run: #1c8a52;
+		--ui-tone-settings: #5f6168;
+		--ui-tone-star: #9a6b00;
+		--ui-tone-terminal: #0d7fa8;
+
+		color-scheme: light;
+	}
+}

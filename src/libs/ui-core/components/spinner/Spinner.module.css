@@ -1,0 +1,33 @@
+@layer ui.components {
+	.root {
+		--ui-loader-size: var(--ui-size-icon-sm);
+		--ui-loader-weight: 1.5;
+
+		display: inline-flex;
+		gap: var(--ui-space-8);
+		align-items: center;
+		font-size: var(--ui-font-size-14);
+
+		&[data-size='md'] {
+			--ui-loader-size: var(--ui-size-icon-lg);
+			--ui-loader-weight: 1.25;
+		}
+
+		&[data-size='lg'] {
+			--ui-loader-size: 40px;
+			--ui-loader-weight: 1;
+		}
+	}
+
+	.block {
+		display: flex;
+		justify-content: center;
+		padding: var(--ui-space-48) var(--ui-space-16);
+		color: var(--ui-color-control-checked);
+	}
+
+	.label {
+		color: var(--ui-color-foreground);
+		line-height: 1;
+	}
+}

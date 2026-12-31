@@ -1,0 +1,41 @@
+.dialog {
+	inline-size: min(92vw, 90rem);
+	max-inline-size: none;
+}
+
+.root {
+	position: relative;
+	overflow: hidden;
+	background: var(--app-desk);
+	border: 1px solid var(--app-edge);
+	border-radius: var(--app-radius-block);
+	block-size: min(74vh, 60rem);
+}
+
+.pane {
+	overflow: hidden;
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+	block-size: 100%;
+
+	&:active {
+		cursor: grabbing;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--ui-color-control-checked);
+		outline-offset: -2px;
+	}
+}
+
+/* zoomed from its corner, which is where the view is counted from */
+.drawing {
+	inline-size: max-content;
+	transform-origin: 0 0;
+
+	& svg {
+		display: block;
+		max-inline-size: none;
+	}
+}

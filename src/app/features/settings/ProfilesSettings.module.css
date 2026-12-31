@@ -1,0 +1,88 @@
+.actions {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+}
+
+.command {
+	font-size: var(--ui-font-size-12);
+	overflow-wrap: anywhere;
+}
+
+.form {
+	display: grid;
+	gap: var(--ui-space-16);
+}
+
+.formActions {
+	display: flex;
+	gap: var(--ui-space-8);
+	justify-content: space-between;
+	padding-block-start: var(--ui-space-8);
+	border-block-start: 1px solid var(--ui-color-line-soft);
+}
+
+/* how the tabs of the shell look: its icon and its colour, side by side */
+.look {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--ui-space-12);
+	align-items: start;
+}
+
+/* the padding is of each row, as in the other groups */
+.profiles.profiles {
+	padding: 0;
+}
+
+.row {
+	flex: 1;
+	flex-wrap: nowrap;
+	min-inline-size: 0;
+	padding-inline: 0;
+
+	/* the line is of the whole profile, with its icon */
+	border: 0;
+
+	/* in a narrow column its name gives way, not its buttons */
+	& > :first-child {
+		min-inline-size: 0;
+	}
+}
+
+.profile {
+	position: relative;
+	display: flex;
+	gap: var(--ui-space-10);
+	align-items: center;
+	padding-inline: var(--ui-space-16);
+	transition: background-color var(--ui-duration-fast);
+
+	& + & {
+		border-block-start: 1px solid var(--ui-color-line-soft);
+	}
+
+	/* its place while it is dragged: a gap of its size */
+	&[data-lifted] {
+		background: color-mix(
+			in srgb,
+			var(--ui-color-foreground) 8%,
+			transparent
+		);
+		border-color: transparent;
+		border-radius: var(--ui-radius-base);
+
+		& > * {
+			opacity: 0;
+		}
+	}
+}
+
+/* where a profile is taken from to move it */
+.grip {
+	flex: none;
+	margin-inline: calc(-1 * var(--ui-space-8)) 0;
+	color: var(--ui-color-foreground-soft);
+	cursor: grab;
+	touch-action: none;
+}

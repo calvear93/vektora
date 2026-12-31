@@ -1,0 +1,23 @@
+.trusted {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-4);
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	& li {
+		display: flex;
+		gap: var(--ui-space-8);
+		align-items: center;
+		justify-content: space-between;
+		min-inline-size: 0;
+	}
+
+	& code {
+		color: var(--ui-color-foreground-soft);
+		font-size: var(--ui-font-size-12);
+		overflow-wrap: anywhere;
+	}
+}

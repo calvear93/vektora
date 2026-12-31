@@ -1,0 +1,63 @@
+/* The way to the terminal: a small console, dark in every theme, so its icon tells it. */
+.button {
+	display: inline-flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	padding: 0 var(--ui-space-12) 0 var(--ui-space-4);
+	color: var(--ui-color-foreground);
+	font-weight: 500;
+	font-size: var(--ui-font-size-13);
+	font-family: inherit;
+	white-space: nowrap;
+	background: none;
+	border: 1px solid var(--ui-color-line);
+	border-radius: var(--ui-radius-control);
+	cursor: pointer;
+	transition: background-color var(--ui-duration-fast)
+		var(--ui-easing-default);
+	min-block-size: var(--ui-size-control-sm);
+
+	&:hover {
+		background: var(--ui-color-hover);
+		border-color: var(--ui-color-input-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: 2px;
+	}
+
+	&[data-small] {
+		padding-inline: var(--ui-space-4);
+
+		& > .text {
+			display: none;
+		}
+	}
+}
+
+.plate {
+	display: grid;
+	flex: none;
+	place-items: center;
+	color: #7ee2a8;
+	background: #15171c;
+	border-radius: var(--ui-radius-sm, 6px);
+	box-shadow: 0 0 0 1px rgb(255, 255, 255, 0.14);
+	inline-size: 2rem;
+	block-size: 1.5rem;
+
+	& > svg {
+		stroke-width: 2.4;
+	}
+}
+
+@container (inline-size < 34rem) {
+	.button {
+		padding-inline: var(--ui-space-4);
+	}
+
+	.text {
+		display: none;
+	}
+}

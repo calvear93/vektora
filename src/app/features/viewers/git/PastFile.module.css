@@ -1,0 +1,37 @@
+.past {
+	display: flex;
+	flex-direction: column;
+	block-size: 100%;
+	min-block-size: 0;
+}
+
+.head {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	gap: var(--ui-space-4) var(--ui-space-8);
+	align-items: center;
+	padding: var(--ui-space-4) var(--ui-space-8);
+	font-size: var(--ui-font-size-13);
+	background: color-mix(in srgb, var(--ui-color-info-base) 9%, transparent);
+	border-block-end: 1px solid var(--app-edge);
+}
+
+.where {
+	flex: 1 1 12rem;
+	min-inline-size: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.wait {
+	display: grid;
+	flex: 1;
+	place-items: center;
+}
+
+.text {
+	flex: 1;
+	min-block-size: 0;
+}

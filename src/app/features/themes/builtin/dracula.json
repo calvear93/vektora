@@ -1,0 +1,50 @@
+{
+	"id": "dracula",
+	"ansi": {
+		"black": "#21222c",
+		"red": "#ff5555",
+		"green": "#50fa7b",
+		"yellow": "#f1fa8c",
+		"blue": "#bd93f9",
+		"magenta": "#ff79c6",
+		"cyan": "#8be9fd",
+		"white": "#f8f8f2",
+		"brightBlack": "#6272a4",
+		"brightRed": "#ff6e6e",
+		"brightGreen": "#69ff94",
+		"brightYellow": "#ffffa5",
+		"brightBlue": "#d6acff",
+		"brightMagenta": "#ff92df",
+		"brightCyan": "#a4ffff",
+		"brightWhite": "#ffffff"
+	},
+	"colors": {
+		"background": "#282a36",
+		"page": "#21222c",
+		"surface": "#21222c",
+		"foreground": "#f8f8f2",
+		"border": "#494b54",
+		"accent": "#bd93f9",
+		"success": "#50fa7b",
+		"warning": "#f1fa8c",
+		"danger": "#ff5555",
+		"info": "#8be9fd"
+	},
+	"name": "Dracula",
+	"syntax": {
+		"comment": "#6272a4",
+		"keyword": "#ff79c6",
+		"string": "#f1fa8c",
+		"number": "#bd93f9",
+		"type": "#8be9fd",
+		"function": "#50fa7b",
+		"name": "#f8f8f2",
+		"meta": "#ff79c6",
+		"invalid": "#ff5555",
+		"variable": "#bd93f9",
+		"decorator": "#50fa7b",
+		"attribute": "#50fa7b",
+		"punctuation": "#f8f8f2"
+	},
+	"type": "dark"
+}

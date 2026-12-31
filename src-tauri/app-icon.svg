@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 5 54 54">
+	<!-- to the edge: beside the others of the taskbar, a margin has it look small -->
+	<defs>
+		<linearGradient id="front" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#30333c" />
+			<stop offset="1" stop-color="#08090c" />
+		</linearGradient>
+		<linearGradient id="back" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#12b5a6" />
+			<stop offset="1" stop-color="#3f6df0" />
+		</linearGradient>
+		<linearGradient id="light" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#fff" stop-opacity=".22" />
+			<stop offset=".5" stop-color="#fff" stop-opacity="0" />
+		</linearGradient>
+	</defs>
+	<!-- the tab behind, in the colour of the app -->
+	<rect x="15" y="6" width="44" height="36" rx="10" fill="url(#back)" />
+	<!-- the one in front, dark as a terminal, with the light that falls on it and its rim -->
+	<rect x="5" y="17" width="46" height="41" rx="11" fill="url(#front)" />
+	<rect x="5" y="17" width="46" height="41" rx="11" fill="url(#light)" />
+	<rect x="5.75" y="17.75" width="44.5" height="39.5" rx="10.25" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="1.5" />
+	<!-- its prompt and its cursor -->
+	<path d="M15 30l8 7-8 7" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+	<rect x="29" y="33" width="8" height="12" rx="2.5" fill="#8af3d2" />
+</svg>

@@ -1,0 +1,178 @@
+/* under the tree, which keeps more than half of the room */
+.timeline {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	min-block-size: 0;
+	max-block-size: 45%;
+	border-block-start: 1px solid var(--ui-color-line-soft);
+}
+
+.head {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-4);
+	align-items: center;
+	padding: var(--ui-space-4) var(--ui-space-8);
+	min-block-size: 2.125rem;
+}
+
+.toggle {
+	display: flex;
+	flex: 1;
+	gap: var(--ui-space-6);
+	align-items: center;
+	padding: var(--ui-space-4);
+	overflow: hidden;
+	color: var(--ui-color-foreground);
+	font: inherit;
+	font-weight: 600;
+	font-size: var(--ui-font-size-13);
+	white-space: nowrap;
+	text-align: start;
+	background: none;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	cursor: pointer;
+	min-inline-size: 0;
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: calc(var(--ui-ring-width) * -1);
+	}
+
+	& > small {
+		overflow: hidden;
+		color: var(--ui-color-muted-foreground);
+		font-weight: 400;
+		font-size: var(--ui-font-size-12);
+		text-overflow: ellipsis;
+	}
+}
+
+.tools {
+	display: flex;
+	flex: none;
+
+	& [aria-pressed='true'] {
+		color: var(--ui-color-link);
+		background: var(--ui-color-hover);
+	}
+}
+
+.body {
+	flex: 1;
+	padding: 0 var(--ui-space-8) var(--ui-space-8);
+	overflow: hidden auto;
+	min-block-size: 0;
+}
+
+.none {
+	margin: 0;
+	padding: var(--ui-space-4) var(--ui-space-4) var(--ui-space-8);
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+}
+
+.day {
+	margin: 0;
+	padding: var(--ui-space-6) var(--ui-space-8) var(--ui-space-2);
+	color: var(--ui-color-muted-foreground);
+	font-weight: 500;
+	font-size: var(--ui-font-size-11);
+
+	&::first-letter {
+		text-transform: uppercase;
+	}
+}
+
+.list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* one line each: what happened, and when */
+.entry {
+	--tone: var(--ui-color-muted-foreground);
+
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	gap: 0 var(--ui-space-8);
+	align-items: center;
+	padding: var(--ui-space-4) var(--ui-space-8);
+	color: var(--ui-color-foreground);
+	font: inherit;
+	font-size: var(--ui-font-size-13);
+	text-align: start;
+	background: none;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	cursor: pointer;
+	inline-size: 100%;
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: calc(var(--ui-ring-width) * -1);
+	}
+
+	&[data-entry='commit'] {
+		--tone: var(--ui-color-warning-text);
+	}
+
+	&[data-entry='beforeClaude'] {
+		--tone: var(--ui-color-link);
+	}
+
+	& > svg {
+		color: var(--tone);
+	}
+
+	/* in detail, what is known of it goes under its name */
+	[data-look='detail'] & {
+		align-items: start;
+
+		& > svg {
+			margin-block-start: 0.2em;
+		}
+
+		& > .about {
+			grid-column: 2;
+		}
+	}
+}
+
+.what,
+.about {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.about {
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	font-variant-numeric: tabular-nums;
+
+	& ins {
+		color: var(--ui-color-success-text);
+		text-decoration: none;
+	}
+
+	& del {
+		color: var(--ui-color-danger-text);
+		text-decoration: none;
+	}
+}
+
+.by > code {
+	font-size: inherit;
+}

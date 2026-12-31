@@ -1,0 +1,199 @@
+.view {
+	display: flex;
+	background: var(--app-desk);
+	inline-size: 100%;
+	block-size: 100%;
+	min-inline-size: 0;
+	container-type: inline-size;
+}
+
+.loading {
+	display: grid;
+	flex: 1;
+	place-items: center;
+}
+
+.main {
+	position: relative;
+	flex: 1;
+	min-inline-size: 0;
+}
+
+.scroller {
+	overflow: auto;
+	block-size: 100%;
+
+	&:focus-visible {
+		outline: none;
+	}
+}
+
+.pages {
+	position: relative;
+}
+
+.page {
+	position: absolute;
+	inset-inline: 0;
+	margin-inline: auto;
+	background: #ffffff;
+	border-radius: 2px;
+	box-shadow:
+		0 0 0 1px rgb(0 0 0 / 7%),
+		0 6px 20px rgb(0 0 0 / 10%);
+}
+
+/* what is drawn takes the size of the page, also while it is drawn again larger */
+.sheet {
+	overflow: hidden;
+	border-radius: inherit;
+	block-size: 100%;
+
+	& > canvas {
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+	}
+}
+
+.view[data-dark] .sheet {
+	:global([data-theme='dark']) & {
+		filter: invert(0.9) hue-rotate(180deg);
+	}
+}
+
+/* dark pages are of a dark theme */
+.darken {
+	:global(:root:not([data-theme='dark'])) & {
+		display: none;
+	}
+}
+
+/* the text over the drawing, letter over letter: it is not seen, but chosen and found */
+.text {
+	--scale-round-x: 1px;
+	--scale-round-y: 1px;
+	--min-font-size: 1;
+	--text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+	--min-font-size-inv: calc(1 / var(--min-font-size));
+
+	position: absolute;
+	inset: 0;
+	overflow: clip;
+	line-height: 1;
+	text-align: initial;
+	text-size-adjust: none;
+	transform-origin: 0 0;
+	forced-color-adjust: none;
+
+	& :is(span, br) {
+		position: absolute;
+		color: transparent;
+		white-space: pre;
+		transform-origin: 0 0;
+		cursor: text;
+	}
+
+	& > :not(:global(.markedContent)),
+	& :global(.markedContent) span:not(:global(.markedContent)) {
+		--font-height: 0;
+		--scale-x: 1;
+		--rotate: 0deg;
+
+		z-index: 1;
+		font-size: calc(var(--text-scale-factor) * var(--font-height));
+		transform: rotate(var(--rotate)) scaleX(var(--scale-x))
+			scale(var(--min-font-size-inv));
+	}
+
+	& :global(.markedContent) {
+		display: contents;
+	}
+
+	& ::selection {
+		color: transparent;
+		background: rgb(56 104 240 / 28%);
+	}
+
+	& ::highlight(pdf-found) {
+		color: transparent;
+		background-color: rgb(255 208 40 / 42%);
+	}
+
+	& ::highlight(pdf-current) {
+		color: transparent;
+		background-color: rgb(255 132 0 / 60%);
+	}
+}
+
+.links {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+
+	& > a {
+		position: absolute;
+		z-index: 2;
+		border-radius: 2px;
+		pointer-events: auto;
+
+		&:hover {
+			background: rgb(56 104 240 / 12%);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ui-color-ring);
+		}
+	}
+}
+
+.find {
+	flex: 0 1 13rem;
+	min-inline-size: 7rem;
+}
+
+.count,
+.of {
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.count {
+	padding-inline: var(--ui-space-4);
+}
+
+.of {
+	padding-inline-end: var(--ui-space-4);
+}
+
+.number {
+	box-sizing: content-box;
+	padding: 0 var(--ui-space-4);
+	color: var(--ui-color-foreground);
+	font: inherit;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+	background: var(--ui-color-hover);
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	block-size: 1.5rem;
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}
+
+.unlock {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+}
+
+/* a narrow pane is for the page */
+@container (inline-size < 40rem) {
+	.view > aside {
+		display: none;
+	}
+}

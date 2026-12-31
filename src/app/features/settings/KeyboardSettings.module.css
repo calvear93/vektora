@@ -1,0 +1,29 @@
+.keys {
+	padding: var(--ui-space-4) var(--ui-space-10);
+	color: inherit;
+	font: inherit;
+	font-size: var(--ui-font-size-13);
+	background: var(--ui-color-surface-2);
+	border: 1px solid var(--ui-color-line);
+	border-radius: var(--ui-radius-control);
+	cursor: pointer;
+	min-inline-size: 5rem;
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: 1px;
+	}
+
+	&[aria-pressed='true'] {
+		border-color: var(--ui-color-control-checked);
+		box-shadow: 0 0 0 1px var(--ui-color-control-checked);
+	}
+}
+
+.shared {
+	color: var(--ui-color-warning-text, var(--ui-color-foreground));
+}

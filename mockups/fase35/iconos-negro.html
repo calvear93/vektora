@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<title>Vektora — ícono F en negro</title>
+		<style>
+			:root {
+				color-scheme: dark;
+				--ground: #17181c;
+				--card: #1f2126;
+				--line: #2e3138;
+				--text: #e8e9ee;
+				--soft: #9a9eab;
+			}
+			:root[data-theme='light'] {
+				color-scheme: light;
+				--ground: #f3f4f7;
+				--card: #fff;
+				--line: #dcdfe6;
+				--text: #17181c;
+				--soft: #5d6270;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				padding: 28px;
+				color: var(--text);
+				font:
+					14px/1.5 'Segoe UI Variable',
+					'Segoe UI',
+					system-ui,
+					sans-serif;
+				background: var(--ground);
+			}
+			header {
+				display: flex;
+				gap: 16px;
+				align-items: baseline;
+				justify-content: space-between;
+				margin-bottom: 20px;
+			}
+			h1 {
+				margin: 0;
+				font-size: 20px;
+			}
+			p {
+				margin: 0;
+				color: var(--soft);
+			}
+			button {
+				padding: 6px 12px;
+				color: inherit;
+				font: inherit;
+				background: var(--card);
+				border: 1px solid var(--line);
+				border-radius: 8px;
+				cursor: pointer;
+			}
+			main {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+				gap: 16px;
+			}
+			article {
+				padding: 18px;
+				background: var(--card);
+				border: 1px solid var(--line);
+				border-radius: 14px;
+			}
+			article[data-chosen] {
+				border-color: #3f8cff;
+				box-shadow: 0 0 0 2px #3f8cff55;
+			}
+			.top {
+				display: flex;
+				gap: 16px;
+				align-items: center;
+			}
+			h2 {
+				margin: 0 0 2px;
+				font-size: 15px;
+			}
+			.sizes {
+				display: flex;
+				gap: 14px;
+				align-items: flex-end;
+				margin: 16px 0;
+			}
+			figure {
+				display: grid;
+				gap: 4px;
+				justify-items: center;
+				margin: 0;
+				color: var(--soft);
+				font-size: 11px;
+			}
+			.places {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 10px;
+				color: var(--soft);
+				font-size: 11px;
+			}
+			.bar {
+				display: flex;
+				gap: 10px;
+				align-items: center;
+				justify-content: center;
+				margin-bottom: 4px;
+				padding: 8px;
+				border-radius: 8px;
+			}
+			.bar.dark {
+				background: #1b1d22;
+			}
+			.bar.light {
+				background: #e9ecf3;
+			}
+			.bar i {
+				display: grid;
+				place-items: center;
+				inline-size: 34px;
+				block-size: 34px;
+				border-radius: 6px;
+			}
+			.bar i[data-own] {
+				background: #ffffff1c;
+				box-shadow: inset 0 -2px 0 #6fb1ff;
+			}
+			.bar.light i[data-own] {
+				background: #0000000f;
+			}
+			.pick {
+				margin-top: 14px;
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<div>
+				<h1>Ícono F (Capas), en negro</h1>
+				<p>La misma silueta, con placa oscura y degradado, al estilo de Windows Terminal. «Actual» es el turquesa ya aplicado.</p>
+			</div>
+			<div>
+				<button id="theme" type="button">Claro / oscuro</button>
+				<button id="copy" type="button">Copiar mi elección</button>
+			</div>
+		</header>
+		<main id="grid"></main>
+		<script>
+			/** The same drawing, with other inks. */
+			const VARIANTS = {
+				N1: {
+					name: 'Grafito',
+					says: 'Negro a grafito, capa trasera gris. Sobrio, el más parecido a Windows Terminal.',
+					a: '#3b3e47', b: '#0d0e12', back: ['#8b90a0', '#5b6070'], prompt: '#fff', cursor: '#fff', rim: '#ffffff26',
+				},
+				N2: {
+					name: 'Negro con capa turquesa',
+					says: 'Placa negra al frente y la capa de atrás conserva el turquesa a azul: se reconoce como el mismo ícono.',
+					a: '#30333c', b: '#08090c', back: ['#12b5a6', '#3f6df0'], prompt: '#fff', cursor: '#8af3d2', rim: '#ffffff22',
+				},
+				N3: {
+					name: 'Negro puro',
+					says: 'Casi sin degradado, con un filo claro arriba. El de más contraste en una barra clara.',
+					a: '#1e1f24', b: '#000', back: ['#55585f', '#2c2e34'], prompt: '#fff', cursor: '#8af3d2', rim: '#ffffff33',
+				},
+				N4: {
+					name: 'Negro azulado',
+					says: 'Azul noche a negro, con la capa trasera azul. Más frío, cercano a Windows 11.',
+					a: '#24304f', b: '#080c18', back: ['#5b8cff', '#2a4fd0'], prompt: '#fff', cursor: '#9fd8ff', rim: '#ffffff22',
+				},
+				N5: {
+					name: 'Carbón con prompt de color',
+					says: 'Todo oscuro; el color va solo en el prompt y el cursor.',
+					a: '#33363e', b: '#0b0c10', back: ['#6a6e7a', '#3c3f48'], prompt: '#2fd4c2', cursor: '#5b8cff', rim: '#ffffff22',
+				},
+				N6: {
+					name: 'Negro con cursor ámbar',
+					says: 'Grafito con un solo acento cálido en el cursor.',
+					a: '#383a42', b: '#0c0d10', back: ['#7d8290', '#4b4f5a'], prompt: '#fff', cursor: '#ffb02e', rim: '#ffffff26',
+				},
+				actual: {
+					name: 'Actual (turquesa)',
+					says: 'El aplicado hoy, para comparar.',
+					a: '#12b5a6', b: '#3f6df0', back: ['#7fd6e8', '#7fd6e8'], prompt: '#fff', cursor: '#fff', rim: '#ffffff00',
+				},
+			};
+			const NEIGHBOURS = [
+				'<rect x="6" y="18" width="52" height="34" rx="6" fill="#f5b83d"/><path d="M6 18a6 6 0 0 1 6-6h14l6 6z" fill="#e09a1f"/>',
+				'<circle cx="32" cy="32" r="25" fill="#2f8fe8"/><circle cx="32" cy="32" r="11" fill="#bfe1ff"/>',
+				'<rect x="6" y="14" width="52" height="36" rx="7" fill="#1f6fd0"/><path d="M10 20l22 15 22-15" fill="none" stroke="#fff" stroke-width="4"/>',
+			];
+			let serial = 0;
+			const svg = (inner, size) =>
+				`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}">${inner}</svg>`;
+			const icon = (key, size) => {
+				const v = VARIANTS[key];
+				const id = ++serial;
+
+				return svg(
+					`<defs>
+						<linearGradient id="f${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${v.a}"/><stop offset="1" stop-color="${v.b}"/></linearGradient>
+						<linearGradient id="k${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${v.back[0]}"/><stop offset="1" stop-color="${v.back[1]}"/></linearGradient>
+						<linearGradient id="l${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+					</defs>
+					<rect x="15" y="6" width="44" height="36" rx="10" fill="url(#k${id})"/>
+					<rect x="5" y="17" width="46" height="41" rx="11" fill="url(#f${id})"/>
+					<rect x="5" y="17" width="46" height="41" rx="11" fill="url(#l${id})"/>
+					<rect x="5.75" y="17.75" width="44.5" height="39.5" rx="10.25" fill="none" stroke="${v.rim}" stroke-width="1.5"/>
+					<path d="M15 30l8 7-8 7" fill="none" stroke="${v.prompt}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+					<rect x="29" y="33" width="8" height="12" rx="2.5" fill="${v.cursor}"/>`,
+					size,
+				);
+			};
+			const bar = (key, light) =>
+				`<div class="bar ${light ? 'light' : 'dark'}">${NEIGHBOURS.slice(0, 2)
+					.map((one) => `<i>${svg(one, 24)}</i>`)
+					.join('')}<i data-own>${icon(key, 24)}</i><i>${svg(NEIGHBOURS[2], 24)}</i></div>`;
+			let chosen = '';
+			const grid = document.querySelector('#grid');
+			const draw = () => {
+				grid.innerHTML = Object.entries(VARIANTS)
+					.map(
+						([key, v]) => `
+						<article ${chosen === key ? 'data-chosen' : ''}>
+							<div class="top">${icon(key, 72)}<div><h2>${key === 'actual' ? '' : `${key} · `}${v.name}</h2><p>${v.says}</p></div></div>
+							<div class="sizes">${[16, 20, 24, 32, 48, 96].map((size) => `<figure>${icon(key, size)}${size}</figure>`).join('')}</div>
+							<div class="places"><div>${bar(key, false)}Barra de tareas oscura</div><div>${bar(key, true)}Barra de tareas clara</div></div>
+							${key === 'actual' ? '' : `<button class="pick" data-key="${key}" type="button">Elegir ${key}</button>`}
+						</article>`,
+					)
+					.join('');
+			};
+
+			grid.addEventListener('click', (event) => {
+				const key = event.target.closest('[data-key]')?.dataset.key;
+
+				if (!key) return;
+				chosen = key;
+				draw();
+			});
+			document.querySelector('#theme').addEventListener('click', () => {
+				const root = document.documentElement;
+
+				root.dataset.theme = root.dataset.theme === 'light' ? '' : 'light';
+			});
+			document.querySelector('#copy').addEventListener('click', () =>
+				navigator.clipboard.writeText(
+					chosen ? `Ícono ${chosen} (${VARIANTS[chosen].name})` : 'Sin elección',
+				),
+			);
+			draw();
+		</script>
+	</body>
+</html>

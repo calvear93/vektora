@@ -1,0 +1,48 @@
+# Words of the trade, that are in no dictionary. One or more to a line, whatever the case.
+
+# software
+api apis app apps async autocompletado autocompletar autocomplete autoguardado backend backends backlog backoff backport backup backups
+bash benchmark benchmarks bool boolean booleano booleanos boolean booleans breakpoint breakpoints buffer buffers bug bugs build builds bundler bytecode
+cacheable cachea cacheado cachear cachés callback callbacks changelog charset checkbox checkboxes checkout checksum chunk chunks cli clipboard clon codec codecs
+codebase codepoint commit commits commitea commitear compilador concurrencia config configs const container containers cookie cookies cors cron
+crud css csv ctrl daemon dashboard dashboards dataset datasets datetime debug debugger debounce debounced decompile deduplicate deduped
+deploy deployment deployments deploys depurador deserialize deserialized desplegable desplegables dev devs diff diffs dirname dockerfile docker dom dropdown dto dtos
+emoji emojis encoding endpoint endpoints enum enums env eslint exe fallback fallbacks favicon feature features fetch fetched fetches filename filenames
+filesystem firewall flag flags foreach formatter framework frameworks frontend fullscreen gitignore gitmoji github gitlab globals glob globs
+gui handler handlers hardcode hardcoded hash hashes heartbeat hotfix hotkey hotkeys hover href html http https icu ide indexado indexar inline
+instancia instanciar int interop iframe javascript jira jotai json jsonc jsx keybinding keybindings keyframe keymap keystroke keystrokes kubernetes lambda
+latencia lexer lifecycle lint linter linting linux localhost localstorage localización lockfile log logger logging logs lookup lookups macos markdown memoize memoized metadata
+metadatos microservice microservices microservicio microservicios middleware middlewares minify minified mock mocked mocks monorepo multilínea multiline mutex namespace namespaces
+nestjs nginx nodejs noop npm npx null nullable nulos oauth objectscript offline offset offsets onboarding online opcodes openapi orm overflow
+param params parsea parseado parsear parser parsers parseable pathname payload payloads perf pipeline pipelines placeholder placeholders plugin plugins png pnpm
+polyfill popover popup popups postgres postgresql powershell pre prefetch prettier preprocessor prod prop props proxy proxies pull push python
+queue query queries react readme readonly redis redirect redirects refactor refactoring refactorización refactorizar refetch regex regexes regexp regresión reintenta reintentar
+render renderer renderers renderiza renderizado renderizar rendered renders repo repos resize resized resizable rest retry rollback rollup rollout runtime runtimes rust
+sandbox sandboxed schema schemas scroll scrollbar scrollea scrollear sdk serializa serializar serializable serialized serializer serverless setup shell shells shim shims shortcut shortcuts sidebar
+singleton singletons slug slugs snapshot snapshots snippet snippets sonarqube spec specs spinner sprint sprints sqlite sql src ssh ssl stack staging stderr stdin stdout storybook
+stringify stub stubs stylelint subagente subagentes subcomando subcommand subdirectory subdominio subfolder submenu submenus submenú submenús submodule submodules subquery subprocess
+substring substrings svg svgs symlink symlinks sync syntax tab tabs tauri tcp testear testeado tls timestamp timestamps timeout timeouts toast toasts todo todos toggle toggled toggles token tokenize tokenizer
+tokens toolbar toolbars toolchain tooltip tooltips trace traces transpile trim tsx tuple tuples txt typeof typescript udp undefined undo unicode unmount unmounted
+unshift unstaged upsert upstream uri uris url urls usability username usernames utf utils uuid uuids viewport vite vitest vscode vue webhook webhooks webpack websocket websockets webview webviews
+whitespace widget widgets wifi wildcard wildcards wordpress workaround workflow workflows workspace workspaces worktree worktrees wrapper wrappers xml xpath yaml yml zod zip zoom
+
+feat chore wip revert amend rebase stash cherry pick
+
+# names
+anthropic apache astro atlassian azure bitbucket chrome chromium claude codex copilot debian vektora edge electron figma firefox gemini git google grafana intersystems
+iphone java kafka kotlin laravel libreoffice microsoft mongodb mysql openai opus oracle outlook php playwright prisma sap sharepoint slack sonnet haiku swift teams ubuntu webkit windows xterm
+
+# clinical
+ambulatoria ambulatorio anamnesis anticoagulación antihipertensivo antihipertensivos biopsia cie ciclo clínica codificación comorbilidad comorbilidades cpt deceso derivación dosificación ecotomografía egreso electrocardiograma
+encounter epicrisis fhir fonasa hemograma hemoglobina hl7 hospitalización icd imagenología inmunización interconsulta interconsultas interoperabilidad interoperable interoperability isapre kinesiología kinesiólogo laboratorio loinc minsal mutualidad mutual observation
+odontograma paciente patient policlínico posología practitioner prestación prestaciones prestador procedimiento rayos resonancia rut rxnorm signos siniestro siniestros snomed somnolencia superintendencia telemedicina
+teleconsulta tomografía traumatología triage triaje trazabilidad vademécum achs suseso diat diep healthshare trakcare irishealth ensemble dicom pacs ris lis his hce ehr emr
+
+# ObjectScript and HL7
+adt cache classmethod classname csp dataclass datatype datatypes devolver dtl globals hisc isobject kill listbuild listget listnext lock macros mumps msh nte obr obx odbc jdbc oid oref orm oru orf persistent pid pv1 quit
+rowid rowspec sqlcode sqlquery storage subscript subscripts tcommit trollback tstart ucase username xdata zen zerror ztrap zwrite
+
+# what is said in Spanish of a program
+clic clics clicar cliquear cursor cursores desmarcar desactiva desactivable desinstalar desinstalador deslizable ejecutable ejecutables encriptado encriptar formateador formatear formatea frontales
+instalador instaladores interlineado miniatura miniaturas píxel píxeles portapapeles predeterminado predeterminada predeterminados previsualización previsualizar recarga reasignar redimensionar redimensionable reescribe
+reiniciar reinicia sobrescribe sobrescribir subcarpeta subcarpetas subproceso subprocesos subrayado timbre validador validadores versionado versionar

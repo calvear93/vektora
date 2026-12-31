@@ -1,0 +1,228 @@
+/*
+ * The bar under the terminal of an agent: an island at its middle with what its session
+ * runs with, the shortcuts of its harness, and what else can be done.
+ */
+
+.bar {
+	container-type: inline-size;
+	display: flex;
+	flex: none;
+	justify-content: center;
+	padding: var(--ui-space-2) var(--ui-space-8) var(--ui-space-8);
+	font-size: var(--ui-font-size-12);
+}
+
+.island {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-2);
+	align-items: center;
+	justify-content: center;
+	padding: var(--ui-space-2) var(--ui-space-4);
+	background: var(--ui-color-card);
+	border: 1px solid var(--ui-color-border);
+	border-radius: var(--app-radius-island);
+	box-shadow: var(--ui-shadow-sm);
+	max-inline-size: 100%;
+
+	/* each control takes the room of what it says, not the room that is left */
+	& > * {
+		flex: none;
+		inline-size: auto;
+	}
+}
+
+.line {
+	margin-inline: var(--ui-space-4);
+	background: var(--ui-color-border);
+	inline-size: 1px;
+	block-size: 1.125rem;
+}
+
+/* what the session runs with, in one button */
+.chip,
+.shortcut {
+	display: inline-flex;
+	gap: var(--ui-space-6);
+	align-items: center;
+	justify-content: center;
+	padding: 0 var(--ui-space-8);
+	color: var(--ui-color-foreground);
+	font: inherit;
+	white-space: nowrap;
+	background: transparent;
+	border: 0;
+	border-radius: var(--ui-radius-control);
+	cursor: default;
+	transition: background-color var(--ui-duration-fast);
+	min-block-size: var(--app-size-list-row, 1.75rem);
+
+	&:hover,
+	&[aria-expanded='true'] {
+		background: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}
+
+.chip > svg:last-child {
+	flex: none;
+	color: var(--ui-color-muted-foreground);
+	inline-size: var(--ui-size-icon-xs);
+	block-size: var(--ui-size-icon-xs);
+}
+
+.said + .said:before {
+	margin-inline-end: var(--ui-space-6);
+	color: var(--ui-color-muted-foreground);
+	content: '·';
+}
+
+/* what else can be done: each icon as big as the one of a shortcut, and quieter */
+button.tool,
+.tool > button {
+	color: var(--ui-color-muted-foreground);
+
+	&:hover,
+	&[aria-expanded='true'],
+	&[aria-pressed='true'] {
+		color: var(--ui-color-foreground);
+	}
+
+	& > svg {
+		inline-size: var(--ui-size-icon-sm);
+		block-size: var(--ui-size-icon-sm);
+	}
+}
+
+/* its shortcuts have the colour of the app: they are of this agent, and not of the bar */
+.shortcut {
+	padding: 0;
+	color: color-mix(
+		in oklab,
+		var(--ui-color-primary) 65%,
+		var(--ui-color-foreground)
+	);
+	font-weight: 600;
+	min-inline-size: var(--app-size-list-row, 1.75rem);
+
+	&[aria-disabled='true'] {
+		opacity: 0.45;
+	}
+}
+
+.session [role='dialog'] {
+	inline-size: auto;
+	max-inline-size: calc(100vw - var(--ui-space-16));
+}
+
+.parts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-4);
+}
+
+.under {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-4);
+	align-items: center;
+	margin-block-start: var(--ui-space-4);
+	padding-block-start: var(--ui-space-4);
+	border-block-start: 1px solid var(--ui-color-line-soft);
+
+	& > p {
+		flex: 1;
+		margin: 0;
+		padding-inline: var(--ui-space-8);
+		color: var(--ui-color-foreground-soft);
+		font-size: var(--ui-font-size-12);
+	}
+}
+
+.part {
+	display: grid;
+	align-content: start;
+	min-inline-size: 9.5rem;
+
+	& + & {
+		padding-inline-start: var(--ui-space-4);
+		border-inline-start: 1px solid var(--ui-color-line-soft);
+	}
+
+	& > p {
+		margin: 0;
+		padding: var(--ui-space-4) var(--ui-space-8);
+		color: var(--ui-color-muted-foreground);
+		font-weight: 600;
+		font-size: var(--ui-font-size-12);
+	}
+
+	& > button {
+		display: flex;
+		gap: var(--ui-space-8);
+		align-items: center;
+		padding: var(--ui-space-6) var(--ui-space-8);
+		color: inherit;
+		font: inherit;
+		font-size: var(--ui-font-size-13);
+		text-align: start;
+		background: none;
+		border: 0;
+		border-radius: var(--ui-radius-base);
+
+		&:hover:not(:disabled) {
+			background: var(--ui-color-hover);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--ui-color-ring);
+			outline-offset: -2px;
+		}
+
+		&:disabled {
+			opacity: 0.5;
+		}
+
+		& > svg:last-child {
+			margin-inline-start: auto;
+		}
+	}
+}
+
+/* beside another pane it says less: the model alone, and then only its mark */
+@container (inline-size < 35rem) {
+	.said + .said {
+		display: none;
+	}
+}
+
+/* what Claude sees of the person has its place in the bar too */
+@container (inline-size < 48rem) {
+	.island:has([data-shared-document]) .said + .said {
+		display: none;
+	}
+}
+
+@container (inline-size < 35rem) {
+	.island:has([data-shared-document]) .said {
+		display: none;
+	}
+}
+
+@container (inline-size < 25rem) {
+	.said {
+		display: none;
+	}
+
+	.line,
+	.chip > svg:last-child {
+		display: none;
+	}
+
+	.island {
+		gap: 0;
+	}
+}

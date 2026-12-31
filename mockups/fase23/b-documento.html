@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>B. El archivo es la página</title>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="api.css">
+<link rel="stylesheet" href="api-b.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="icons.js"></script>
+<script src="api.js"></script>
+<script>
+const FILES = {
+	'reservas.http': ['Reservar un cupo, de principio a fin', 'Entra, busca un cupo libre de la especialidad y lo reserva. Cada paso usa lo que dejó el anterior.'],
+	'en-vivo.http': ['La agenda en vivo', 'Dos formas de enterarse de un cambio sin volver a preguntar.'],
+};
+const fileOf = (id) => TREE.flatMap(({ files }) => files).find(({ ids }) => ids.includes(id));
+const NOTE = { entrar: ['Deja', 'token'], cupos: ['Deja', 'cupoId'], reservar: ['Deja', 'reservaId'] };
+const block = (name, note, inside, more = '') => `<div class="blk1"><div class="h">${name}<span class="faint">${note}</span><span class="grow"></span>${more}</div>${inside}</div>`;
+const unfolded = (id) => {
+	const { name } = REQUESTS[id];
+	const isPost = id === 'reservar' || id === 'mover';
+
+	return `<div class="open1"><div class="hd"><h3>${name}</h3><span class="grow"></span><button class="icon" aria-label="Generar código" title="Generar código">${icon('code')}</button><button class="icon" aria-label="Más">${icon('more')}</button><button class="btn ${isLive(id) ? '' : 'main'}">${isLive(id) ? 'Desconectar' : 'Enviar'}</button></div>
+		<div class="to">${method(id)}<div class="url">${address(id)}</div></div>
+		${isLive(id) ? block(id === 'seguir' ? 'Metadatos' : 'Encabezados', '', pairs(HEADERS.slice(0, 1))) + (id === 'seguir' ? block('Contrato', 'agenda.proto', `<div style="padding:0 6px 8px;font:12.5px/22px var(--mono)">rpc Seguir(<span class="f">SeguirPedido</span>) returns (<span class="k">stream</span> <span class="f">Cambio</span>)</div>`, `<button class="fact">${icon('refresh')}Leer del servidor</button>`) : '') : `
+		${id === 'cupos' ? block('Parámetros', '', pairs(PARAMS)) : ''}
+		${isPost ? block('Cuerpo', 'JSON', `<pre class="ed">${withVars('{\n  "cupo": "{{cupoId}}",\n  "motivo": "control"\n}')}</pre>`) : ''}
+		${block('Encabezados', '', pairs(HEADERS, state.auto ? AUTO : []), `<button class="fact" data-do="auto">${state.auto ? 'Ocultar los automáticos' : 'y 3 automáticos'}</button>`)}
+		${block('Se espera que', '', `<div style="padding:0 6px 4px">${tests()}</div>`)}`}
+		<div class="add">${each(isLive(id) ? [id === 'seguir' ? 'Metadato' : 'Encabezado', 'Mensaje guardado'] : ['Parámetro', 'Cuerpo', 'Script', 'Prueba'], (one) => `<button class="fact">${icon('plus')}${one}</button>`)}</div></div>`;
+};
+const step = (id) => {
+	const { code, method: kind, ms, name, path } = REQUESTS[id];
+	const isNow = id === state.at;
+	const color = code ? { bad: 'bad', ok: 'ok', warn: 'orange' }[tone(code)] : isLive(id) && isNow ? 'ok' : null;
+	const carry = NOTE[id] ? `<div class="carry" style="${isNow ? 'padding-left:14px' : ''}">${NOTE[id][0]} ${withVars(`{{${NOTE[id][1]}}}`)} para los siguientes</div>` : '';
+
+	return `<section class="step ${isNow ? 'now' : ''}"><button class="mark" ${color ? `style="--c:var(--${color})"` : ''} data-go="${id}" aria-label="Enviar desde aquí: ${name}" title="Enviar desde aquí">${icon(code ? (code < 400 ? 'check' : 'close') : isLive(id) && isNow ? 'plug' : 'play')}</button>${isNow ? unfolded(id) : `<button class="head" data-go="${id}">${method(id)}<b>${name}</b><code class="cut grow">${path.replace(/\{\{(\w+)\}\}/gu, '{$1}')}</code>${code ? `<span class="num" style="color:var(--${color});font-weight:600">${code}</span><span class="faint num">${ms} ms</span>` : `<span class="faint">${kind === 'WS' || kind === 'gRPC' ? 'Sin conectar' : 'Sin enviar'}</span>`}</button>`}${carry}</section>`;
+};
+const reply = () => {
+	const { code, ms, name } = REQUESTS[state.at];
+
+	if (isLive(state.at)) return `<div class="bar"><b style="font-weight:600">Mensajes</b><span class="grow"></span>${envPicker()}</div>${live()}`;
+
+	const share = (ms ?? 0) / 143;
+
+	return `<div class="bar"><b class="cut" style="font-weight:600">Respuesta de «${name}»</b><span class="grow"></span>${envPicker()}</div>
+		${code ? `<div class="sum"><div class="n1"><span class="big code-${tone(code)}">${code} ${WORDS[code]}</span><span class="num">${ms} ms</span><span class="num">${sizeOf(state.at)}</span><span class="grow"></span><span class="faint">Hoy, 21:14</span></div><div class="time">${each(STAGES, ([, part, color]) => `<i style="--c:var(--${color});flex:${part}"></i>`)}</div><div class="key1 num">${each(STAGES, ([title, part, color]) => `<span><i class="dot" style="--c:var(--${color})"></i>${title} ${Math.round(part * share)}</span>`)}</div></div>
+		<div class="tabs">${each([['body', 'Cuerpo'], ['headers', 'Encabezados', 4], ['cookies', 'Cookies', 1]], ([id, title, count]) => `<button class="${id === state.part ? 'on' : ''}" data-part="${id}">${title}${count ? `<small class="num">${count}</small>` : ''}</button>`)}<span class="grow"></span>${state.at === 'cupos' && state.part === 'body' ? replyViews() : ''}<button class="icon" aria-label="Buscar en la respuesta">${icon('search')}</button><button class="icon" aria-label="Guardar como ejemplo" title="Guardar como ejemplo">${icon('star')}</button></div>
+		<div class="scrolls" data-keep="reply">${replyBody()}</div>
+		${state.at === 'cupos' ? `<div class="took">${withVars('{{cupoId}}')}<span>toma <code style="font-family:var(--mono)">cupos[0].id</code>, ahora <b>cup_2041</b></span><span class="grow"></span><button class="fact">Cambiar</button></div>` : ''}` : `<div style="flex:1;display:grid;place-content:center;justify-items:center;gap:10px;color:var(--soft);text-align:center"><span>Aún no la envías.</span><button class="btn">${icon('send')}Enviar<span class="faint">Ctrl+Enter</span></button></div>`}`;
+};
+start(() => {
+	const { file, ids } = fileOf(state.at);
+	const [title, about] = FILES[file];
+
+	return `<div class="work"><div class="paper"><div class="files">${each(Object.keys(FILES), (name) => `<button class="f1 ${name === file ? 'on' : ''}" data-go="${name === file ? state.at : fileOf(name === 'reservas.http' ? 'cupos' : 'seguir').ids[1]}">${icon('file-code')}${name}${name === 'reservas.http' ? '<span class="dot" style="--c:var(--warn)" title="Sin guardar"></span>' : ''}</button>`)}<button class="icon" aria-label="Abrir otro archivo">${icon('plus')}</button><span class="grow"></span><button class="icon" aria-label="Ver el texto del archivo" title="Ver el texto del archivo">${icon('braces')}</button><button class="btn">${icon('play')}Ejecutar todo</button></div>
+		<div class="scrolls" data-keep="doc"><div class="doc"><div class="intro"><h2>${title}</h2><p>${about}</p><div class="shared"><span class="faint">Para todas:</span><button class="fact" style="background:var(--field)">${icon('list')}2 encabezados</button><button class="fact" style="background:var(--field)">${icon('key')}Token Bearer</button></div></div>${each(ids, step)}</div></div></div>
+		<div class="reply">${reply()}</div></div>`;
+});
+</script>
+</body>
+</html>

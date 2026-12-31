@@ -1,0 +1,17 @@
+### List
+GET https://api.example.com/users
+
+<> ./list.200.json
+<>	answers/list empty.json
+
+### Create
+POST https://api.example.com/users
+Content-Type: text/html
+
+<> this one is sent: something follows it
+<b>Ana</b>
+
+<> ./create.201.json
+
+###
+GET https://api.example.com/none

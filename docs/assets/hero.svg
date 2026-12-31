@@ -1,0 +1,87 @@
+<!-- Source of hero.png (README): edit here, then run node docs/assets/render.mjs hero -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+	<title id="title">Vektora</title>
+	<desc id="desc">Vektora, a light terminal and agent workbench. A card lists four tabs and what each one is at: working, waiting for you, done, and a shell.</desc>
+	<defs>
+		<style>
+			@font-face {
+				font-family: Inter;
+				font-weight: 100 900;
+				src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2');
+			}
+			text { font-family: Inter, 'Segoe UI', sans-serif; fill: #fff; }
+			.name { font-size: 76px; font-weight: 700; letter-spacing: -2.5px; }
+			.says { font-size: 24px; font-weight: 400; fill: #c9d2e3; }
+			.chip { font-size: 16px; font-weight: 500; fill: #e6ecf7; }
+			.tab { font-size: 17px; font-weight: 600; }
+			.state { font-size: 15px; font-weight: 400; fill: #a9b4c8; }
+		</style>
+		<clipPath id="frame"><rect width="1200" height="420" rx="28" /></clipPath>
+		<linearGradient id="front" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#30333c" /><stop offset="1" stop-color="#08090c" />
+		</linearGradient>
+		<linearGradient id="back" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#12b5a6" /><stop offset="1" stop-color="#3f6df0" />
+		</linearGradient>
+		<linearGradient id="light" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#fff" stop-opacity=".22" /><stop offset=".5" stop-color="#fff" stop-opacity="0" />
+		</linearGradient>
+	</defs>
+	<g clip-path="url(#frame)">
+		<rect width="1200" height="420" fill="#10151f" />
+		<!-- the tab of the icon again, far larger, behind the card as behind the terminal -->
+		<rect x="872" y="-130" width="520" height="440" rx="96" fill="url(#back)" />
+
+		<!-- the icon, as in public/icon.svg -->
+		<g transform="translate(56 96) scale(3.3) translate(-5 -5)">
+			<rect x="15" y="6" width="44" height="36" rx="10" fill="url(#back)" />
+			<rect x="5" y="17" width="46" height="41" rx="11" fill="url(#front)" />
+			<rect x="5" y="17" width="46" height="41" rx="11" fill="url(#light)" />
+			<rect x="5.75" y="17.75" width="44.5" height="39.5" rx="10.25" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="1.5" />
+			<path d="M15 30l8 7-8 7" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+			<rect x="29" y="33" width="8" height="12" rx="2.5" fill="#8af3d2" />
+		</g>
+
+		<text class="name" x="284" y="172">Vektora</text>
+		<text class="says" x="288" y="218">A light terminal and a workbench</text>
+		<text class="says" x="288" y="250">for the agents you already use.</text>
+		<g transform="translate(288 286)">
+			<g fill="#fff" fill-opacity=".1">
+				<rect width="104" height="36" rx="18" /><rect x="114" width="92" height="36" rx="18" />
+				<rect x="216" width="56" height="36" rx="18" /><rect x="282" width="56" height="36" rx="18" />
+				<rect x="348" width="112" height="36" rx="18" />
+			</g>
+			<g text-anchor="middle">
+				<text class="chip" x="52" y="24">Terminal</text><text class="chip" x="160" y="24">Agents</text>
+				<text class="chip" x="244" y="24">Git</text><text class="chip" x="310" y="24">API</text>
+				<text class="chip" x="404" y="24">Databases</text>
+			</g>
+		</g>
+
+		<!-- four tabs, and what each one is at -->
+		<g transform="translate(808 62)">
+			<rect width="336" height="296" rx="24" fill="#0b0e15" stroke="#fff" stroke-opacity=".12" stroke-width="1.5" />
+			<rect x="14" y="14" width="308" height="64" rx="14" fill="#1b2a4d" stroke="#5b86f5" stroke-width="1.5" />
+			<g transform="translate(14 14)">
+				<circle cx="32" cy="32" r="11" fill="none" stroke="#5b86f5" stroke-opacity=".35" stroke-width="3.5" />
+				<path d="M32 21a11 11 0 0 1 11 11" fill="none" stroke="#7fa2ff" stroke-width="3.5" stroke-linecap="round" />
+				<text class="tab" x="62" y="29">api</text><text class="state" x="62" y="49">Working on the tests</text>
+			</g>
+			<g transform="translate(14 82)">
+				<circle cx="32" cy="32" r="13" fill="#e8a13a" />
+				<path d="M32 25v8" stroke="#10151f" stroke-width="3.5" stroke-linecap="round" /><circle cx="32" cy="38.5" r="2.1" fill="#10151f" />
+				<text class="tab" x="62" y="29">docs</text><text class="state" x="62" y="49">Waiting for you: a plan</text>
+			</g>
+			<g transform="translate(14 150)">
+				<circle cx="32" cy="32" r="13" fill="#2fb67c" />
+				<path d="M26 32.5l4.2 4.2 7.8-8.4" fill="none" stroke="#10151f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+				<text class="tab" x="62" y="29">data</text><text class="state" x="62" y="49">Done, 4 files changed</text>
+			</g>
+			<g transform="translate(14 218)">
+				<rect x="19" y="20" width="26" height="24" rx="6" fill="#2c3342" />
+				<path d="M26 28l4.5 4-4.5 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+				<text class="tab" x="62" y="29">PowerShell</text><text class="state" x="62" y="49">~/projects/api</text>
+			</g>
+		</g>
+	</g>
+</svg>

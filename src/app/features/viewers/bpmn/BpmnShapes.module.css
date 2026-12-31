@@ -1,0 +1,336 @@
+/*
+ * The colours say what a node is for: where a flow begins, waits, ends and forks. What is
+ * done in it, most of what is drawn, has none.
+ */
+.node {
+	--ink: var(--ui-color-foreground-soft);
+	--stroke: color-mix(
+		in srgb,
+		var(--ui-color-foreground) 48%,
+		var(--ui-color-card)
+	);
+	--fill: var(--ui-color-card);
+
+	outline: none;
+	cursor: pointer;
+
+	&[data-type='startEvent'] {
+		--ink: var(--ui-color-success-text);
+		--stroke: var(--ui-color-success-strong);
+		--fill: color-mix(
+			in srgb,
+			var(--ui-color-success-subtle) 60%,
+			var(--ui-color-card)
+		);
+	}
+
+	&[data-type='boundaryEvent'],
+	&[data-type='catchEvent'],
+	&[data-type='throwEvent'] {
+		--ink: var(--ui-color-info-text);
+		--stroke: var(--ui-color-info-strong);
+		--fill: color-mix(
+			in srgb,
+			var(--ui-color-info-subtle) 60%,
+			var(--ui-color-card)
+		);
+	}
+
+	&[data-type='endEvent'] {
+		--ink: var(--ui-color-danger-text);
+		--stroke: var(--ui-color-danger-strong);
+		--fill: color-mix(
+			in srgb,
+			var(--ui-color-danger-subtle) 60%,
+			var(--ui-color-card)
+		);
+	}
+
+	&[data-family='gateway'] {
+		--ink: var(--ui-color-warning-text);
+		--stroke: color-mix(
+			in srgb,
+			var(--ui-color-warning-strong) 78%,
+			var(--ui-color-foreground)
+		);
+		--fill: color-mix(
+			in srgb,
+			var(--ui-color-warning-subtle) 60%,
+			var(--ui-color-card)
+		);
+	}
+
+	&[data-family='lane'],
+	&[data-family='pool'],
+	&[data-open] {
+		--stroke: color-mix(
+			in srgb,
+			var(--ui-color-foreground) 26%,
+			var(--ui-color-card)
+		);
+	}
+
+	/* a sub-process that is open lets see where it is */
+	&[data-family='activity'][data-open] {
+		--fill: color-mix(in srgb, var(--ui-color-foreground) 3%, transparent);
+	}
+
+	/* what is in a pool is what is looked at: the pool answers by its name */
+	&[data-family='lane'],
+	&[data-family='pool'] {
+		--fill: color-mix(in srgb, var(--ui-color-card) 55%, transparent);
+	}
+
+	&[data-family='lane'] {
+		--fill: none;
+	}
+}
+
+.body {
+	fill: var(--fill);
+	stroke: var(--stroke);
+	stroke-width: 1.25;
+
+	.node[data-family='event'] & {
+		stroke-width: 1.5;
+	}
+
+	.node[data-type='endEvent'] & {
+		stroke-width: 3;
+	}
+
+	.node[data-type='callActivity'] & {
+		stroke-width: 3;
+	}
+
+	.node[data-type='eventSubProcess'] & {
+		stroke-width: 1.5;
+		stroke-dasharray: 1.5 4;
+		stroke-linecap: round;
+	}
+
+	.node[data-soft] & {
+		stroke-dasharray: 5 3;
+	}
+
+	.node[data-family='lane'] &,
+	.node[data-family='pool'] & {
+		pointer-events: none;
+	}
+
+	.node[data-family='activity']:hover &,
+	.node[data-family='data']:hover & {
+		stroke: color-mix(
+			in srgb,
+			var(--ui-color-foreground) 70%,
+			var(--ui-color-card)
+		);
+	}
+}
+
+.blank {
+	fill: var(--ui-color-card);
+	stroke: var(--stroke);
+	stroke-width: 1.25;
+}
+
+.inner {
+	fill: none;
+	stroke: var(--stroke);
+	stroke-width: 1.25;
+
+	.node[data-soft] & {
+		stroke-dasharray: 5 3;
+	}
+}
+
+.band {
+	fill: color-mix(in srgb, var(--ui-color-foreground) 5%, transparent);
+
+	.node[data-family='lane'] & {
+		fill: transparent;
+	}
+
+	.node:hover & {
+		fill: color-mix(in srgb, var(--ui-color-foreground) 9%, transparent);
+	}
+}
+
+.bracket {
+	fill: none;
+	stroke: var(--stroke);
+	stroke-width: 1.25;
+}
+
+.clear {
+	fill: transparent;
+}
+
+/* a group is around others, and does not take the pointer from them */
+.outline {
+	pointer-events: stroke;
+	fill: none;
+	stroke: var(--stroke);
+	stroke-width: 1.25;
+	stroke-dasharray: 8 4 1.5 4;
+	stroke-linecap: round;
+}
+
+.glyph {
+	pointer-events: none;
+	fill: none;
+	stroke: var(--ink);
+	stroke-width: 1.75;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.solid {
+	fill: var(--ink);
+}
+
+.cut {
+	stroke: var(--ui-color-card);
+}
+
+.name,
+.title,
+.note,
+.beside {
+	font-size: 11px;
+	font-family: var(--ui-font-body);
+	text-anchor: middle;
+	fill: var(--ui-color-foreground);
+}
+
+.name {
+	font-weight: 500;
+}
+
+.title {
+	font-weight: 600;
+	fill: var(--ui-color-foreground-soft);
+}
+
+.note {
+	text-anchor: start;
+	fill: var(--ui-color-foreground-soft);
+}
+
+/* over the lines it is beside: the ground shows around its letters */
+.beside {
+	fill: var(--ui-color-foreground-soft);
+	paint-order: stroke;
+	stroke: color-mix(in srgb, var(--ui-color-card) 50%, var(--app-desk));
+	stroke-width: 3;
+	stroke-linejoin: round;
+}
+
+.ring {
+	display: none;
+	pointer-events: none;
+	fill: none;
+	stroke: var(--ui-color-control-checked);
+	stroke-width: 2;
+
+	.node[data-found] & {
+		display: inline;
+		stroke: var(--ui-color-warning-strong);
+		stroke-dasharray: 4 3;
+	}
+
+	.node[data-found='current'] & {
+		stroke-width: 3;
+		stroke-dasharray: none;
+	}
+
+	.node[aria-pressed='true'] & {
+		display: inline;
+		stroke: var(--ui-color-control-checked);
+		stroke-dasharray: none;
+	}
+
+	.node:focus-visible & {
+		display: inline;
+		stroke: var(--ui-color-ring);
+		stroke-width: 3;
+		stroke-dasharray: none;
+	}
+}
+
+.edge {
+	--line: color-mix(
+		in srgb,
+		var(--ui-color-foreground) 58%,
+		var(--ui-color-card)
+	);
+
+	cursor: pointer;
+	transition: opacity var(--ui-duration-fast);
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+
+	&:hover {
+		--line: var(--ui-color-foreground);
+	}
+
+	&[data-state='active'],
+	&[data-selected] {
+		--line: var(--ui-color-control-checked);
+	}
+
+	&[data-state='dim'] {
+		opacity: 0.3;
+	}
+}
+
+.line {
+	pointer-events: none;
+	fill: none;
+	stroke: var(--line);
+	stroke-width: 1.4;
+
+	.edge[data-state='active'] &,
+	.edge[data-selected] & {
+		stroke-width: 2.2;
+	}
+
+	.edge[data-type='messageFlow'] & {
+		stroke-dasharray: 7 4;
+	}
+
+	.edge[data-type='association'] &,
+	.edge[data-type='dataAssociation'] & {
+		stroke-dasharray: 1 4;
+		stroke-linecap: round;
+	}
+}
+
+/* a thin line is hard to press: what is around it is part of it */
+.reach {
+	pointer-events: stroke;
+	fill: none;
+	stroke: transparent;
+	stroke-width: 12;
+}
+
+.arrow {
+	fill: var(--line);
+}
+
+.hollow {
+	fill: var(--ui-color-card);
+	stroke: var(--line);
+	stroke-width: 1.4;
+	stroke-linejoin: round;
+}
+
+.open {
+	fill: none;
+	stroke: var(--line);
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}

@@ -1,0 +1,51 @@
+{
+	"id": "vercel-2024-dark",
+	"ansi": {
+		"black": "#1f2430",
+		"red": "#d14d41",
+		"green": "#00ca51",
+		"yellow": "#e5b800",
+		"blue": "#47a8ff",
+		"magenta": "#4cc0ba",
+		"cyan": "#4cc0ba",
+		"white": "#c9d1e0",
+		"brightBlack": "#6b7590",
+		"brightRed": "#d14d41",
+		"brightGreen": "#00ca51",
+		"brightYellow": "#e5b800",
+		"brightBlue": "#47a8ff",
+		"brightMagenta": "#4cc0ba",
+		"brightCyan": "#4cc0ba",
+		"brightWhite": "#ffffff"
+	},
+	"colors": {
+		"background": "#000000",
+		"page": "#000000",
+		"surface": "#0d0d0d",
+		"foreground": "#ededed",
+		"border": "#212121",
+		"accent": "#47a8ff",
+		"success": "#00ca51",
+		"warning": "#e5b800",
+		"danger": "#d14d41",
+		"info": "#4cc0ba"
+	},
+	"name": "Vercel 2024 Dark",
+	"syntax": {
+		"comment": "#a3a3a3",
+		"keyword": "#ff4c8d",
+		"string": "#00ca51",
+		"number": "#ededed",
+		"type": "#e5b800",
+		"function": "#c372fc",
+		"name": "#ededed",
+		"meta": "#ededed",
+		"invalid": "#d14d41",
+		"variable": "#ededed",
+		"decorator": "#e5b800",
+		"tag": "#00ca51",
+		"attribute": "#c372fc",
+		"operator": "#ff4c8d"
+	},
+	"type": "dark"
+}

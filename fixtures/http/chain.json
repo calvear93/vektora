@@ -1,0 +1,48 @@
+{
+	"requests": [
+		{
+			"id": "login",
+			"name": "Log in",
+			"line": 5,
+			"method": "POST",
+			"url": "https://auth.example.com/token",
+			"headers": [["Content-Type", "application/x-www-form-urlencoded"]],
+			"body": "grant_type=client_credentials&client_secret={{secret:CLIENT_SECRET}}",
+			"depends": [],
+			"saves": [
+				{
+					"name": "ACCESS_TOKEN",
+					"path": "$.access_token",
+					"isSecret": true,
+					"hosts": ["api.example.com", "*.example.org"]
+				},
+				{
+					"name": "user",
+					"path": "$.user.id",
+					"isSecret": false,
+					"hosts": []
+				}
+			],
+			"before": "",
+			"after": "",
+			"timeoutMs": null,
+			"follow": false
+		},
+		{
+			"id": "users",
+			"name": "Users",
+			"line": 18,
+			"method": "GET",
+			"url": "https://api.example.com/users?page={{page}}",
+			"headers": [["Authorization", "Bearer {{secret:ACCESS_TOKEN}}"]],
+			"body": null,
+			"depends": ["login", "other"],
+			"saves": [],
+			"before": "pm.variables.set('page', 1);",
+			"after": "pm.test('ok', () => {\n\tpm.expect(pm.response.code).to.equal(200);\n});",
+			"timeoutMs": 5000,
+			"follow": true
+		}
+	],
+	"variables": []
+}

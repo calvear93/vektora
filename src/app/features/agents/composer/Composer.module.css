@@ -1,0 +1,155 @@
+/* a message to an agent, under its terminal */
+.composer {
+	position: relative;
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: var(--ui-space-6);
+	padding: var(--ui-space-8) var(--ui-space-10);
+	background: var(--ui-color-card);
+	border-block-start: 1px solid var(--ui-color-line);
+}
+
+.text {
+	box-sizing: border-box;
+	inline-size: 100%;
+	min-block-size: 3.2em;
+	max-block-size: 34vh;
+	margin: 0;
+	padding: var(--ui-space-4) var(--ui-space-2);
+	overflow-y: auto;
+	color: var(--ui-color-foreground);
+	font: inherit;
+	font-size: var(--ui-font-size-14);
+	line-height: 1.5;
+	background: none;
+	border: 0;
+	outline: none;
+	resize: none;
+	field-sizing: content;
+
+	&::placeholder {
+		color: var(--ui-color-foreground-faint);
+	}
+}
+
+/* the message is what has the keyboard: its line says so */
+.composer:has(.text:focus-visible) {
+	border-block-start-color: var(--ui-color-ring);
+}
+
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-6);
+	max-block-size: 7.5rem;
+	margin: 0;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.chip {
+	display: flex;
+	gap: var(--ui-space-6);
+	align-items: center;
+	max-inline-size: 15rem;
+	padding: var(--ui-space-4);
+	padding-inline-start: var(--ui-space-6);
+	color: var(--ui-color-foreground);
+	font-size: var(--ui-font-size-12);
+	background: var(--ui-color-hover);
+	border-radius: var(--ui-radius-control);
+
+	& > img {
+		flex: none;
+		inline-size: 2.25rem;
+		block-size: 1.75rem;
+		object-fit: cover;
+		border-radius: var(--ui-radius-4);
+	}
+
+	& > span {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	& > button {
+		display: grid;
+		flex: none;
+		padding: var(--ui-space-4);
+		color: var(--ui-color-muted-foreground);
+		background: none;
+		border: 0;
+		border-radius: var(--ui-radius-4);
+		cursor: pointer;
+		place-items: center;
+
+		&:hover {
+			color: var(--ui-color-foreground);
+			background: var(--ui-color-hover);
+		}
+
+		&:focus-visible {
+			outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		}
+	}
+}
+
+.foot {
+	display: flex;
+	gap: var(--ui-space-6);
+	align-items: center;
+}
+
+.status {
+	flex: 1;
+	min-inline-size: 0;
+	overflow: hidden;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+
+	&[data-tone='warning'] {
+		color: var(--ui-color-warning-text);
+	}
+}
+
+/* which key sends: pressed, it is the other one */
+.keys {
+	flex: 0 1 auto;
+	min-inline-size: 0;
+	padding: var(--ui-space-4) var(--ui-space-6);
+	overflow: hidden;
+	color: var(--ui-color-muted-foreground);
+	font: inherit;
+	font-size: var(--ui-font-size-12);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	background: none;
+	border: 0;
+	border-radius: var(--ui-radius-4);
+	cursor: pointer;
+
+	&:hover {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}
+
+/* what can be named, over the message */
+.offers {
+	--room: min(22rem, 50vh);
+
+	position: absolute;
+	inset-block-end: calc(100% + var(--ui-space-4));
+	inset-inline: var(--ui-space-10);
+	z-index: 3;
+	container-type: normal;
+}

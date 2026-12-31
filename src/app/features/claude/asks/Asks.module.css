@@ -1,0 +1,672 @@
+/*
+ * What Claude asks: a card at the foot of its terminal, over the same question the
+ * terminal asks, and its small shape for the lists.
+ */
+
+.place {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	container-type: size;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	pointer-events: none;
+
+	& > * {
+		pointer-events: auto;
+	}
+
+	/* a card is apart from its terminal, which steps back: what Claude draws there to ask
+	   the same is not taken for a part of it. A press still goes to the terminal */
+	&:has(> .card):before {
+		position: absolute;
+		inset: 0;
+		background: color-mix(
+			in srgb,
+			var(--ui-color-background) 62%,
+			transparent
+		);
+		pointer-events: none;
+		content: '';
+	}
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	inline-size: 100%;
+	max-block-size: 100cqb;
+	color: var(--ui-color-foreground);
+	font-size: var(--ui-font-size-13);
+	background: var(--ui-color-card);
+	animation: rise var(--ui-duration-normal) var(--ui-easing-default);
+
+	/* the room the person wants at its sides, less in a narrow pane */
+	--ask-side: min(var(--app-ask-margin, 2rem), 4cqi);
+
+	/* it floats at the foot of its pane, in the middle: across a wide one, what goes
+	   together was far apart */
+	&:not([data-listed]) {
+		--ask-foot: min(1.125rem, 3cqb);
+
+		box-sizing: border-box;
+		inline-size: calc(100% - 2 * var(--ask-side));
+		max-inline-size: 62rem;
+		max-block-size: calc(100cqb - 2 * var(--ask-foot));
+		margin-block-end: var(--ask-foot);
+		padding-inline: min(var(--ui-space-12), 2cqi);
+		overflow: hidden auto;
+		border: 1px solid var(--ui-color-line-soft);
+		border-radius: var(--ui-radius-surface);
+		box-shadow: var(--ui-shadow-xl);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+
+	& > header {
+		display: flex;
+		flex: none;
+		gap: var(--ui-space-8);
+		align-items: center;
+		padding: var(--ui-space-12) var(--ui-space-8) var(--ui-space-12)
+			var(--ui-space-12);
+
+		& > svg {
+			flex: none;
+			color: var(--ui-color-muted-foreground);
+		}
+
+		& > small {
+			flex: none;
+			color: var(--ui-color-muted-foreground);
+			font-size: var(--ui-font-size-12);
+			font-variant-numeric: tabular-nums;
+		}
+
+		& > button {
+			flex: none;
+		}
+	}
+
+	& h2 {
+		flex: 1;
+		min-inline-size: 0;
+		margin: 0;
+		font-weight: 600;
+		font-size: var(--ui-font-size-14);
+		line-height: 1.35;
+		overflow-wrap: anywhere;
+	}
+
+	& > footer {
+		display: flex;
+		flex: none;
+		flex-wrap: wrap;
+		gap: var(--ui-space-8);
+		align-items: center;
+		padding: var(--ui-space-12) var(--ui-space-12) var(--ui-space-16);
+
+		& > button {
+			max-inline-size: 100%;
+		}
+	}
+
+	/* in a list it is one more: it does not float over what is under it, and there is
+	   less room */
+	&[data-listed] {
+		border: 1px solid var(--ui-color-border);
+		border-radius: var(--ui-radius-surface);
+
+		& > footer {
+			gap: var(--ui-space-8);
+			padding: var(--ui-space-12);
+		}
+	}
+
+	&[data-kind='question']:not([data-listed]) {
+		& > header {
+			padding-block: var(--ui-space-12) var(--ui-space-4);
+		}
+
+		& h2 {
+			font-size: var(--ui-font-size-16);
+			line-height: 1.4;
+			text-wrap: pretty;
+		}
+
+		/* over several, the title is the one of the question in sight */
+		& > header:has(> nav) h2 {
+			flex: none;
+			color: var(--ui-color-muted-foreground);
+			font-weight: 500;
+			font-size: var(--ui-font-size-14);
+		}
+
+		& > .content {
+			flex: 0 1 auto;
+			max-block-size: none;
+		}
+	}
+}
+
+@keyframes rise {
+	from {
+		transform: translateY(var(--ui-space-8));
+		opacity: 0;
+	}
+}
+
+:root[data-motion='reduce'] .card {
+	animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root:not([data-motion]) .card {
+		animation: none;
+	}
+}
+
+.away {
+	display: inline-flex;
+	gap: var(--ui-space-8);
+	margin-inline-start: auto;
+}
+
+/* what is allowed from now on, a line each: a rule is long, and is read before it is
+   given. What is done now stays together under them */
+.standing {
+	display: grid;
+	flex: none;
+	gap: var(--ui-space-6);
+	margin: var(--ui-space-12) 0 0;
+	padding: 0 var(--ui-space-12);
+	list-style: none;
+
+	& button {
+		justify-content: flex-start;
+		inline-size: 100%;
+		block-size: auto;
+		min-block-size: var(--ui-control-height-sm, 2rem);
+		padding-block: var(--ui-space-6);
+		text-align: start;
+		white-space: normal;
+		background: color-mix(
+			in srgb,
+			var(--ui-color-success-base) 10%,
+			transparent
+		);
+		border-color: color-mix(
+			in srgb,
+			var(--ui-color-success-base) 45%,
+			transparent
+		);
+
+		&:hover {
+			background: color-mix(
+				in srgb,
+				var(--ui-color-success-base) 22%,
+				transparent
+			);
+		}
+	}
+
+	& svg {
+		flex: none;
+		color: var(--ui-color-success-text);
+	}
+
+	& code {
+		margin-inline-start: var(--ui-space-8);
+		color: var(--ui-color-foreground-soft);
+		font-weight: 400;
+		font-size: var(--ui-font-size-12);
+		font-family: var(--ui-font-mono, ui-monospace, consolas, monospace);
+		overflow-wrap: anywhere;
+	}
+}
+
+/* the subagent that asks, by its bot */
+.agent {
+	display: inline-flex;
+	gap: var(--ui-space-4);
+	align-items: center;
+}
+
+/* the key that presses a button, small, at its end */
+.key {
+	margin-inline-start: var(--ui-space-6);
+	font-size: 1.35em;
+	line-height: 1;
+	opacity: 0.85;
+}
+
+/* in a list a plan is read inside a card: its titles are the ones of a card */
+.card[data-listed] .content :is(h1, h2, h3) {
+	margin-block: var(--ui-space-8) var(--ui-space-6);
+	font-size: var(--ui-font-size-14);
+	letter-spacing: normal;
+	border: 0;
+}
+
+.card[data-listed] .content h1 {
+	font-size: var(--ui-font-size-16);
+}
+
+/* a question is read, and its answers go side by side: it takes what its pane gives */
+.card.card[data-kind='question'] {
+	max-inline-size: none;
+}
+
+/* what is asked is always whole: it scrolls, it is never cut */
+.content {
+	flex: 0 1 auto;
+	min-block-size: 3rem;
+	max-block-size: 26rem;
+	padding-inline: var(--ui-space-12);
+	overflow: auto;
+	user-select: text;
+}
+
+/* a plan floats too, with the room a page needs: only its page scrolls, and what to do
+   with it is always in sight at its foot */
+.card.card[data-page] {
+	min-block-size: min(30rem, 100cqb - 2 * var(--ask-foot));
+	max-inline-size: none;
+	/* what has the keyboard is in it: the keys of the corrections are of all of it */
+	outline: 0;
+	padding-inline: 0;
+	overflow: hidden;
+	background: var(--ui-color-background);
+
+	& > header {
+		padding-inline: var(--ui-space-20) var(--ui-space-12);
+		background: var(--ui-color-card);
+		border-block-end: 1px solid var(--ui-color-line-soft);
+
+		& h2 {
+			font-size: var(--ui-font-size-16);
+			line-height: 1.3;
+		}
+
+		& h2 > small {
+			display: block;
+			color: var(--ui-color-muted-foreground);
+			font-weight: 400;
+			font-size: var(--ui-font-size-12);
+		}
+	}
+
+	& > .content {
+		flex: 1;
+		max-block-size: none;
+		padding-inline: 0;
+	}
+}
+
+/* in a narrow pane each one takes the whole of it, one over the other */
+@container (inline-size < 34rem) {
+	.card:not([data-listed], [data-kind='question']) > footer {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.card > header {
+		flex-wrap: wrap;
+
+		& h2 {
+			flex-basis: 5rem;
+		}
+
+		& > nav {
+			flex-basis: 100%;
+			order: 1;
+		}
+	}
+}
+
+@container (inline-size < 18rem) {
+	.card > footer > button {
+		padding-inline: var(--ui-space-8);
+		font-size: var(--ui-font-size-13);
+	}
+}
+
+/* and in a short one, or a strip of one, it all scrolls: what to do would leave no
+   room for the plan */
+@container ((block-size < 36rem) and (inline-size < 34rem)) or (inline-size < 18rem) {
+	.card[data-page] {
+		overflow: auto;
+
+		& > .content {
+			flex: none;
+			overflow: visible;
+		}
+	}
+}
+
+.command {
+	margin: 0;
+	padding: var(--ui-space-8) var(--ui-space-12);
+	font-size: var(--ui-font-size-13);
+	font-family: var(--ui-font-mono, ui-monospace, consolas, monospace);
+	line-height: 1.55;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	background: var(--ui-color-hover);
+	border-radius: var(--ui-radius-control);
+}
+
+.plain {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+/* what is given besides, small: it is there to be seen before it is allowed */
+.extras {
+	margin: var(--ui-space-8) 0 0;
+	color: var(--ui-color-warning-text);
+	font-size: var(--ui-font-size-12);
+	font-family: ui-monospace, 'consolas', monospace;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.why {
+	margin: var(--ui-space-8) 0 0;
+	color: var(--ui-color-muted-foreground);
+	overflow-wrap: anywhere;
+}
+
+.path {
+	margin: 0 0 var(--ui-space-6);
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	font-family: var(--ui-font-mono, ui-monospace, consolas, monospace);
+	overflow-wrap: anywhere;
+}
+
+.said {
+	margin: 0 0 var(--ui-space-6);
+	color: var(--ui-color-foreground-soft);
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+.file {
+	display: flex;
+	gap: var(--ui-space-10);
+	align-items: center;
+	margin-block-end: var(--ui-space-6);
+
+	& > .path {
+		flex: 0 1 auto;
+		margin: 0;
+	}
+
+	& > button {
+		flex: none;
+		margin-inline-start: auto;
+	}
+}
+
+.counts {
+	display: inline-flex;
+	flex: none;
+	gap: var(--ui-space-6);
+	font-weight: 600;
+	font-size: var(--ui-font-size-12);
+	font-variant-numeric: tabular-nums;
+
+	& > * {
+		text-decoration: none;
+	}
+
+	& > ins {
+		color: var(--ui-color-success-text);
+	}
+
+	& > del {
+		color: var(--ui-color-danger-text);
+	}
+}
+
+.changes {
+	overflow: auto;
+	font-size: var(--ui-font-size-12);
+	font-family: var(--ui-font-mono, ui-monospace, consolas, monospace);
+	border: 1px solid var(--ui-color-border);
+	border-radius: var(--ui-radius-control);
+
+	& pre {
+		inline-size: max-content;
+		min-inline-size: 100%;
+		margin: 0;
+		font: inherit;
+		line-height: 1.6;
+	}
+
+	& pre + pre {
+		border-block-start: 1px solid var(--ui-color-border);
+	}
+
+	& span {
+		display: block;
+		padding-inline: var(--ui-space-8);
+	}
+
+	& i {
+		display: inline-block;
+		inline-size: 1.5ch;
+		color: var(--ui-color-muted-foreground);
+		font-style: normal;
+		user-select: none;
+	}
+
+	& [data-change='added'] {
+		background: color-mix(
+			in srgb,
+			var(--ui-color-success-base) 16%,
+			transparent
+		);
+	}
+
+	& [data-change='removed'] {
+		background: color-mix(
+			in srgb,
+			var(--ui-color-danger-base) 15%,
+			transparent
+		);
+	}
+}
+
+.risks {
+	display: grid;
+	flex: none;
+	gap: var(--ui-space-4);
+	/* at its sides it has the ones of all that is in the card */
+	margin-block: var(--ui-space-8) 0;
+	padding: 0 var(--ui-space-12);
+	list-style: none;
+
+	& li {
+		display: flex;
+		gap: var(--ui-space-6);
+		align-items: flex-start;
+	}
+
+	& svg {
+		flex: none;
+		margin-block-start: 0.1em;
+		color: var(--ui-color-warning-text);
+	}
+}
+
+/* the questions, one at a time: which one is in sight, and which have an answer */
+.steps {
+	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	gap: var(--ui-space-4);
+	min-inline-size: 0;
+
+	& > .step {
+		display: flex;
+		gap: var(--ui-space-4);
+		align-items: center;
+		padding: var(--ui-space-2) var(--ui-space-8);
+		color: var(--ui-color-muted-foreground);
+		font: inherit;
+		font-size: var(--ui-font-size-12);
+		background: none;
+		border: 1px solid transparent;
+		border-radius: var(--ui-radius-control);
+		cursor: default;
+		transition:
+			color var(--ui-duration-fast) var(--ui-easing-default),
+			background-color var(--ui-duration-fast) var(--ui-easing-default);
+
+		&:hover {
+			color: var(--ui-color-foreground);
+			background: var(--ui-color-hover);
+		}
+
+		&[aria-current] {
+			color: var(--ui-color-foreground);
+			font-weight: 600;
+			background: var(--ui-color-hover);
+			border-color: var(--ui-color-control-checked);
+		}
+
+		&[data-answered] svg {
+			color: var(--ui-color-success-text);
+		}
+
+		&:focus-visible {
+			outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		}
+	}
+}
+
+.refusal {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-6);
+	align-items: flex-end;
+	padding: var(--ui-space-12);
+
+	& > :first-child {
+		flex: 1;
+	}
+}
+
+.folded {
+	display: flex;
+	margin-block-end: var(--ui-space-12);
+	gap: var(--ui-space-8);
+	align-items: center;
+	max-inline-size: min(100%, 32rem);
+	padding: var(--ui-space-6) var(--ui-space-12);
+	color: var(--ui-color-foreground);
+	font: inherit;
+	font-size: var(--ui-font-size-13);
+	background: var(--ui-color-popover);
+	border: 1px solid var(--ui-color-border);
+	border-radius: var(--ui-radius-full, 999px);
+	box-shadow: var(--ui-shadow-md);
+	cursor: default;
+
+	& span {
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+
+	& svg {
+		flex: none;
+	}
+
+	& small {
+		flex: none;
+		color: var(--ui-color-muted-foreground);
+	}
+
+	&:hover {
+		background: color-mix(
+			in srgb,
+			var(--ui-color-popover),
+			var(--ui-color-foreground) 6%
+		);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}
+
+.waiting {
+	display: grid;
+	gap: var(--ui-space-4);
+	margin-block-end: var(--ui-space-12);
+
+	& h3 {
+		margin: 0;
+		font-weight: 600;
+		font-size: var(--ui-font-size-13);
+	}
+}
+
+.row {
+	display: grid;
+	gap: var(--ui-space-6);
+	min-inline-size: 0;
+	padding-block: var(--ui-space-8);
+
+	& + & {
+		border-block-start: 1px solid var(--ui-color-border);
+	}
+}
+
+.what {
+	display: grid;
+	gap: 2px;
+	min-inline-size: 0;
+	padding: 0;
+	color: inherit;
+	font: inherit;
+	font-size: var(--ui-font-size-13);
+	text-align: start;
+	background: none;
+	border: 0;
+	border-radius: var(--ui-radius-control);
+	cursor: default;
+
+	& b {
+		font-weight: 500;
+	}
+
+	& > span {
+		color: var(--ui-color-muted-foreground);
+		overflow-wrap: anywhere;
+	}
+
+	/* on one line it would not be seen whole, and it can be allowed from here */
+	& code {
+		font-size: var(--ui-font-size-12);
+		font-family: var(--ui-font-mono, ui-monospace, consolas, monospace);
+		overflow-wrap: anywhere;
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}
+
+.answers {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-6);
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Claude en Vektora: tarjetas, mensaje, pestaña y arrastre</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.stage { display: flex; height: 100vh; padding: 10px; gap: 10px; }
+.pane1 { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--edge); border-radius: 12px; overflow: hidden; }
+.room { position: relative; flex: 1; min-height: 0; display: flex; }
+.ask { position: absolute; inset: auto 12px 12px; max-width: 720px; margin-inline: auto; background: var(--raised); border-radius: 12px; box-shadow: var(--shadow); display: flex; flex-direction: column; max-height: calc(100% - 24px); }
+.ask > header { display: flex; align-items: center; gap: 10px; padding: 10px 8px 10px 14px; }
+.ask h2 { margin: 0; font-size: 13.5px; font-weight: 600; }
+.ask .in { padding: 0 14px; overflow: auto; }
+.cmd { margin: 0; padding: 10px 12px; border-radius: 8px; background: color-mix(in srgb, var(--ink) 6%, transparent); font: 13px/1.55 var(--mono); white-space: pre-wrap; }
+.why { margin: 8px 0 0; color: var(--soft); }
+.risk { display: flex; gap: 8px; margin-top: 8px; color: var(--orange); }
+.ask footer { display: flex; align-items: center; gap: 6px; padding: 12px 14px; flex-wrap: wrap; }
+.quiet { height: 28px; padding: 0 8px; border-radius: 8px; color: var(--soft); } .quiet:hover { background: var(--hover); }
+.diff { font: 12.5px/1.6 var(--mono); border-radius: 8px; overflow: hidden; border: 1px solid var(--edge); }
+.diff div { padding: 0 10px; white-space: pre; } .diff .a { background: color-mix(in srgb, var(--add) 14%, transparent); } .diff .d { background: color-mix(in srgb, var(--del) 13%, transparent); }
+.opt { display: flex; gap: 10px; width: 100%; text-align: left; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--edge); margin-bottom: 6px; } .opt:hover { background: var(--hover); }
+.opt[aria-checked=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.opt i { width: 16px; height: 16px; margin-top: 1px; border-radius: 50%; border: 1.5px solid var(--edge-firm); flex: none; } .opt[aria-checked=true] i { border: 5px solid var(--accent); }
+.opt b { font-weight: 550; display: block; } .opt span { color: var(--soft); }
+.own { width: 100%; height: 32px; border-radius: 8px; border: 1px solid var(--edge-firm); background: transparent; color: inherit; font: inherit; padding: 0 10px; }
+.plan h3 { margin: 4px 0 6px; font-size: 15px; } .plan ol { margin: 0; padding-left: 20px; line-height: 1.7; }
+.write { border-top: 1px solid var(--edge); padding: 8px 10px 6px; }
+.write .box { min-height: 60px; line-height: 1.5; padding: 2px 4px; } .write mark { background: color-mix(in srgb, var(--accent) 16%, transparent); color: inherit; border-radius: 4px; padding: 0 3px; }
+.write .foot { display: flex; align-items: center; gap: 4px; }
+.chips { display: flex; gap: 6px; margin: 2px 0 8px; } .chip1 { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 4px 0 4px; border: 1px solid var(--edge); border-radius: 8px; }
+.thumb { width: 44px; height: 32px; border-radius: 5px; background: linear-gradient(160deg, var(--blue), var(--green)); }
+.agent { margin: 0; border-width: 1px 0 0; border-radius: 0; }
+.side1 { width: 330px; display: flex; flex-direction: column; gap: 10px; }
+.box1 { background: var(--surface); border: 1px solid var(--edge); border-radius: 12px; padding: 12px; }
+.box1 h2 { margin: 0 0 8px; font-size: 13px; }
+.wait1 { padding: 8px; margin: 0 -4px; border-radius: 8px; } .wait1 + .wait1 { border-top: 1px solid var(--edge); border-radius: 0; }
+.wait1 code { display: block; font: 12px/1.5 var(--mono); color: var(--soft); margin: 2px 0 6px; }
+.tabinfo { background: var(--raised); border-radius: 12px; box-shadow: var(--shadow); padding: 14px; } .tabinfo dl { display: grid; grid-template-columns: 84px 1fr; gap: 5px 8px; margin: 8px 0; } .tabinfo dt { color: var(--soft); } .tabinfo dd { margin: 0; }
+.gauge { height: 4px; border-radius: 2px; background: var(--edge); overflow: hidden; } .gauge i { display: block; height: 100%; width: 42%; background: var(--accent); }
+.land { position: absolute; inset: 8px; border: 2px solid var(--accent); border-radius: 10px; background: color-mix(in srgb, var(--accent) 12%, transparent); display: grid; place-items: center; } .land span { background: var(--raised); box-shadow: var(--shadow); border-radius: 10px; padding: 10px 14px; font-weight: 550; }
+</style>
+</head>
+<body>
+<div class="stage"><div class="pane1"><div class="room"><pre class="term"><span class="m">❯</span> agrega la validación del RUT y corre las pruebas
+
+● Voy a revisar cómo se valida hoy el formulario.
+  <span class="m">⎿  Leí 3 archivos</span></pre><div id="over"></div></div><div id="write"></div>
+<div class="agent"><span>Opus</span><span>Medio</span><span>Manual</span><span class="grow"></span><span class="num">Contexto 42 %</span><span>#128</span></div></div>
+<aside class="side1" id="side"></aside></div>
+<script src="icons.js"></script>
+<script>
+const q = new URLSearchParams(location.search); document.documentElement.dataset.theme = q.get('theme') ?? 'light';
+const icon = (n) => `<svg class="i" viewBox="0 0 24 24">${ICONS[n] ?? ICONS.file}</svg>`;
+const card = (i, title, inside, foot, n = '') => `<section class="ask"><header>${icon(i)}<h2>${title}</h2><span class="grow"></span><span class="faint num">${n}</span><button class="icon" aria-label="Plegar">${icon('chevron-down')}</button></header><div class="in">${inside}</div><footer>${foot}</footer></section>`;
+const term = '<span class="grow"></span><button class="quiet">Responder en la terminal</button>';
+const over = {
+	permiso: () => card('terminal', 'Claude quiere ejecutar un comando', '<pre class="cmd">bun run test src/rut</pre><p class="why">Corre las pruebas del RUT</p>', `<button class="btn main">Permitir</button><button class="btn">Permitir siempre bun run test</button><button class="btn">Rechazar</button>${term}`, '1 de 2'),
+	peligro: () => card('terminal', 'Claude quiere ejecutar un comando', `<pre class="cmd">git push --force origin main</pre><p class="risk">${icon('warning')}Reescribe la historia del repositorio remoto.</p>`, `<button class="btn">Permitir de todos modos</button><button class="btn">Rechazar</button>${term}`),
+	edicion: () => card('file-code', 'Claude quiere editar rut.ts', '<div class="diff"><div>export const isRut = (value: string) => {</div><div class="d">-	return value.length > 0;</div><div class="a">+	const [body, digit] = split(value);</div><div class="a">+</div><div class="a">+	return digitOf(body) === digit;</div><div>};</div></div>', `<button class="btn main">Permitir</button><button class="btn">Aceptar las ediciones de esta sesión</button><button class="btn">Rechazar</button>${term}`),
+	pregunta: () => card('message', '¿Cómo se guarda el RUT?', '<button class="opt" aria-checked="true"><i></i><div><b>Sin puntos, con guion</b><span>Como llega del sistema clínico</span></div></button><button class="opt"><i></i><div><b>Solo números y dígito</b><span>Hay que migrar los que existen</span></div></button><input class="own" placeholder="Otra respuesta">', `<button class="btn main">Responder</button>${term}`),
+	plan: () => card('list', 'El plan de Claude', '<div class="plan"><h3>Validar el RUT al guardar</h3><ol><li>Mover el cálculo del dígito a <code>rut.ts</code></li><li>Usarlo en el formulario de pacientes</li><li>Agregar pruebas con RUT cortos y con K</li></ol></div>', `<button class="btn main">Aprobar</button><button class="btn">Aprobar y aceptar ediciones</button><button class="btn">Pedir cambios</button>${term}`),
+	soltar: () => '<div class="land"><span>Agregar 2 archivos al mensaje de Claude, sin enviar</span></div>',
+};
+const at = q.get('at') ?? 'permiso';
+document.getElementById('over').innerHTML = over[at]?.() ?? '';
+document.getElementById('write').innerHTML = at === 'mensaje' || at === 'soltar' ? `<div class="write"><div class="chips"><div class="chip1"><span class="thumb"></span>formulario.png<button class="icon">${icon('close')}</button></div></div><div class="box">Revisa <mark>@src/rut.ts</mark> y dime por qué falla con los RUT que terminan en K.<br>Compáralo con la captura.</div><div class="foot"><button class="icon">${icon('plus')}</button><span class="grow"></span><span class="faint">Shift+Enter baja de línea</span><button class="btn main">Enviar</button></div></div>` : '';
+document.getElementById('side').innerHTML = `<div class="box1"><h2>Te esperan</h2><div class="wait1"><b>API de pacientes</b><code>bun run test src/rut</code><button class="btn main">Permitir</button> <button class="btn">Rechazar</button></div><div class="wait1"><b>Ficha clínica</b><code>¿Cómo se guarda el RUT?</code><button class="btn">Responder</button></div></div>
+<div class="tabinfo"><b>API de pacientes</b><dl><dt>Estado</dt><dd>Te espera hace 2 min</dd><dt>Sesión</dt><dd>Validación del RUT</dd><dt>Modelo</dt><dd>Opus</dd><dt>Costo</dt><dd class="num">US$ 0,84</dd><dt>Rama</dt><dd>feat/rut, 3 archivos</dd><dt>Pull request</dt><dd>#128, en revisión</dd></dl><div class="faint num" style="margin-bottom:4px">Contexto 42 %</div><div class="gauge"><i></i></div></div>`;
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+/* over the letters: the ground of a cell is drawn by the terminal with them */
+.layer {
+	position: absolute;
+	z-index: 5;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.mark {
+	position: absolute;
+	background: var(--field-mark);
+	inset-block-start: 0;
+	inset-inline-start: 0;
+}
+
+/* where what is dragged would be written */
+.caret {
+	position: absolute;
+	background: var(--ui-color-accent);
+	inline-size: 2px;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+
+	&[data-copies='true'] {
+		inline-size: 4px;
+	}
+}

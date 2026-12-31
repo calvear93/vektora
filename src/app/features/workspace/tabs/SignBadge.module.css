@@ -1,0 +1,118 @@
+/* What a tab is at, over the corner of its icon: what holds it is placed
+   (`relative`). A flat disc of one colour, with no edge around it. */
+.sign {
+	--sign-color: #5b6472;
+
+	position: absolute;
+	inset-block-end: calc(var(--sign-out, 0.1875rem) * -1);
+	inset-inline-end: calc(var(--sign-out, 0.1875rem) * -1);
+	display: grid;
+	place-items: center;
+
+	/* its colours are its own and not of the theme: a drawing this small needs all the
+	   contrast there is, over a light tab and over a dark one. White is over 4.5 to 1 on
+	   each of them, and the dark ink on the amber */
+	color: #ffffff;
+	background: var(--sign-color);
+	border-radius: 50%;
+	inline-size: var(--sign-size, 1.0625rem);
+	block-size: var(--sign-size, 1.0625rem);
+
+	& > svg {
+		overflow: visible;
+		fill: none;
+		stroke: currentcolor;
+		stroke-width: 2.2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		inline-size: 72%;
+		block-size: 72%;
+	}
+
+	&[data-sign='working'] {
+		--sign-color: #2563eb;
+	}
+
+	&[data-sign='question'] {
+		--sign-color: #7c3aed;
+	}
+
+	&[data-sign='permission'] {
+		--sign-color: #f5a30a;
+
+		color: #1d1d1f;
+	}
+
+	&[data-sign='done'] {
+		--sign-color: #15803d;
+	}
+
+	&[data-sign='error'] {
+		--sign-color: #d92626;
+	}
+
+	&:is([data-sign='done'], [data-sign='error']) {
+		animation: sign-in 0.45s var(--ui-easing-spring) both;
+	}
+
+	/* now and then it asks again */
+	&:is([data-sign='question'], [data-sign='permission']) {
+		animation: sign-call 2.8s ease-in-out infinite;
+	}
+}
+
+.glass {
+	fill: currentcolor;
+	stroke-width: 1.2;
+	transform-origin: 6px 6px;
+	animation: glass-turn 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes glass-turn {
+	0%,
+	72% {
+		transform: rotate(0);
+	}
+
+	92%,
+	100% {
+		transform: rotate(180deg);
+	}
+}
+
+@keyframes sign-in {
+	from {
+		transform: scale(0);
+	}
+}
+
+@keyframes sign-call {
+	0%,
+	78%,
+	100% {
+		transform: none;
+	}
+
+	86% {
+		transform: scale(1.18);
+	}
+}
+
+/* less movement: the shape says it, still */
+:root[data-motion='reduce'] :is(.sign, .glass) {
+	animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root:not([data-motion]) :is(.sign, .glass) {
+		animation: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.sign {
+		color: Canvas;
+		background: CanvasText;
+		forced-color-adjust: none;
+	}
+}

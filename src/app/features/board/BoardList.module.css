@@ -1,0 +1,97 @@
+/* What a board offers in its side: a button for each, the chosen one filled. */
+
+.group {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-2);
+
+	& + & {
+		margin-block-start: var(--ui-space-14);
+	}
+}
+
+.label {
+	margin: 0;
+	padding: 0 var(--ui-space-10) var(--ui-space-4);
+	color: var(--ui-color-muted-foreground);
+	font-weight: 600;
+	font-size: var(--ui-font-size-12);
+	font-family: inherit;
+	line-height: 1.4;
+}
+
+.item {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-10);
+	align-items: center;
+	padding: var(--ui-space-8) var(--ui-space-10);
+	color: var(--ui-color-foreground);
+	font: inherit;
+	font-size: var(--ui-font-size-13);
+	text-align: start;
+	background: none;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	cursor: pointer;
+	inline-size: 100%;
+	transition: background-color var(--ui-duration-fast)
+		var(--ui-easing-default);
+
+	&:hover {
+		background-color: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: -2px;
+	}
+
+	&[aria-current] {
+		background-color: color-mix(
+			in srgb,
+			var(--ui-color-control-checked) 16%,
+			transparent
+		);
+
+		@media (forced-colors: active) {
+			outline: 2px solid Highlight;
+			outline-offset: -2px;
+		}
+	}
+}
+
+.leading,
+.trailing {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-6);
+	align-items: center;
+	color: var(--ui-color-muted-foreground);
+}
+
+.text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--ui-space-2);
+	min-inline-size: 0;
+}
+
+.title {
+	display: -webkit-box;
+	overflow: hidden;
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.detail {
+	overflow: hidden;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	line-height: 1.4;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}

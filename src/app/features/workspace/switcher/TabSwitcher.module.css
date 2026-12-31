@@ -1,0 +1,347 @@
+/* over the window, in its middle: the tabs, the last used first */
+.switcher {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-8);
+	margin: auto;
+	padding: var(--ui-space-12);
+	overflow: hidden auto;
+	color: var(--ui-color-foreground);
+	background-color: color-mix(
+		in srgb,
+		var(--ui-color-popover) var(--ui-material-menu),
+		transparent
+	);
+	background-image: var(--ui-material-face);
+	backdrop-filter: var(--ui-material-menu-filter);
+	border: 1px solid var(--ui-color-line);
+	border-radius: var(--ui-radius-surface);
+	box-shadow: var(--ui-shadow-md);
+	inline-size: fit-content;
+	max-inline-size: min(92vw, 74rem);
+	block-size: fit-content;
+	max-block-size: 86vh;
+	animation: switcher-in
+		min(var(--ui-material-appear), var(--ui-duration-fast)) linear;
+}
+
+@keyframes switcher-in {
+	from {
+		opacity: 0;
+		scale: 0.98;
+	}
+}
+
+/* how large the icon of a tab is, by the style and by what was asked for */
+.switcher {
+	--mark: 3.5rem;
+
+	&[data-icon-size='small'] {
+		--mark: 2.75rem;
+	}
+
+	&[data-icon-size='large'] {
+		--mark: 4.5rem;
+	}
+
+	&:is([data-look='list'], [data-look='preview']) {
+		--mark: 2rem;
+
+		&[data-icon-size='small'] {
+			--mark: 1.5rem;
+		}
+
+		&[data-icon-size='large'] {
+			--mark: 2.5rem;
+		}
+	}
+}
+
+.body {
+	min-inline-size: 0;
+
+	[data-look='preview'] > & {
+		display: grid;
+		grid-template-columns: minmax(0, 17rem) minmax(0, 24rem);
+		gap: var(--ui-space-12);
+	}
+}
+
+.cards {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-6);
+	justify-content: center;
+
+	:is([data-look='list'], [data-look='preview']) & {
+		flex-direction: column;
+		flex-wrap: nowrap;
+		gap: var(--ui-space-2);
+		justify-content: start;
+	}
+
+	[data-look='list'] & {
+		inline-size: min(38rem, 84vw);
+	}
+
+	[data-look='tiles'] & {
+		max-inline-size: 58rem;
+	}
+}
+
+/* a tab: its colour is its own, or the one of its group or of its avatar */
+.card {
+	--own: var(--tab-color, var(--ui-color-muted-foreground));
+
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-12);
+	align-items: center;
+	padding: var(--ui-space-6) var(--ui-space-12) var(--ui-space-6)
+		var(--ui-space-8);
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	background: transparent;
+	border: 0;
+	border-radius: var(--ui-radius-control);
+	outline: 2px solid transparent;
+	outline-offset: -2px;
+	cursor: default;
+	min-inline-size: 0;
+	transition:
+		background-color var(--ui-duration-fast),
+		outline-color var(--ui-duration-fast);
+
+	[data-look='tiles'] & {
+		flex-direction: column;
+		gap: var(--ui-space-8);
+		padding: var(--ui-space-12) var(--ui-space-8) var(--ui-space-10);
+		text-align: center;
+		inline-size: 9.25rem;
+	}
+
+	[data-look='icons'] & {
+		padding: var(--ui-space-8);
+	}
+
+	&[data-chosen] {
+		background: color-mix(in srgb, var(--own) 16%, transparent);
+		outline-color: var(--own);
+	}
+
+	/* with no colour, the one chosen is told by the one of the app */
+	&[data-chosen]:not([data-color]) {
+		--own: var(--ui-color-primary);
+	}
+}
+
+.mark {
+	--avatar-badge: none;
+	--avatar-prop: none;
+	--sign-out: 0.25rem;
+	--sign-size: clamp(0.875rem, calc(var(--mark) * 0.36), 1.375rem);
+
+	position: relative;
+	display: grid;
+	flex: none;
+	place-items: center;
+	color: color-mix(in srgb, var(--own) 72%, var(--ui-color-foreground));
+	font-size: calc(var(--mark) * 0.4);
+	background: color-mix(in srgb, var(--own) 18%, transparent);
+	border-radius: 28%;
+	inline-size: var(--mark);
+	block-size: var(--mark);
+
+	/* what it holds is drawn for a tab: here it is as large as its place */
+	& > :first-child:is(svg, img) {
+		inline-size: 60%;
+		block-size: 60%;
+	}
+
+	& > svg[data-figure]:first-child {
+		inline-size: 84%;
+		block-size: 84%;
+	}
+
+	& > [data-letters] {
+		font-size: inherit;
+	}
+}
+
+.text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-inline-size: 0;
+
+	[data-look='tiles'] & {
+		flex: none;
+		inline-size: 100%;
+	}
+}
+
+.title,
+.doing,
+.folder,
+.group {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.title {
+	font-weight: 600;
+	font-size: var(--ui-font-size-13);
+}
+
+.doing,
+.folder {
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-12);
+}
+
+.doing:is([data-sign='permission'], [data-sign='question']) {
+	color: var(--ui-color-warning-text);
+}
+
+.doing[data-sign='error'] {
+	color: var(--ui-color-danger-text);
+}
+
+.place {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	justify-content: end;
+	min-inline-size: 0;
+	max-inline-size: 45%;
+}
+
+.group {
+	flex: none;
+	padding: 0 var(--ui-space-6);
+	font-size: var(--ui-font-size-12);
+	background: color-mix(in srgb, var(--own) 18%, transparent);
+	border-radius: var(--ui-radius-base);
+	max-inline-size: 8rem;
+}
+
+/* under the row of icons, the name of the one chosen */
+.chosen {
+	display: flex;
+	flex-direction: column;
+	margin: var(--ui-space-8) 0 0;
+	text-align: center;
+	min-inline-size: 16rem;
+
+	& > strong {
+		overflow: hidden;
+		font-weight: 600;
+		font-size: var(--ui-font-size-18, 1.125rem);
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+
+	& > span {
+		color: var(--ui-color-foreground-soft);
+		font-size: var(--ui-font-size-13);
+		min-block-size: 1.5em;
+	}
+}
+
+/* beside the list, what the one chosen has on it: it keeps its place while the list goes */
+.preview {
+	position: sticky;
+	display: flex;
+	inset-block-start: 0;
+	flex-direction: column;
+	align-self: start;
+	overflow: hidden;
+	background: var(--ui-color-card);
+	border: 1px solid var(--ui-color-line-soft);
+	border-radius: var(--ui-radius-control);
+	block-size: min(24rem, 70vh);
+}
+
+.previewHead {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: var(--ui-space-8) var(--ui-space-12);
+	border-block-end: 1px solid var(--ui-color-line-soft);
+
+	& > * {
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+
+	& > strong {
+		font-weight: 600;
+		font-size: var(--ui-font-size-14);
+	}
+
+	& > span {
+		color: var(--ui-color-foreground-soft);
+		font-size: var(--ui-font-size-12);
+	}
+}
+
+.space {
+	display: flex;
+	flex: 1;
+	min-block-size: 0;
+}
+
+.split {
+	display: flex;
+	flex: 1;
+	gap: 1px;
+	background: var(--ui-color-line-soft);
+	min-inline-size: 0;
+	min-block-size: 0;
+
+	&[data-direction='column'] {
+		flex-direction: column;
+	}
+}
+
+.pane {
+	display: flex;
+	flex: 1;
+	align-items: flex-start;
+	overflow: hidden;
+	background: var(--ui-color-card);
+	min-inline-size: 0;
+	min-block-size: 0;
+}
+
+/* what a terminal says last, small: enough to tell it by */
+.lines {
+	padding: var(--ui-space-8);
+	overflow: hidden;
+	color: var(--ui-color-foreground-soft);
+	font-size: 0.625rem;
+	font-family: var(--ui-font-mono, ui-monospace, consolas, monospace);
+	line-height: 1.35;
+	white-space: pre;
+	inline-size: 100%;
+}
+
+.paneMark {
+	display: grid;
+	flex: 1;
+	place-items: center;
+	color: var(--ui-color-muted-foreground);
+	block-size: 100%;
+}
+
+.hint {
+	margin: 0;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	text-align: center;
+}

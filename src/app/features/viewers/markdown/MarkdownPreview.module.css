@@ -1,0 +1,896 @@
+.scroller {
+	overflow: auto;
+	background: var(--ui-color-background);
+	container: page / inline-size;
+	inline-size: 100%;
+	block-size: 100%;
+
+	&[data-piece] {
+		overflow: visible;
+		background: transparent;
+		block-size: auto;
+	}
+}
+
+.page {
+	padding: var(--ui-space-32) var(--ui-space-40) 30vh;
+	color: var(--ui-color-foreground);
+	font-size: 0.9375rem;
+	font-family: var(--ui-font-body);
+	line-height: 1.7;
+	overflow-wrap: break-word;
+
+	/* the zoom of the content, set on the workspace around it */
+	zoom: var(--content-zoom, 1);
+	margin-inline: auto;
+	max-inline-size: 48rem;
+
+	[data-piece] > & {
+		padding: 0;
+		margin-inline: 0;
+	}
+
+	& > :first-child {
+		margin-block-start: 0;
+	}
+
+	& :is(h1, h2, h3, h4, h5, h6) {
+		margin-block: 1.9em 0.55em;
+		font-weight: 600;
+		font-family: var(--ui-font-heading);
+		line-height: 1.3;
+		text-wrap: balance;
+		scroll-margin-block-start: var(--ui-space-16);
+	}
+
+	/* a heading is told apart by its size and the room over it: no line under it */
+	& h1 {
+		font-weight: bold;
+		font-size: 2rem;
+		letter-spacing: -0.018em;
+	}
+
+	& h2 {
+		font-size: 1.5rem;
+		letter-spacing: -0.012em;
+	}
+
+	& :is(h1, h2, h3) + :is(h2, h3, h4) {
+		margin-block-start: 0.9em;
+	}
+
+	& h3 {
+		font-size: var(--ui-font-size-18);
+	}
+
+	& :is(h4, h5, h6) {
+		font-size: var(--ui-font-size-16);
+	}
+
+	& h6 {
+		color: var(--ui-color-muted-foreground);
+	}
+
+	& :is(p, ul, ol, pre, table, blockquote, figure) {
+		margin-block: 0 1em;
+	}
+
+	& :is(ul, ol) {
+		padding-inline-start: 1.6em;
+	}
+
+	& li + li {
+		margin-block-start: 0.5em;
+	}
+
+	& li::marker {
+		color: color-mix(
+			in srgb,
+			var(--ui-color-link) 80%,
+			var(--ui-color-foreground)
+		);
+		font-variant-numeric: tabular-nums;
+	}
+
+	& li > :is(ul, ol) {
+		margin-block: 0.5em 0;
+	}
+
+	/* a task list: the boxes stand where the bullets would */
+	& li:has(> input[type='checkbox']) {
+		list-style: none;
+
+		& > input {
+			margin: -0.1em 0.55em 0 -1.5em;
+			vertical-align: middle;
+			accent-color: var(--ui-color-control-checked);
+			inline-size: 0.95em;
+			block-size: 0.95em;
+		}
+
+		/* done, and still to be read */
+		&:has(> input:checked) {
+			color: var(--ui-color-foreground-soft);
+		}
+	}
+
+	& a {
+		color: var(--ui-color-link);
+		text-decoration: underline;
+		text-decoration-color: color-mix(
+			in srgb,
+			currentcolor 35%,
+			transparent
+		);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+		cursor: pointer;
+
+		&:hover {
+			text-decoration-color: currentcolor;
+		}
+
+		&:focus-visible {
+			border-radius: var(--ui-radius-base);
+			outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		}
+	}
+
+	& :is(code, kbd, pre) {
+		font-size: var(--ui-font-size-13);
+		font-family: var(
+			--ui-font-mono,
+			ui-monospace,
+			'Cascadia Mono',
+			consolas,
+			monospace
+		);
+	}
+
+	& :not(pre) > code {
+		padding: 0.15em 0.4em;
+		font-size: 0.87em;
+		background: color-mix(
+			in srgb,
+			var(--ui-color-foreground) 9%,
+			transparent
+		);
+		border-radius: var(--ui-radius-base);
+	}
+
+	& pre {
+		padding: var(--ui-space-12) var(--ui-space-16);
+		overflow: auto;
+		line-height: 1.6;
+		tab-size: 4;
+		background: var(--app-code-ground);
+		border: 1px solid var(--app-edge);
+		border-radius: var(--app-radius-tile);
+	}
+
+	& blockquote {
+		position: relative;
+		margin-inline: 0;
+		padding: 0.7em 1.1em;
+		color: var(--ui-color-foreground-soft);
+		background: color-mix(
+			in srgb,
+			var(--ui-color-foreground) 4%,
+			transparent
+		);
+		border-inline-start: 3px solid var(--ui-color-line);
+		border-start-end-radius: var(--app-radius-tile);
+		border-end-end-radius: var(--app-radius-tile);
+
+		/* the button that copies it comes last, and is not of its text */
+		& > :nth-last-child(1 of :not(button)) {
+			margin-block-end: 0;
+		}
+
+		/* at its corner, over the end of its first line while the pointer is on it */
+		& > button[data-quote-copy] {
+			position: absolute;
+			inset-block-start: var(--ui-space-6);
+			inset-inline-end: var(--ui-space-6);
+			padding: var(--ui-space-2) var(--ui-space-8);
+			color: var(--ui-color-foreground);
+			font: inherit;
+			font-size: var(--ui-font-size-12);
+			background: var(--ui-color-card);
+			border: 1px solid var(--ui-color-line-soft);
+			border-radius: var(--ui-radius-base);
+			cursor: pointer;
+			opacity: 0;
+			transition: opacity var(--ui-duration-fast);
+
+			&:hover {
+				border-color: var(--ui-color-line);
+			}
+
+			&:focus-visible {
+				opacity: 1;
+			}
+		}
+
+		&:hover > button[data-quote-copy] {
+			opacity: 1;
+		}
+	}
+
+	/* in a frame, its head on a ground, and its rows told apart by turns */
+	& table {
+		display: block;
+		overflow: auto;
+		font-size: 0.93em;
+		line-height: 1.5;
+		border: 1px solid var(--app-edge);
+		border-radius: var(--app-radius-tile);
+		border-collapse: collapse;
+		font-variant-numeric: tabular-nums;
+		inline-size: max-content;
+		max-inline-size: 100%;
+	}
+
+	& :is(th, td) {
+		padding: 0.55em 1.1em;
+		text-align: start;
+		vertical-align: top;
+		border-block-end: 1px solid var(--app-edge);
+
+		&[align='right'] {
+			text-align: end;
+		}
+
+		&[align='center'] {
+			text-align: center;
+		}
+	}
+
+	& th {
+		color: var(--ui-color-foreground);
+		font-weight: 600;
+		font-size: 0.93em;
+		white-space: nowrap;
+		background: color-mix(
+			in srgb,
+			var(--ui-color-foreground) 7%,
+			transparent
+		);
+	}
+
+	& tbody tr:last-child > * {
+		border-block-end: 0;
+	}
+
+	& tbody tr:nth-child(even) > * {
+		background: color-mix(
+			in srgb,
+			var(--ui-color-foreground) 3%,
+			transparent
+		);
+	}
+
+	& tbody tr:hover > * {
+		background: color-mix(
+			in srgb,
+			var(--ui-color-foreground) 6%,
+			transparent
+		);
+	}
+
+	& hr {
+		margin-block: 2.2em;
+		border: 0;
+		border-block-start: 1px solid var(--app-edge);
+	}
+
+	& img {
+		border-radius: var(--ui-radius-control);
+		max-inline-size: 100%;
+		block-size: auto;
+	}
+
+	/* what can be marked: a task of the page */
+	& input[type='checkbox']:not(:disabled) {
+		cursor: pointer;
+	}
+
+	& mark {
+		padding: 0.05em 0.25em;
+		color: inherit;
+		background: color-mix(
+			in srgb,
+			var(--ui-color-warning-base) 35%,
+			transparent
+		);
+		border-radius: var(--ui-radius-base);
+	}
+
+	& kbd {
+		padding: 0.1em 0.45em;
+		font-size: 0.82em;
+		background: var(--ui-color-card);
+		border: 1px solid var(--ui-color-line);
+		border-radius: var(--ui-radius-base);
+		box-shadow: 0 1px 0 var(--ui-color-line);
+	}
+
+	& details {
+		margin-block: 0 1em;
+	}
+
+	& summary {
+		cursor: pointer;
+	}
+
+	& dt {
+		font-weight: 600;
+	}
+
+	& dd {
+		margin-inline-start: 1.6em;
+	}
+
+	& [data-math='block'] {
+		margin-block: 0 1em;
+		overflow: auto hidden;
+		text-align: center;
+	}
+
+	/* what a file says of itself, before its text: quiet, and no table */
+	& [data-front] {
+		padding: var(--ui-space-8) var(--ui-space-16);
+		color: var(--ui-color-foreground);
+		font-size: var(--ui-font-size-12);
+		background: var(--app-code-ground);
+		border: 0;
+		border-radius: var(--app-radius-tile);
+		inline-size: auto;
+
+		& :is(th, td) {
+			padding: 0.3em 0;
+			background: none;
+			border: 0;
+		}
+
+		& th {
+			padding-inline-end: var(--ui-space-24);
+			font-weight: normal;
+		}
+
+		& td {
+			white-space: pre-wrap;
+		}
+	}
+
+	& [data-front] + :is(h1, h2) {
+		margin-block-start: 1em;
+	}
+
+	/* a note set apart: its sign and its colour say of what kind it is */
+	& [data-note] {
+		--note: var(--ui-color-primary);
+		--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5M12 8h.01'/%3E%3C/svg%3E");
+
+		position: relative;
+		margin-block: 0 1.2em;
+		padding: var(--ui-space-12) var(--ui-space-16) var(--ui-space-12)
+			2.75rem;
+		background: color-mix(in srgb, var(--note) 6%, transparent);
+		border: 1px solid color-mix(in srgb, var(--note) 20%, transparent);
+		border-radius: var(--app-radius-block);
+
+		&:before {
+			position: absolute;
+			inset-block-start: calc(var(--ui-space-12) + 0.28em);
+			inset-inline-start: var(--ui-space-16);
+			background: color-mix(
+				in srgb,
+				var(--note) 78%,
+				var(--ui-color-foreground)
+			);
+			content: '';
+			inline-size: 1.1em;
+			block-size: 1.1em;
+			mask: var(--sign) center / contain no-repeat;
+		}
+
+		& > :last-child {
+			margin-block-end: 0;
+		}
+	}
+
+	& :is([data-note='tip'], [data-note='success']) {
+		--note: var(--ui-color-success-base);
+		--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.1 1.1 1.9h5c.1-.8.5-1.4 1.1-1.9A6 6 0 0 0 12 3Z'/%3E%3C/svg%3E");
+	}
+
+	& [data-note='success'] {
+		--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8.5 12 2.5 2.5 4.5-5'/%3E%3C/svg%3E");
+	}
+
+	& [data-note='important'] {
+		--note: var(--ui-accent-purple);
+		--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-8 8H4l2-3.5A8 8 0 1 1 21 12ZM12.5 8.5v4M12.5 15.5h.01'/%3E%3C/svg%3E");
+	}
+
+	& [data-note='warning'] {
+		--note: var(--ui-color-warning-base);
+		--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4 2.8 19.5h18.4ZM12 10v4.5M12 17h.01'/%3E%3C/svg%3E");
+	}
+
+	& [data-note='caution'] {
+		--note: var(--ui-color-danger-base);
+		--sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3h8l5 5v8l-5 5H8l-5-5V8ZM12 8v5M12 16h.01'/%3E%3C/svg%3E");
+	}
+
+	& [data-note-title] {
+		margin-block: 0 0.2em;
+		color: color-mix(in srgb, var(--note) 45%, var(--ui-color-foreground));
+		font-weight: 600;
+	}
+
+	& [data-fold],
+	& [data-module],
+	& [data-card],
+	& [data-component],
+	& [data-group] {
+		margin-block: 0 1em;
+		padding: var(--ui-space-12) var(--ui-space-16);
+		border: 1px solid var(--app-edge);
+		border-radius: var(--app-radius-block);
+
+		& > :last-child {
+			margin-block-end: 0;
+		}
+	}
+
+	& :is([data-fold], [data-module]) > summary {
+		font-weight: 600;
+	}
+
+	& [data-fold][open] > summary {
+		margin-block-end: 0.5em;
+	}
+
+	/* what would have to be run: its name, and what is inside it */
+	& [data-component] {
+		border-style: dashed;
+
+		& > code:first-child {
+			color: var(--ui-color-muted-foreground);
+		}
+	}
+
+	& span[data-component] {
+		padding: 0.1em 0.3em;
+	}
+
+	& [data-cards] {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+		gap: var(--ui-space-12);
+		margin-block: 0 1em;
+
+		& > * {
+			margin: 0;
+		}
+	}
+
+	& [data-card-title] {
+		margin-block: 0 0.35em;
+		font-weight: 600;
+	}
+
+	& [data-steps] {
+		margin-block: 0 1em;
+		padding-inline-start: var(--ui-space-24);
+		border-inline-start: 2px solid var(--ui-color-line-soft);
+		counter-reset: step;
+	}
+
+	& [data-step] {
+		position: relative;
+		counter-increment: step;
+
+		&:before {
+			position: absolute;
+			inset-block-start: 0;
+			inset-inline-start: calc(var(--ui-space-24) * -1 - 1px);
+			display: grid;
+			place-items: center;
+			color: var(--ui-color-foreground);
+			font-weight: 600;
+			font-size: var(--ui-font-size-12);
+			background: var(--ui-color-page);
+			border: 1px solid var(--ui-color-line);
+			border-radius: var(--ui-radius-full);
+			content: counter(step);
+			inline-size: 1.5rem;
+			block-size: 1.5rem;
+			translate: -50% 0;
+		}
+	}
+
+	& [data-badge] {
+		padding: 0.1em 0.6em;
+		font-size: var(--ui-font-size-12);
+		background: var(--ui-color-hover);
+		border-radius: var(--ui-radius-full);
+	}
+
+	& [data-tabs] {
+		margin-block: 0 1em;
+	}
+
+	/* a set of parts of which one is seen: as the ones of the app */
+	& [role='tablist'] {
+		display: flex;
+		gap: var(--ui-space-2);
+		padding: 3px;
+		overflow: auto hidden;
+		background: var(--ui-color-muted);
+		border-radius: var(--ui-radius-control);
+		scrollbar-width: none;
+		inline-size: fit-content;
+		max-inline-size: 100%;
+		margin-block-end: var(--ui-space-12);
+	}
+
+	& [role='tab'] {
+		padding: var(--ui-space-4) var(--ui-space-12);
+		color: var(--ui-color-muted-foreground);
+		font: inherit;
+		font-size: var(--ui-font-size-12);
+		white-space: nowrap;
+		background: none;
+		border: 0;
+		border-radius: calc(var(--ui-radius-control) - 3px);
+		cursor: pointer;
+
+		&:hover {
+			color: var(--ui-color-foreground);
+		}
+
+		&[aria-selected='true'] {
+			color: var(--ui-color-foreground);
+			background: var(--ui-color-thumb);
+			box-shadow: var(--ui-thumb-shadow);
+		}
+
+		&:focus-visible {
+			outline: var(--ui-ring-width) solid var(--ui-color-ring);
+			outline-offset: -2px;
+		}
+	}
+
+	/* the index a page asks for: links in a column, with no lines under them */
+	& [data-contents] {
+		margin-block-end: 1.5em;
+		font-size: 0.93em;
+
+		& ul {
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		& a {
+			color: var(--ui-color-muted-foreground);
+			text-decoration: none;
+
+			&:hover {
+				color: var(--ui-color-foreground);
+				text-decoration: underline;
+			}
+		}
+	}
+
+	& [data-footnotes] {
+		padding-block-start: var(--ui-space-12);
+		color: var(--ui-color-muted-foreground);
+		font-size: var(--ui-font-size-13);
+		border-block-start: 1px solid var(--ui-color-line-soft);
+		margin-block-start: 2em;
+
+		& p:has(+ [data-footnote-back]) {
+			display: inline;
+			margin-inline-end: 0.4em;
+		}
+	}
+
+	& [data-problem] {
+		margin-block-end: 0.35em;
+		color: var(--ui-color-danger-text);
+		font-size: var(--ui-font-size-13);
+	}
+
+	/* a block of code: what it is, and a button that copies it */
+	& [data-code-frame] {
+		position: relative;
+		margin-inline: 0;
+		overflow: hidden;
+		background: var(--app-code-ground);
+		border: 1px solid var(--app-edge);
+		border-radius: var(--app-radius-tile);
+
+		& > figcaption {
+			display: flex;
+			gap: var(--ui-space-8);
+			align-items: center;
+			justify-content: space-between;
+			padding: var(--ui-space-6) var(--ui-space-8) 0 var(--ui-space-16);
+			color: var(--ui-color-muted-foreground);
+			font-size: var(--ui-font-size-12);
+			min-block-size: 1.75rem;
+
+			/* it is wanted by who is there */
+			& > button {
+				opacity: var(--app-quiet);
+				transition: opacity var(--ui-duration-fast);
+			}
+		}
+
+		&:is(:hover, :focus-within) > figcaption > button {
+			opacity: 1;
+		}
+
+		& > pre {
+			margin: 0;
+			background: none;
+			border: 0;
+		}
+
+		& > figcaption + pre {
+			padding-block-start: var(--ui-space-6);
+		}
+	}
+
+	&
+		:is([data-code-frame] > figcaption, .diagram > [data-diagram-tools])
+		> button {
+		padding: var(--ui-space-2) var(--ui-space-8);
+		color: inherit;
+		font: inherit;
+		font-size: var(--ui-font-size-12);
+		background: none;
+		border: 0;
+		border-radius: var(--ui-radius-base);
+		cursor: pointer;
+
+		&:hover {
+			color: var(--ui-color-foreground);
+			background: var(--ui-color-hover);
+		}
+
+		&:focus-visible {
+			outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		}
+	}
+
+	& [data-code-line] {
+		display: block;
+		margin-inline: calc(var(--ui-space-16) * -1);
+		padding-inline: var(--ui-space-16);
+
+		&[data-number]:before {
+			display: inline-block;
+			color: var(--ui-color-foreground-soft);
+			text-align: end;
+			content: attr(data-number);
+			user-select: none;
+			inline-size: 2.5em;
+			margin-inline-end: 1.2em;
+		}
+
+		&[data-mark='marked'] {
+			background: color-mix(
+				in srgb,
+				var(--ui-color-primary) 14%,
+				transparent
+			);
+		}
+
+		&[data-mark='added'] {
+			background: color-mix(
+				in srgb,
+				var(--ui-color-success-base) 16%,
+				transparent
+			);
+		}
+
+		&[data-mark='removed'] {
+			background: color-mix(
+				in srgb,
+				var(--ui-color-danger-base) 14%,
+				transparent
+			);
+		}
+	}
+
+	/* the parts of code, as syntax.parts.ts names them */
+	& [class~='tok-comment'] {
+		color: var(--syntax-comment);
+		font-style: italic;
+	}
+
+	& [class~='tok-keyword'] {
+		color: var(--syntax-keyword);
+	}
+
+	& [class~='tok-tag'] {
+		color: var(--syntax-tag);
+	}
+
+	& [class~='tok-string'] {
+		color: var(--syntax-string);
+	}
+
+	& [class~='tok-regexp'] {
+		color: var(--syntax-regexp);
+	}
+
+	& [class~='tok-number'] {
+		color: var(--syntax-number);
+	}
+
+	& [class~='tok-constant'] {
+		color: var(--syntax-constant);
+	}
+
+	& [class~='tok-type'] {
+		color: var(--syntax-type);
+	}
+
+	& [class~='tok-attribute'] {
+		color: var(--syntax-attribute);
+	}
+
+	& [class~='tok-function'] {
+		color: var(--syntax-function);
+	}
+
+	& [class~='tok-definition'] {
+		color: var(--syntax-definition);
+	}
+
+	& [class~='tok-meta'] {
+		color: var(--syntax-meta);
+	}
+
+	& [class~='tok-decorator'] {
+		color: var(--syntax-decorator);
+	}
+
+	& [class~='tok-punctuation'] {
+		color: var(--syntax-punctuation);
+	}
+
+	& [class~='tok-operator'] {
+		color: var(--syntax-operator);
+	}
+
+	& [class~='tok-name'] {
+		color: var(--syntax-name);
+	}
+
+	& [class~='tok-property'] {
+		color: var(--syntax-property);
+	}
+
+	& [class~='tok-variable'] {
+		color: var(--syntax-variable);
+	}
+
+	& [class~='tok-invalid'] {
+		color: var(--syntax-invalid);
+	}
+}
+
+/* what stands for a picture that is not shown */
+.missing {
+	color: var(--ui-color-muted-foreground);
+	font-style: italic;
+}
+
+.diagram {
+	position: relative;
+	margin-inline: 0;
+	padding: var(--ui-space-16);
+	border: 1px solid var(--app-edge);
+	border-radius: var(--app-radius-block);
+
+	& > div:first-child {
+		display: grid;
+		overflow: auto;
+		place-items: center;
+	}
+
+	/* what is done with it: on show while the pointer or the keyboard is on it */
+	& > [data-diagram-tools] {
+		position: absolute;
+		display: flex;
+		gap: var(--ui-space-2);
+		padding: var(--ui-space-2);
+		background: var(--ui-color-card);
+		border: 1px solid var(--app-edge);
+		border-radius: var(--ui-radius-control);
+		opacity: 0;
+		transition: opacity var(--ui-duration-fast);
+
+		/* on the edge of its frame: over none of what is drawn */
+		inset-block-start: calc(-1 * var(--ui-space-12));
+		inset-inline-end: var(--ui-space-8);
+	}
+
+	&:hover > [data-diagram-tools],
+	& > [data-diagram-tools]:focus-within {
+		opacity: 1;
+	}
+
+	& svg {
+		max-inline-size: 100%;
+		block-size: auto;
+	}
+}
+
+/* the index of the page, at its side when there is room for it */
+.contents {
+	display: none;
+
+	@container page (inline-size > 76rem) {
+		&:not([hidden]) {
+			position: sticky;
+			inset-block-start: var(--ui-space-24);
+			display: block;
+			float: inline-end;
+			overflow: auto;
+			font-size: var(--ui-font-size-12);
+			border-inline-start: 1px solid var(--app-edge);
+			inline-size: 13rem;
+			max-block-size: calc(100vh - 12rem);
+			margin-inline-end: var(--ui-space-16);
+		}
+	}
+
+	& ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	& a {
+		display: block;
+		padding: var(--ui-space-4) var(--ui-space-12);
+		overflow: hidden;
+		color: var(--ui-color-muted-foreground);
+		white-space: nowrap;
+		text-decoration: none;
+		text-overflow: ellipsis;
+		border-inline-start: 2px solid transparent;
+		margin-inline-start: -1px;
+		transition: color var(--ui-duration-fast);
+
+		&:hover {
+			color: var(--ui-color-foreground);
+		}
+
+		/* where the page is */
+		&[aria-current] {
+			color: var(--ui-color-foreground);
+			border-inline-start-color: var(--ui-color-control-checked);
+		}
+	}
+}
+
+[data-level='1'] {
+	padding-inline-start: 0.9em;
+}
+
+[data-level='2'] {
+	padding-inline-start: 1.8em;
+}
+
+[data-level='3'] {
+	padding-inline-start: 2.7em;
+}

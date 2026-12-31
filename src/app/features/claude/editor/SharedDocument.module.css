@@ -1,0 +1,45 @@
+.root {
+	position: relative;
+	display: inline-flex;
+	gap: var(--ui-space-4);
+	align-items: center;
+	min-block-size: var(--app-size-list-row, 1.75rem);
+	padding: 0 var(--ui-space-8);
+	color: var(--ui-color-muted-foreground);
+	font: inherit;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	background: transparent;
+	border: 0;
+	border-radius: var(--ui-radius-control);
+	cursor: pointer;
+
+	&:hover {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-hover);
+	}
+
+	/* a line over the eye: nothing is seen */
+	&[aria-pressed='false']::after {
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: var(--ui-space-6);
+		inline-size: 1.25rem;
+		block-size: 1.5px;
+		background: currentcolor;
+		content: '';
+		rotate: -45deg;
+	}
+}
+
+.name {
+	overflow: hidden;
+	max-inline-size: 12rem;
+	text-overflow: ellipsis;
+}
+
+@container (inline-size < 54rem) {
+	.root > span {
+		display: none;
+	}
+}

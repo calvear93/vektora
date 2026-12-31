@@ -1,0 +1,15 @@
+/* it stays in sight while what is under it changes how it looks */
+.sample {
+	position: sticky;
+	/* over the room the page of the settings has at its top */
+	inset-block-start: -26px;
+	z-index: 1;
+	padding-block: var(--ui-space-14) var(--ui-space-8);
+	background: var(--ui-color-popover, var(--ui-color-background));
+}
+
+.preview {
+	block-size: 172px;
+	overflow: hidden;
+	border-radius: var(--ui-radius-control);
+}

@@ -1,0 +1,52 @@
+{
+	"id": "light-2026",
+	"ansi": {
+		"black": "#1f2430",
+		"red": "#c4314b",
+		"green": "#1a7f43",
+		"yellow": "#8a6100",
+		"blue": "#2f5bd0",
+		"magenta": "#8b3fc7",
+		"cyan": "#0d7c8c",
+		"white": "#5b647d",
+		"brightBlack": "#454c5e",
+		"brightRed": "#d9435c",
+		"brightGreen": "#1f9150",
+		"brightYellow": "#a17400",
+		"brightBlue": "#4169e1",
+		"brightMagenta": "#a155dd",
+		"brightCyan": "#128fa1",
+		"brightWhite": "#1f2430"
+	},
+	"colors": {
+		"background": "#ffffff",
+		"page": "#fafafd",
+		"surface": "#fafafd",
+		"foreground": "#202020",
+		"border": "#f0f1f2",
+		"accent": "#0069cc",
+		"success": "#1a7f43",
+		"warning": "#8a6100",
+		"danger": "#c4314b",
+		"info": "#0d7c8c"
+	},
+	"name": "Light 2026",
+	"syntax": {
+		"comment": "#6e7781",
+		"keyword": "#af00db",
+		"string": "#0a3069",
+		"number": "#098658",
+		"type": "#267f99",
+		"function": "#8250df",
+		"name": "#1f2328",
+		"meta": "#000000",
+		"invalid": "#82071e",
+		"variable": "#0550ae",
+		"constant": "#0000ff",
+		"decorator": "#8250df",
+		"tag": "#116329",
+		"attribute": "#e50000",
+		"punctuation": "#202020"
+	},
+	"type": "light"
+}

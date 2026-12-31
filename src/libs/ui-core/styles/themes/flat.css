@@ -1,0 +1,51 @@
+/*
+ * Flat: data-style="flat" on <html>, on either theme. Nothing is lit from above nor raised:
+ * a control is told by its fill or its line, a surface by its line, and only what floats over
+ * the page casts a shadow. Without the attribute the kit has its relief.
+ *
+ * It goes after the dark theme, whose shadows it takes off, and before the high contrast,
+ * whose lines win.
+ */
+
+@layer ui.tokens {
+	:root[data-style='flat'] {
+		--ui-radius-base: 6px;
+		--ui-radius-control: 6px;
+		--ui-radius-surface: 10px;
+		--ui-radius-float: 10px;
+		--ui-corner-shape: round;
+
+		/* what lies on the page */
+		--ui-shadow-xs: 0 0 transparent;
+		--ui-shadow-sm: 0 0 transparent;
+
+		/* what floats: one soft shadow, no light on its edge */
+		--ui-shadow-md: 0 4px 16px -2px
+			color-mix(in srgb, var(--ui-color-shadow) 16%, transparent);
+		--ui-shadow-lg: 0 8px 28px -4px
+			color-mix(in srgb, var(--ui-color-shadow) 20%, transparent);
+		--ui-shadow-xl: 0 18px 48px -8px
+			color-mix(in srgb, var(--ui-color-shadow) 28%, transparent);
+		--ui-material-edge: 0 0 0 0 transparent;
+
+		/* with no light on it, its line is what tells it: seen over any surface */
+		--ui-float-line: color-mix(
+			in srgb,
+			var(--ui-color-foreground) 16%,
+			var(--ui-color-popover)
+		);
+		--ui-thumb-shadow: 0 0 0 1px var(--ui-color-line);
+
+		--ui-fill-shade: none;
+		--ui-fill-shadow: none;
+		--ui-knob-shadow: none;
+		--ui-tile-lit: 0%;
+		--ui-tile-shadow: none;
+	}
+
+	:root[data-style='flat'][data-theme='dark'] {
+		--ui-shadow-md: 0 4px 16px -2px rgb(0, 0, 0, 0.5);
+		--ui-shadow-lg: 0 8px 28px -4px rgb(0, 0, 0, 0.55);
+		--ui-shadow-xl: 0 18px 48px -8px rgb(0, 0, 0, 0.65);
+	}
+}

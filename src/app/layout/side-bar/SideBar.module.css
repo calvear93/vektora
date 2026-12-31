@@ -1,0 +1,368 @@
+/* what a bar holds comes in from its side: the bar itself does not grow little by little */
+@keyframes bar-in {
+	from {
+		opacity: 0;
+		translate: var(--bar-from);
+	}
+}
+
+/* a bar closes by losing its width; what is in it keeps its own, so nothing reflows. Its
+   width is not animated: each frame of that laid out everything beside it again, and a
+   terminal twice. It takes its place at once and what it holds slides in; closing, it
+   fades first and gives its place back when it is gone. Two layouts, and not forty */
+.bar {
+	--bar-from: -0.75rem 0;
+
+	position: relative;
+	flex: none;
+	overflow: hidden;
+	background: var(--app-bar-ground, var(--ui-color-page));
+	opacity: 0;
+	transition:
+		inline-size 0s linear var(--ui-duration-fast),
+		block-size 0s linear var(--ui-duration-fast),
+		opacity var(--ui-duration-fast) var(--ui-easing-exit);
+	inline-size: 0;
+
+	&[data-open] {
+		inline-size: var(--bar-drag-width, var(--bar-width));
+		opacity: 1;
+		transition: opacity var(--ui-duration-normal) var(--ui-easing-default);
+
+		& > .inner {
+			animation: bar-in var(--ui-duration-normal) var(--ui-easing-default);
+		}
+	}
+
+	&[data-side='right'] {
+		--bar-from: 0.75rem 0;
+	}
+
+	&[data-side='bottom'] {
+		--bar-from: 0 0.75rem;
+	}
+
+	/* dragged, its width follows the pointer with no delay */
+	&[data-resizing] {
+		transition: none;
+	}
+
+	/* the column of the tabs is drawn as the bar at the left is */
+	&[data-side='left'],
+	&[data-column] {
+		border-inline-end: 1px solid var(--app-edge);
+	}
+
+	&[data-side='right'] {
+		border-inline-start: 1px solid var(--app-edge);
+	}
+
+	&:not([data-open]) {
+		border-inline-width: 0;
+	}
+
+	/* the one at the bottom is as wide as what it is under, and closes by its height */
+	&[data-side='bottom'] {
+		inline-size: 100%;
+		block-size: 0;
+
+		&[data-open] {
+			block-size: var(--bar-drag-width, var(--bar-width));
+			max-block-size: calc(100% - 6rem);
+			border-block-start: 1px solid var(--app-edge);
+		}
+
+		&[data-large][data-open] {
+			block-size: calc(100% - 6rem);
+		}
+	}
+
+	/* set into the frame, a pane is a step nearer than it */
+	[data-tabs='rail'] &[data-side] {
+		background: var(--app-pane-ground);
+	}
+
+	[data-surface='islands'] &[data-side] {
+		background: var(--app-pane-ground);
+
+		&[data-open] {
+			border: 1px solid var(--app-edge);
+			border-radius: var(--app-radius-block);
+		}
+
+		/* closed, it leaves no gap behind */
+		&[data-side='left']:not([data-open]) {
+			margin-inline-end: calc(var(--app-gap) * -1);
+		}
+
+		&[data-side='right']:not([data-open]) {
+			margin-inline-start: calc(var(--app-gap) * -1);
+		}
+
+		&[data-side='bottom']:not([data-open]) {
+			margin-block-start: calc(var(--app-gap) * -1);
+		}
+	}
+}
+
+.inner {
+	display: flex;
+	flex-direction: column;
+	inline-size: var(--bar-drag-width, var(--bar-width));
+	block-size: 100%;
+
+	/* the right bar keeps its content against the edge of the window as it closes */
+	[data-side='right'] > & {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-end: 0;
+	}
+
+	/* its halves are beside each other; at the sides, one over the other */
+	[data-side='bottom'] > & {
+		flex-direction: row;
+		inline-size: 100%;
+	}
+}
+
+.half {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	min-inline-size: 0;
+	min-block-size: 0;
+
+	& + & {
+		border-block-start: 1px solid var(--app-edge);
+
+		[data-side='bottom'] & {
+			border-block-start: 0;
+			border-inline-start: 1px solid var(--app-edge);
+		}
+	}
+}
+
+/* the names of what a half has and, at their end, the buttons of the bar */
+.head {
+	display: flex;
+	flex: none;
+	align-items: center;
+	padding: var(--ui-space-6) var(--ui-space-8) 0;
+
+	[data-side='bottom'] & {
+		padding-block-end: var(--ui-space-6);
+		border-block-end: 1px solid var(--app-edge);
+	}
+}
+
+.tools {
+	display: flex;
+	flex: none;
+	margin-inline-start: auto;
+}
+
+/* a tab that was taken to a bar: its name, and what closes it */
+.item {
+	position: relative;
+	display: flex;
+	flex: 0 1 12rem;
+	align-items: center;
+	min-inline-size: 4.5rem;
+	color: var(--ui-color-muted-foreground);
+	border-radius: var(--ui-radius-base);
+	transition:
+		background-color var(--ui-duration-fast),
+		color var(--ui-duration-fast);
+	block-size: var(--app-size-button);
+	touch-action: none;
+
+	&:hover {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-hover);
+	}
+
+	&[data-shown] {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-card);
+		box-shadow: var(--ui-shadow-xs);
+	}
+
+	/* it wants the person, and is not on show */
+	&[data-attention]:not([data-shown]) {
+		box-shadow: inset 0 0 0 1px var(--ui-color-warning-base);
+	}
+}
+
+.itemName {
+	display: flex;
+	flex: 1;
+	gap: var(--ui-space-6);
+	align-items: center;
+	min-inline-size: 0;
+	padding: 0 0 0 var(--ui-space-8);
+	color: inherit;
+	font: inherit;
+	font-size: var(--ui-font-size-12);
+	text-align: start;
+	background: transparent;
+	border: 0;
+	border-radius: inherit;
+	cursor: default;
+	block-size: 100%;
+
+	& > svg {
+		flex: none;
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}
+
+.itemText {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.itemClose {
+	flex: none;
+	opacity: 0;
+
+	& svg {
+		inline-size: 12px;
+		block-size: 12px;
+	}
+
+	.item:is(:hover, :focus-within, [data-shown]) > & {
+		opacity: 1;
+	}
+}
+
+/* nothing in it yet: what can go there */
+.invitation {
+	display: grid;
+	flex: 1;
+	gap: var(--ui-space-8);
+	align-content: center;
+	justify-items: center;
+	padding: var(--ui-space-16);
+	text-align: center;
+}
+
+.inviteTitle {
+	margin: 0;
+	font-weight: 600;
+	font-size: var(--ui-font-size-13);
+}
+
+.inviteText {
+	margin: 0;
+	max-inline-size: 26rem;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+}
+
+.inviteViews {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-6);
+	justify-content: center;
+}
+
+/* what chooses the view of a bar */
+.views {
+	display: flex;
+	flex: 1;
+	gap: var(--ui-space-2);
+	align-items: center;
+	min-inline-size: 0;
+	overflow: auto hidden;
+	scrollbar-width: none;
+
+	[data-narrow] & {
+		flex-direction: column;
+		padding-inline: var(--ui-space-4);
+	}
+}
+
+.viewButton {
+	display: grid;
+	flex: none;
+	place-items: center;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	background: transparent;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	cursor: default;
+	transition:
+		background-color var(--ui-duration-fast),
+		color var(--ui-duration-fast);
+	inline-size: var(--app-size-button);
+	block-size: var(--app-size-button);
+	touch-action: none;
+
+	/* with its name beside its icon */
+	&:has(> span) {
+		display: flex;
+		gap: var(--ui-space-6);
+		align-items: center;
+		inline-size: auto;
+		padding: 0 var(--ui-space-8);
+	}
+
+	&:hover {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-hover);
+	}
+
+	&[aria-pressed='true'] {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-card);
+		box-shadow: var(--ui-shadow-xs);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}
+
+.view {
+	flex: 1;
+	min-block-size: 0;
+}
+
+/* the inner edge of a bar: dragged, it sets its width */
+.handle {
+	position: absolute;
+	inset-block: 0;
+	cursor: col-resize;
+	inline-size: 6px;
+	touch-action: none;
+
+	[data-side='left'] > &,
+	[data-column] > & {
+		inset-inline-end: 0;
+	}
+
+	[data-side='right'] > & {
+		inset-inline-start: 0;
+	}
+
+	[data-side='bottom'] > & {
+		inset-block: 0 auto;
+		inset-inline: 0;
+		cursor: row-resize;
+		inline-size: auto;
+		block-size: 6px;
+	}
+
+	&:hover,
+	&:focus-visible,
+	[data-resizing] > & {
+		background: var(--ui-color-control-checked);
+		outline: none;
+		opacity: 0.5;
+	}
+}

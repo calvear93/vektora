@@ -1,0 +1,51 @@
+{
+	"id": "ambar-light",
+	"name": "Ámbar",
+	"type": "light",
+	"colors": {
+		"background": "#fefdfc",
+		"page": "#f6f0e9",
+		"surface": "#fbf9f5",
+		"foreground": "#282017",
+		"border": "#e1d7cd",
+		"accent": "#8f5800",
+		"success": "#036a34",
+		"warning": "#815709",
+		"danger": "#af2934",
+		"info": "#126686",
+		"fill": "#935a00"
+	},
+	"syntax": {
+		"comment": "#696259",
+		"keyword": "#953b01",
+		"string": "#426801",
+		"number": "#775300",
+		"type": "#00686c",
+		"function": "#025da1",
+		"name": "#282017",
+		"meta": "#574e44",
+		"invalid": "#af2934",
+		"property": "#234566",
+		"decorator": "#775300",
+		"tag": "#025da1",
+		"attribute": "#775300"
+	},
+	"ansi": {
+		"black": "#282017",
+		"red": "#a03e43",
+		"green": "#1a763f",
+		"yellow": "#7e5e01",
+		"blue": "#2f62ac",
+		"magenta": "#834791",
+		"cyan": "#06717a",
+		"white": "#574e44",
+		"brightBlack": "#70675d",
+		"brightRed": "#873237",
+		"brightGreen": "#106333",
+		"brightYellow": "#694e03",
+		"brightBlue": "#255192",
+		"brightMagenta": "#6e3a7a",
+		"brightCyan": "#045e66",
+		"brightWhite": "#282017"
+	}
+}

@@ -1,0 +1,7 @@
+.page {
+	display: block;
+	background: #ffffff;
+	border: 0;
+	inline-size: 100%;
+	block-size: 100%;
+}

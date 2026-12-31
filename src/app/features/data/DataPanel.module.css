@@ -1,0 +1,290 @@
+.panel {
+	display: flex;
+	flex-direction: column;
+	min-block-size: 0;
+	font-size: var(--ui-font-size-13);
+	block-size: 100%;
+}
+
+.head {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-6);
+	align-items: center;
+	padding: var(--ui-space-8);
+
+	& > :first-child {
+		flex: 1;
+		min-inline-size: 0;
+	}
+}
+
+.tree {
+	flex: 1;
+	min-block-size: 0;
+	padding: 0 var(--ui-space-4) var(--ui-space-16);
+	overflow: hidden auto;
+}
+
+.note {
+	margin: 0;
+	padding: var(--ui-space-8);
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+}
+
+.connection,
+.node {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	min-inline-size: 0;
+}
+
+.words {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-inline-size: 0;
+}
+
+.name,
+.where {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.words .name {
+	font-weight: 600;
+}
+
+.where {
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+
+	&:has(svg) {
+		display: flex;
+		gap: var(--ui-space-4);
+		align-items: center;
+
+		& > svg {
+			flex: none;
+		}
+
+		& > span {
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+	}
+
+	&[data-tone='danger'] {
+		color: var(--ui-color-danger-text);
+	}
+
+	&[data-tone='info'] {
+		color: var(--ui-color-info-text);
+	}
+
+	&[data-tone='success'] > svg {
+		color: var(--ui-color-success-text);
+	}
+
+	&[data-tone='warning'] {
+		color: var(--ui-color-warning-text);
+	}
+}
+
+.turning {
+	animation: turn 1.2s linear infinite;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
+}
+
+@keyframes turn {
+	to {
+		rotate: 1turn;
+	}
+}
+
+/* under the words: beside them it leaves no room for the name */
+.connection:has(.action) {
+	flex-wrap: wrap;
+	row-gap: var(--ui-space-4);
+}
+
+.action {
+	order: 1;
+	margin-inline-start: 1.75rem;
+}
+
+.connection:has(.action):after {
+	flex-basis: 100%;
+	content: '';
+}
+
+/* the colour the person gave it goes along its side */
+.connection[data-color] {
+	padding-inline-start: var(--ui-space-6);
+	box-shadow: inset 3px 0 0 var(--tab-color);
+}
+
+.production {
+	flex: none;
+	padding: 1px var(--ui-space-6);
+	color: var(--ui-color-danger-text);
+	font-weight: 600;
+	font-size: 0.68rem;
+	background: color-mix(
+		in srgb,
+		var(--ui-color-danger-text) 12%,
+		transparent
+	);
+	border-radius: var(--ui-radius-full);
+}
+
+.lock {
+	display: inline-flex;
+	flex: none;
+	color: var(--ui-color-muted-foreground);
+}
+
+.node {
+	& > svg {
+		flex: none;
+		color: var(--ui-color-muted-foreground);
+	}
+
+	&[data-kind='column'] > svg,
+	&[data-kind='index'] > svg {
+		opacity: 0.7;
+	}
+
+	& > small {
+		flex: 1 1 3rem;
+		min-inline-size: 0;
+		overflow: hidden;
+		color: var(--ui-color-muted-foreground);
+		font-size: var(--ui-font-size-12);
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+}
+
+/* what shows its rows, beside a table: it comes with the pointer */
+.look {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	padding: 2px;
+	color: var(--ui-color-link);
+	background: none;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	cursor: pointer;
+	opacity: 0;
+	margin-inline-start: auto;
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+
+	[data-node]:hover > * &,
+	[data-node]:focus-visible & {
+		opacity: 1;
+	}
+}
+
+/* whether it answers, on the corner of its engine */
+.engine {
+	position: relative;
+	display: inline-flex;
+	flex: none;
+
+	&:after {
+		position: absolute;
+		background: var(--ui-color-background);
+		border: 1.5px solid var(--ui-color-muted-foreground);
+		border-radius: 50%;
+		box-shadow: 0 0 0 2px var(--ui-color-background);
+		content: '';
+		inline-size: 7px;
+		block-size: 7px;
+		inset-block-end: -2px;
+		inset-inline-end: -2px;
+	}
+
+	&[data-state='connected']:after {
+		background: var(--ui-color-success-base);
+		border-color: var(--ui-color-success-base);
+	}
+
+	&[data-state='failed']:after {
+		background: var(--ui-color-danger-text);
+		border-color: var(--ui-color-danger-text);
+	}
+}
+
+.group {
+	display: flex;
+	gap: var(--ui-space-6);
+	align-items: center;
+	padding: var(--ui-space-6) var(--ui-space-8);
+	color: var(--ui-color-muted-foreground);
+	font: inherit;
+	font-weight: 600;
+	font-size: var(--ui-font-size-12);
+	background: none;
+	border: 0;
+	border-radius: var(--ui-radius-control);
+	cursor: pointer;
+	inline-size: 100%;
+
+	&[data-group='production'] {
+		color: var(--ui-color-danger-text);
+	}
+
+	& small {
+		font-weight: normal;
+		font-variant-numeric: tabular-nums;
+		margin-inline-start: auto;
+	}
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: calc(var(--ui-ring-width) * -1);
+	}
+}
+
+/* a mark beside the name: something is left out by a filter */
+.filtered {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	padding: var(--ui-space-2);
+	color: var(--ui-color-link);
+	background: none;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	cursor: pointer;
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+}
+
+.closed {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	margin: 0;
+	padding: var(--ui-space-4) var(--ui-space-8);
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+}

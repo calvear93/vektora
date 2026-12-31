@@ -1,0 +1,25 @@
+.viewer {
+	container-type: inline-size;
+	min-inline-size: 0;
+	min-block-size: 0;
+	overflow: hidden;
+	background: var(--ui-color-background);
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+.loading {
+	display: grid;
+	place-items: center;
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+/* what a text is put in, in the place of the icon of its entry in a menu */
+.way {
+	font-size: 11px;
+	font-family: var(--viewer-font, monospace);
+	line-height: 1;
+	font-variant-ligatures: none;
+	white-space: nowrap;
+}

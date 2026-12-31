@@ -1,0 +1,27 @@
+.head {
+	display: flex;
+	gap: var(--ui-space-16);
+	align-items: center;
+	margin-block-end: var(--ui-space-16);
+
+	& img {
+		block-size: 56px;
+		inline-size: 56px;
+	}
+
+	& h3 {
+		margin: 0;
+		font-size: var(--ui-font-size-20);
+	}
+
+	& p {
+		margin: 0;
+		color: var(--ui-color-foreground-soft);
+	}
+}
+
+.value {
+	color: var(--ui-color-foreground-soft);
+	font-variant-numeric: tabular-nums;
+	user-select: text;
+}

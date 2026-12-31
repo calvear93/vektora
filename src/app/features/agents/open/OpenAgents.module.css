@@ -1,0 +1,251 @@
+.groups {
+	display: grid;
+	gap: var(--ui-space-14);
+}
+
+.group {
+	display: grid;
+	gap: var(--ui-space-8);
+
+	& > h4 {
+		display: flex;
+		gap: var(--ui-space-8);
+		align-items: center;
+		margin: 0;
+		font-weight: 600;
+		font-size: var(--ui-font-size-12);
+
+		&::before {
+			background: var(--group);
+			border-radius: var(--ui-radius-full);
+			content: '';
+			inline-size: 0.5rem;
+			block-size: 0.5rem;
+		}
+
+		& > span {
+			color: var(--ui-color-muted-foreground);
+			font-weight: 400;
+		}
+	}
+
+	&[data-group='waiting'] {
+		--group: var(--ui-accent-purple);
+	}
+
+	&[data-group='working'] {
+		--group: var(--ui-accent-default);
+	}
+
+	&[data-group='ready'] {
+		--group: var(--ui-color-success-text);
+	}
+}
+
+.cards,
+.rows {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--ui-space-8);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rows {
+	gap: var(--ui-space-2);
+	padding: 0 var(--ui-space-4) var(--ui-space-6) var(--ui-space-8);
+}
+
+.card {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	background: var(--ui-color-card);
+	border: 1px solid var(--ui-color-border);
+	border-radius: var(--ui-radius-surface);
+	min-inline-size: 0;
+	transition: border-color var(--ui-duration-fast);
+
+	&:hover {
+		border-color: var(--ui-color-input-hover);
+	}
+
+	/* it is the one the person is looked for by */
+	&[data-status='waiting'] {
+		background: color-mix(
+			in srgb,
+			var(--ui-accent-purple) 12%,
+			var(--ui-color-card)
+		);
+		border-color: color-mix(
+			in srgb,
+			var(--ui-accent-purple) 55%,
+			transparent
+		);
+	}
+
+	&[data-status='error'] {
+		border-color: color-mix(
+			in srgb,
+			var(--ui-color-danger-text) 55%,
+			transparent
+		);
+	}
+
+	/* what it asks and what it changed, in line with its text */
+	& > :not(.go) {
+		margin-inline: var(--ui-space-12);
+	}
+
+	& > :last-child:not(.go) {
+		margin-block-end: var(--ui-space-10);
+	}
+}
+
+.go {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-8) var(--ui-space-10);
+	align-items: center;
+	padding: var(--ui-space-10) var(--ui-space-12);
+	color: inherit;
+	font: inherit;
+	font-size: var(--ui-font-size-13);
+	text-align: start;
+	background: none;
+	border: 0;
+	border-radius: var(--ui-radius-surface);
+	cursor: pointer;
+	min-inline-size: 0;
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: -2px;
+	}
+}
+
+.text {
+	display: grid;
+	flex: 1;
+	min-inline-size: 0;
+}
+
+.name,
+.place,
+.facts > span,
+.doing {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.name {
+	font-weight: 600;
+}
+
+.facts {
+	display: flex;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	white-space: nowrap;
+
+	& > * + *::before {
+		margin-inline: var(--ui-space-4);
+		content: '·';
+	}
+}
+
+.doing {
+	flex-basis: 100%;
+	color: var(--ui-color-foreground-soft);
+
+	[data-status='error'] > .go > & {
+		color: var(--ui-color-danger-text);
+	}
+}
+
+.row {
+	border-radius: var(--ui-radius-base);
+	min-inline-size: 0;
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+
+	&[data-status='waiting'] {
+		background: color-mix(
+			in srgb,
+			var(--ui-accent-purple) 16%,
+			transparent
+		);
+	}
+
+	& > .go {
+		flex-wrap: nowrap;
+		padding: var(--ui-space-6) var(--ui-space-8);
+		border-radius: var(--ui-radius-base);
+		inline-size: 100%;
+	}
+}
+
+/* the ones that are in no harness */
+.others {
+	margin: 0;
+	padding: var(--ui-space-8) var(--ui-space-10) var(--ui-space-4);
+	font-weight: 600;
+	font-size: var(--ui-font-size-13);
+}
+
+/* the window: a card for each harness, with its agents in it */
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+	gap: var(--ui-space-12);
+	align-content: start;
+	margin: 0;
+	padding: var(--ui-space-20) var(--ui-space-24);
+	list-style: none;
+}
+
+.harness {
+	background: var(--ui-color-card);
+	border: 1px solid var(--ui-color-border);
+	border-radius: var(--ui-radius-surface);
+	min-inline-size: 0;
+
+	&[data-color] {
+		border-color: color-mix(in srgb, var(--tab-color) 45%, transparent);
+	}
+
+	& > header {
+		display: flex;
+		gap: var(--ui-space-8);
+		align-items: center;
+		padding: var(--ui-space-8);
+	}
+}
+
+.see {
+	display: flex;
+	flex: 1;
+	gap: var(--ui-space-10);
+	align-items: center;
+	padding: var(--ui-space-4);
+	color: inherit;
+	font: inherit;
+	font-size: var(--ui-font-size-13);
+	text-align: start;
+	background: none;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	cursor: pointer;
+	min-inline-size: 0;
+
+	&:hover .name {
+		text-decoration: underline;
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}

@@ -1,0 +1,49 @@
+/* The colours and the pieces of the app, for the mockups of this phase. */
+:root {
+	--page: #eef1f6; --card: #f8f9fc; --float: #fff; --ink: #1e2229; --soft: #4b4e54; --line: #d5d9e1; --faint: #e3e6ec; --field: #818186;
+	--accent: #2e62c9; --fill: #2e62c9; --pending: #c2560a; --pending-bg: #fdebdc; --hover: rgb(30 34 41 / 8%);
+	--ok: #136a3d; --ok-bg: #d5f5de; --warn: #7a5200; --warn-bg: #fbefcf; --bad: #a41f2d; --bad-bg: #ffe1e2; --info: #0b617f; --info-bg: #d9eff7;
+	--t-run: #1c8a52; --t-agent: #b9560a; --t-term: #0d7fa8; --t-git: #7a56c8; --t-open: #2e62c9; --t-new: #007e7a; --t-set: #5f6168; --t-star: #9a6b00; --t-tool: #c2367f; --t-bad: #c12a3a;
+	--shadow: 0 1px 2px rgb(20 25 40 / 8%), 0 12px 32px rgb(20 25 40 / 16%);
+	--mono: 'Cascadia Code', Consolas, monospace;
+	color-scheme: light; font: 14px/1.45 Inter, 'Segoe UI', sans-serif; color: var(--ink); background: var(--page);
+}
+[data-theme='dark'] {
+	--page: #0c0e13; --card: #171a1f; --float: #22252b; --ink: #edeef1; --soft: #c1c3c6; --line: #363a42; --faint: #282b32; --field: #7b7c80;
+	--accent: #86b1ff; --fill: #2e62c9; --pending: #ff9d52; --pending-bg: #3d2a1c; --hover: rgb(237 238 241 / 8%);
+	--ok: #94e1b0; --ok-bg: #243530; --warn: #efd28b; --warn-bg: #353229; --bad: #f8a0a4; --bad-bg: #37292e; --info: #91d9f0; --info-bg: #24343c;
+	--t-run: #5fd08f; --t-agent: #f3a05f; --t-term: #5cc8ea; --t-git: #b79cf7; --t-open: #86b1ff; --t-new: #4ed5c8; --t-set: #aab0bb; --t-star: #f2c037; --t-tool: #f58bbd; --t-bad: #f8868c;
+	--shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 12px 32px rgb(0 0 0 / 50%);
+	color-scheme: dark; color: var(--ink); background: var(--page);
+}
+* { box-sizing: border-box; }
+body { max-inline-size: 1320px; margin: 0 auto; padding: 0 28px 80px; background: var(--page); }
+h1 { margin: 0; font-size: 24px; } h2 { margin: 44px 0 4px; font-size: 19px; } h3 { margin: 0; font-size: 15px; } h4 { margin: 0; font-size: 14px; }
+p { margin: 4px 0 0; color: var(--soft); max-inline-size: 80ch; } small { font-size: 12px; color: var(--soft); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; } :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+svg.i { flex: none; inline-size: 18px; block-size: 18px; fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+kbd { padding: 0 5px; font: 600 11px/18px Inter, 'Segoe UI', sans-serif; color: var(--soft); background: var(--card); border: 1px solid var(--line); border-radius: 5px; }
+code { font: 13px var(--mono); }
+.top { position: sticky; z-index: 20; inset-block-start: 0; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 0 -28px 26px; padding: 10px 28px; background: var(--page); border-block-end: 1px solid var(--line); }
+.top a { padding: 5px 10px; color: var(--soft); text-decoration: none; border-radius: 8px; } .top a:hover { background: var(--hover); } .top a[aria-current] { color: var(--ink); font-weight: 600; background: var(--float); box-shadow: 0 0 0 1px var(--line); }
+.top button { margin-inline-start: auto; }
+.btn { display: inline-flex; gap: 7px; align-items: center; justify-content: center; min-block-size: 34px; padding: 0 14px; font-weight: 500; white-space: nowrap; background: var(--float); border: 1px solid var(--line); border-radius: 8px; }
+.btn:hover { border-color: var(--field); } .btn.main { color: #fff; background: var(--fill); border-color: transparent; } .btn.quiet { background: none; border-color: transparent; } .btn.quiet:hover { background: var(--hover); }
+.btn[aria-pressed='true'], .btn[aria-checked='true'] { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--float)); border-color: var(--accent); } .btn.sm { min-block-size: 28px; padding: 0 10px; font-size: 13px; } .btn:disabled { cursor: not-allowed; opacity: .5; }
+.seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--hover); border-radius: 9px; } .seg button { padding: 4px 12px; background: none; border: 0; border-radius: 7px; } .seg [aria-checked='true'] { background: var(--float); box-shadow: 0 1px 3px rgb(0 0 0 / 18%); }
+[data-theme='dark'] .seg [aria-checked='true'] { background: #3a3f49; }
+.sw { position: relative; flex: none; inline-size: 38px; block-size: 22px; padding: 0; background: var(--field); border: 0; border-radius: 99px; transition: background .15s; }
+.sw::after { position: absolute; inset: 3px auto auto 3px; inline-size: 16px; block-size: 16px; background: #fff; border-radius: 99px; transition: translate .15s; content: ''; } .sw[aria-checked='true'] { background: var(--fill); } .sw[aria-checked='true']::after { translate: 16px 0; }
+.in { inline-size: 100%; min-block-size: 34px; padding: 0 10px; background: var(--float); border: 1px solid var(--field); border-radius: 8px; } textarea.in { padding: 8px 10px; } .in { font-weight: 400; }
+.card { padding: 20px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } @media (width < 940px) { .two { grid-template-columns: 1fr; } }
+.row { display: flex; gap: 10px; align-items: center; } .wrap { flex-wrap: wrap; } .grow { flex: 1; min-inline-size: 0; } .end { margin-inline-start: auto; }
+.chip { display: inline-flex; gap: 5px; align-items: center; padding: 1px 8px; font-size: 12px; background: var(--hover); border-radius: 99px; }
+.ok { color: var(--ok); } .bad { color: var(--bad); } .warn { color: var(--warn); } .mute { color: var(--soft); }
+.menu { inline-size: max-content; min-inline-size: 236px; padding: 6px; background: var(--float); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+.menu hr { margin: 5px -6px; border: 0; border-block-start: 1px solid var(--faint); }
+.menu button { display: flex; gap: 9px; align-items: center; inline-size: 100%; padding: 7px 10px; text-align: start; background: none; border: 0; border-radius: 7px; } .menu button:hover, .menu button:focus-visible { background: var(--hover); } .menu button small { margin-inline-start: auto; padding-inline-start: 20px; } .menu button > svg.go { inline-size: 15px; margin-inline-start: auto; opacity: .6; }
+.menu button[aria-disabled] { cursor: not-allowed; opacity: .45; } .menu .sw { margin-inline-start: auto; scale: .85; }
+@keyframes spin { to { rotate: 1turn; } } .spin { animation: spin .8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } }

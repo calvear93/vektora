@@ -1,0 +1,12 @@
+{
+	"name": "vektora",
+	"owner": { "name": "Vektora" },
+	"description": "The connection between Claude Code and the Vektora of this machine",
+	"plugins": [
+		{
+			"name": "vektora",
+			"source": "./plugin",
+			"description": "Answers what Claude asks from Vektora, and lets Claude show files and changes in it"
+		}
+	]
+}

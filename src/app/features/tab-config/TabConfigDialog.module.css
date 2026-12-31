@@ -1,0 +1,162 @@
+.window {
+	inline-size: min(820px, 100%);
+	max-inline-size: 820px;
+	block-size: min(600px, calc(100dvh - var(--ui-space-32)));
+	background-color: var(--ui-color-popover);
+
+	/* what is under it stays at the bottom, however little a part has */
+	& > :has(> .parts) {
+		flex: 1;
+	}
+}
+
+.head {
+	display: flex;
+	gap: var(--ui-space-12);
+	align-items: center;
+	min-inline-size: 0;
+}
+
+.mark {
+	display: grid;
+	flex: none;
+	place-items: center;
+	color: color-mix(
+		in srgb,
+		var(--tab-color, var(--ui-color-foreground)) 75%,
+		var(--ui-color-foreground)
+	);
+	font-size: var(--ui-font-size-14);
+	background: color-mix(
+		in srgb,
+		var(--tab-color, var(--ui-color-foreground)) 14%,
+		transparent
+	);
+	border-radius: var(--ui-radius-control);
+	inline-size: 2.5rem;
+	block-size: 2.5rem;
+}
+
+.named {
+	display: grid;
+	min-inline-size: 0;
+	font-size: var(--ui-font-size-16);
+
+	& > * {
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+
+	& > code {
+		color: var(--ui-color-foreground-soft);
+		font-weight: 400;
+		font-size: var(--ui-font-size-12);
+	}
+}
+
+.parts {
+	gap: var(--ui-space-24);
+	min-block-size: 100%;
+}
+
+.nav {
+	position: sticky;
+	gap: var(--ui-space-2);
+	align-self: flex-start;
+	inline-size: 11rem;
+	border-inline-end: 0;
+	inset-block-start: 0;
+}
+
+.part {
+	justify-content: start;
+	padding: var(--ui-space-6) var(--ui-space-10);
+	color: var(--ui-color-foreground);
+	font-weight: 400;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	min-block-size: var(--ui-size-control-sm);
+
+	&:hover {
+		background-color: var(--ui-color-hover);
+	}
+
+	/* the chosen one is told as in the settings: a filled pill and a heavier text */
+	&[aria-selected='true'] {
+		color: var(--ui-color-primary-foreground);
+		font-weight: 600;
+		background-color: var(--ui-color-primary-fill);
+	}
+}
+
+.panel {
+	flex: 1;
+	min-inline-size: 0;
+}
+
+.fields {
+	display: grid;
+	gap: var(--ui-space-16);
+}
+
+.pair {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--ui-space-12);
+	align-items: start;
+}
+
+.reset {
+	justify-self: start;
+}
+
+.note {
+	margin: var(--ui-space-12) 0 0;
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-13);
+}
+
+.own {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 0 var(--ui-space-8);
+	align-items: center;
+	color: var(--ui-color-warning-text, var(--ui-color-foreground));
+
+	& > button {
+		padding: 0;
+		color: var(--ui-color-link, var(--ui-color-foreground));
+		font: inherit;
+		text-decoration: underline;
+		background: none;
+		border: 0;
+		cursor: pointer;
+	}
+}
+
+.scope {
+	flex: 1;
+	align-self: center;
+	margin: 0;
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-13);
+	line-height: 1.4;
+	min-inline-size: 14rem;
+}
+
+@media (width < 640px) {
+	.parts {
+		flex-direction: column;
+	}
+
+	.nav {
+		position: static;
+		flex-direction: row;
+		inline-size: auto;
+	}
+
+	.pair {
+		grid-template-columns: 1fr;
+	}
+}

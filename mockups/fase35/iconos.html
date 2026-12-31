@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+	<head>
+		<meta charset="utf-8" />
+		<title>Vektora: ícono con estilo Fluent</title>
+		<style>
+			:root {
+				--bg: #16171b;
+				--card: #1f2126;
+				--line: #32353d;
+				--text: #e9eaee;
+				--soft: #a3a7b3;
+				--bar: #1c2030e6;
+				--bar-line: #ffffff14;
+				--slot: #ffffff12;
+				--window: #202227;
+				--accent: #6ea8ff;
+				color-scheme: dark;
+			}
+			:root[data-theme='light'] {
+				--bg: #f1f2f5;
+				--card: #fff;
+				--line: #d9dbe2;
+				--text: #1b1c20;
+				--soft: #5d6170;
+				--bar: #e7ecf5e6;
+				--bar-line: #0000001a;
+				--slot: #0000000f;
+				--window: #f8f8fa;
+				--accent: #2f62d8;
+				color-scheme: light;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				padding: 28px 32px 120px;
+				background: var(--bg);
+				color: var(--text);
+				font: 14px/1.5 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+			}
+			h1 {
+				margin: 0 0 4px;
+				font-size: 22px;
+			}
+			p {
+				max-width: 70ch;
+				margin: 0 0 16px;
+				color: var(--soft);
+			}
+			.bar {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 16px;
+				align-items: center;
+				margin-bottom: 20px;
+			}
+			select,
+			button {
+				padding: 6px 10px;
+				border: 1px solid var(--line);
+				border-radius: 6px;
+				background: var(--card);
+				color: var(--text);
+				font: inherit;
+			}
+			main {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(430px, 1fr));
+				gap: 16px;
+			}
+			.card {
+				display: grid;
+				gap: 14px;
+				padding: 16px;
+				border: 1px solid var(--line);
+				border-radius: 12px;
+				background: var(--card);
+			}
+			.card:has(input:checked) {
+				border-color: var(--accent);
+				box-shadow: 0 0 0 1px var(--accent);
+			}
+			.head {
+				display: flex;
+				gap: 14px;
+				align-items: center;
+			}
+			.head b {
+				display: block;
+				font-size: 16px;
+			}
+			.head span {
+				color: var(--soft);
+			}
+			.pick {
+				display: flex;
+				gap: 6px;
+				align-items: center;
+				margin-left: auto;
+				white-space: nowrap;
+				cursor: pointer;
+			}
+			.sizes {
+				display: flex;
+				gap: 18px;
+				align-items: flex-end;
+			}
+			.sizes figure {
+				display: grid;
+				gap: 4px;
+				justify-items: center;
+				margin: 0;
+				color: var(--soft);
+				font-size: 11px;
+			}
+			svg {
+				display: block;
+			}
+			.places {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 10px;
+			}
+			.place {
+				display: grid;
+				gap: 4px;
+				color: var(--soft);
+				font-size: 11px;
+			}
+			/* the taskbar of Windows 11, in both of its colours whatever the theme of the page */
+			.taskbar {
+				display: flex;
+				gap: 4px;
+				align-items: center;
+				justify-content: center;
+				height: 44px;
+				padding: 0 8px;
+				border: 1px solid var(--bar-line);
+				border-radius: 8px;
+				background: #1c2030;
+			}
+			.taskbar[data-light] {
+				background: #e4e9f3;
+				border-color: #0000001a;
+			}
+			.taskbar i {
+				display: grid;
+				place-items: center;
+				width: 36px;
+				height: 36px;
+				border-radius: 5px;
+			}
+			.taskbar i[data-own] {
+				position: relative;
+				background: #ffffff14;
+			}
+			.taskbar[data-light] i[data-own] {
+				background: #ffffffb3;
+			}
+			.taskbar i[data-own]:after {
+				position: absolute;
+				bottom: 1px;
+				width: 14px;
+				height: 3px;
+				border-radius: 2px;
+				background: #6ea8ff;
+				content: '';
+			}
+			.title {
+				display: flex;
+				gap: 8px;
+				align-items: center;
+				height: 32px;
+				padding: 0 10px;
+				border: 1px solid var(--line);
+				border-radius: 8px 8px 0 0;
+				background: var(--window);
+				color: var(--text);
+				font-size: 12px;
+			}
+			.tray {
+				display: flex;
+				gap: 12px;
+				align-items: center;
+				justify-content: flex-end;
+				height: 32px;
+				padding: 0 12px;
+				border-radius: 8px;
+				background: #1c2030;
+				color: #e9eaee;
+				font-size: 12px;
+			}
+			.tray .dot {
+				width: 14px;
+				height: 14px;
+				border-radius: 50%;
+				background: #ffffff59;
+			}
+			.out {
+				position: fixed;
+				inset: auto 0 0;
+				display: flex;
+				gap: 12px;
+				align-items: center;
+				padding: 12px 32px;
+				border-top: 1px solid var(--line);
+				background: var(--card);
+			}
+			.out code {
+				flex: 1;
+				font: 13px 'Cascadia Code', Consolas, monospace;
+			}
+			.out button {
+				border-color: var(--accent);
+				background: var(--accent);
+				color: #fff;
+				cursor: pointer;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Ícono de Vektora con estilo Fluent</h1>
+		<p>
+			Seis propuestas y el ícono actual para comparar. Cada una se ve en sus tamaños reales, en la barra de
+			tareas (oscura y clara), en la barra de título y en la bandeja. Elige una, elige la familia de color y
+			copia tu elección.
+		</p>
+		<div class="bar">
+			<label
+				>Tema de la página
+				<select id="theme">
+					<option value="dark">Oscuro</option>
+					<option value="light">Claro</option>
+				</select></label
+			>
+			<label
+				>Familia de color
+				<select id="palette"></select
+			></label>
+		</div>
+		<main></main>
+		<div class="out">
+			<code></code>
+			<button type="button">Copiar mi elección</button>
+		</div>
+		<script>
+			const PALETTES = {
+				turquesa: { name: 'Turquesa a azul (actual)', a: '#12b5a6', b: '#3f6df0', deep: '#141833', glow: '#8af3d2', back: '#7fd6e8' },
+				violeta: { name: 'Violeta a magenta', a: '#7a5cff', b: '#e0409a', deep: '#1c1338', glow: '#ffd3f0', back: '#b9a6ff' },
+				ambar: { name: 'Ámbar a coral', a: '#ffb02e', b: '#f4513c', deep: '#2b1410', glow: '#fff1c2', back: '#ffd08a' },
+				azul: { name: 'Azul Windows', a: '#39b4ff', b: '#1557d6', deep: '#0c1a3a', glow: '#d3ecff', back: '#8ecbff' },
+			};
+
+			let serial = 0;
+			/** The parts every drawing shares: its gradient and the light that falls on it from above. */
+			const defs = (id, { a, b }) => `
+				<defs>
+					<linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1">
+						<stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/>
+					</linearGradient>
+					<linearGradient id="l${id}" x1="0" y1="0" x2="0" y2="1">
+						<stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+					</linearGradient>
+				</defs>`;
+
+			const ICONS = {
+				A: {
+					name: 'V de prompt',
+					says: 'La V del nombre, plegada en dos capas. Sin placa: la silueta es el ícono.',
+					draw: (id, p) => `
+						<path d="M42 11h14.5a2.5 2.5 0 0 1 2.3 3.5L41 54.4a3 3 0 0 1-2.7 1.6H27z" fill="${p.b}"/>
+						<path d="M42 11h14.5a2.5 2.5 0 0 1 2.3 3.5L41 54.4a3 3 0 0 1-2.7 1.6H27z" fill="#000" opacity=".18"/>
+						<path d="M7.500 11H21a3 3 0 0 1 2.800 1.900L39.500 52a3 3 0 0 1-2.800 4H26.500a3 3 0 0 1-2.800-1.800L5.200 14.500A2.500 2.500 0 0 1 7.500 11z" fill="url(#g${id})"/>
+						<path d="M7.500 11H21a3 3 0 0 1 2.800 1.900L39.500 52a3 3 0 0 1-2.800 4H26.500a3 3 0 0 1-2.800-1.800L5.200 14.500A2.500 2.500 0 0 1 7.500 11z" fill="url(#l${id})"/>`,
+				},
+				B: {
+					name: 'Terminal con >_',
+					says: 'Una ventana de terminal de color, con el prompt en blanco. Sin bot.',
+					draw: (id, p) => `
+						<rect x="5" y="9" width="54" height="46" rx="11" fill="url(#g${id})"/>
+						<rect x="5" y="9" width="54" height="46" rx="11" fill="url(#l${id})"/>
+						<path d="M17 24l10 8-10 8" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+						<rect x="32" y="37" width="16" height="6" rx="3" fill="${p.glow}"/>`,
+				},
+				C: {
+					name: 'Cara de bot mínima',
+					says: 'Una cabeza redondeada con dos ojos y una antena. Nada más.',
+					draw: (id, p) => `
+						<rect x="29" y="5" width="6" height="10" rx="3" fill="${p.back}"/>
+						<rect x="6" y="13" width="52" height="42" rx="17" fill="url(#g${id})"/>
+						<rect x="6" y="13" width="52" height="42" rx="17" fill="url(#l${id})"/>
+						<rect x="19" y="26" width="9" height="15" rx="4.500" fill="#fff"/>
+						<rect x="36" y="26" width="9" height="15" rx="4.500" fill="#fff"/>`,
+				},
+				D: {
+					name: 'Bot-terminal',
+					says: 'La pantalla de la terminal es la cara: «>» y «_» son los ojos.',
+					draw: (id, p) => `
+						<rect x="29" y="4" width="6" height="10" rx="3" fill="${p.back}"/>
+						<rect x="5" y="12" width="54" height="44" rx="15" fill="url(#g${id})"/>
+						<rect x="5" y="12" width="54" height="44" rx="15" fill="url(#l${id})"/>
+						<rect x="12" y="20" width="40" height="28" rx="9" fill="${p.deep}"/>
+						<path d="M20 28l7 6-7 6" fill="none" stroke="${p.glow}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+						<rect x="33" y="35" width="12" height="5" rx="2.500" fill="${p.glow}"/>`,
+				},
+				E: {
+					name: 'Vector',
+					says: 'Por el nombre: un vector que sale de su origen, sobre una placa.',
+					draw: (id, p) => `
+						<rect x="5" y="5" width="54" height="54" rx="14" fill="url(#g${id})"/>
+						<rect x="5" y="5" width="54" height="54" rx="14" fill="url(#l${id})"/>
+						<path d="M21 43l21-21" fill="none" stroke="#fff" stroke-width="6.500" stroke-linecap="round"/>
+						<path d="M28 20h16v16" fill="none" stroke="#fff" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round"/>
+						<circle cx="20" cy="44" r="6" fill="${p.glow}"/>`,
+				},
+				F: {
+					name: 'Capas',
+					says: 'Dos ventanas apiladas y un cursor: el banco de trabajo con sus pestañas.',
+					draw: (id, p) => `
+						<rect x="15" y="6" width="44" height="36" rx="10" fill="${p.back}"/>
+						<rect x="5" y="17" width="46" height="41" rx="11" fill="url(#g${id})"/>
+						<rect x="5" y="17" width="46" height="41" rx="11" fill="url(#l${id})"/>
+						<path d="M15 30l8 7-8 7" fill="none" stroke="#fff" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/>
+						<rect x="29" y="33" width="8" height="12" rx="2.500" fill="#fff"/>`,
+				},
+				actual: {
+					name: 'Actual',
+					says: 'El de la fase 34, para comparar. No cambia con la familia de color.',
+					fixed: true,
+					draw: (id) => `
+						<defs><linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ea5a4"/><stop offset="1" stop-color="#3f6df0"/></linearGradient></defs>
+						<rect x="3" y="3" width="58" height="58" rx="14" fill="url(#g${id})"/>
+						<path d="M32 13v-3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+						<circle cx="32" cy="9.500" r="2.800" fill="#ffd166"/>
+						<rect x="16" y="13" width="32" height="26" rx="10" fill="#fff"/>
+						<rect x="20" y="18" width="24" height="12" rx="6" fill="#141833"/>
+						<circle cx="27" cy="24" r="2.700" fill="#7df0cb"/><circle cx="37" cy="24" r="2.700" fill="#7df0cb"/>
+						<rect x="9" y="33" width="46" height="23" rx="6" fill="#141833"/>
+						<rect x="14" y="29.500" width="9" height="8" rx="4" fill="#fff"/><rect x="41" y="29.500" width="9" height="8" rx="4" fill="#fff"/>
+						<path d="M18 42l5 4-5 4" fill="none" stroke="#7df0cb" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/>
+						<rect x="27" y="48" width="10" height="3.400" rx="1.700" fill="#ffd166"/>`,
+				},
+			};
+
+			/** What stands beside it in a taskbar: plain shapes of the usual colours, not anyone's icon. */
+			const NEIGHBOURS = [
+				'<rect x="6" y="18" width="52" height="34" rx="6" fill="#f5b83d"/><path d="M6 18a6 6 0 0 1 6-6h14l6 6z" fill="#e09a1f"/>',
+				'<circle cx="32" cy="32" r="25" fill="#2f8fe8"/><circle cx="32" cy="32" r="11" fill="#bfe1ff"/>',
+				'<rect x="8" y="8" width="48" height="48" rx="8" fill="#23262e"/><path d="M19 25l8 7-8 7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+				'<rect x="6" y="14" width="52" height="36" rx="7" fill="#1f6fd0"/><path d="M10 20l22 15 22-15" fill="none" stroke="#fff" stroke-width="4"/>',
+			];
+
+			const svg = (inner, size) =>
+				`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}">${inner}</svg>`;
+			const icon = (key, palette, size) => {
+				const id = ++serial;
+				const one = ICONS[key];
+
+				return svg((one.fixed ? '' : defs(id, palette)) + one.draw(id, palette), size);
+			};
+			const taskbar = (key, palette, light) => `
+				<div class="taskbar"${light ? ' data-light' : ''}>
+					<i>${svg(NEIGHBOURS[0], 24)}</i><i>${svg(NEIGHBOURS[1], 24)}</i>
+					<i data-own>${icon(key, palette, 24)}</i>
+					<i>${svg(NEIGHBOURS[2], 24)}</i><i>${svg(NEIGHBOURS[3], 24)}</i>
+				</div>`;
+
+			const main = document.querySelector('main');
+			const out = document.querySelector('.out code');
+			const themeOf = document.querySelector('#theme');
+			const paletteOf = document.querySelector('#palette');
+			let chosen = '';
+
+			paletteOf.innerHTML = Object.entries(PALETTES)
+				.map(([key, { name }]) => `<option value="${key}">${name}</option>`)
+				.join('');
+
+			const say = () => {
+				out.textContent = chosen
+					? `Ícono ${chosen} (${ICONS[chosen].name}), familia ${PALETTES[paletteOf.value].name}`
+					: 'Aún no eliges un ícono';
+			};
+			const draw = () => {
+				const palette = PALETTES[paletteOf.value];
+
+				main.innerHTML = Object.entries(ICONS)
+					.map(
+						([key, one]) => `
+						<section class="card">
+							<div class="head">
+								${icon(key, palette, 72)}
+								<div><b>${one.fixed ? one.name : `${key}. ${one.name}`}</b><span>${one.says}</span></div>
+								${one.fixed ? '' : `<label class="pick"><input type="radio" name="icon" value="${key}"${chosen === key ? ' checked' : ''}> Esta</label>`}
+							</div>
+							<div class="sizes">
+								${[16, 20, 24, 32, 48, 96].map((size) => `<figure>${icon(key, palette, size)}${size}</figure>`).join('')}
+							</div>
+							<div class="places">
+								<div class="place">${taskbar(key, palette, false)}Barra de tareas oscura</div>
+								<div class="place">${taskbar(key, palette, true)}Barra de tareas clara</div>
+								<div class="place"><div class="title">${icon(key, palette, 16)} Vektora</div>Barra de título</div>
+								<div class="place"><div class="tray"><span class="dot"></span>${icon(key, palette, 16)}<span class="dot"></span> 10:42</div>Bandeja</div>
+							</div>
+						</section>`,
+					)
+					.join('');
+				say();
+			};
+
+			main.addEventListener('change', (event) => {
+				chosen = event.target.value;
+				say();
+			});
+			paletteOf.addEventListener('change', draw);
+			themeOf.addEventListener('change', () => {
+				document.documentElement.dataset.theme = themeOf.value;
+			});
+			document.querySelector('.out button').addEventListener('click', (event) => {
+				void navigator.clipboard.writeText(out.textContent);
+				event.target.textContent = 'Copiado';
+			});
+			draw();
+		</script>
+	</body>
+</html>

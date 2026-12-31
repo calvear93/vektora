@@ -1,0 +1,38 @@
+.actions,
+.buttons,
+.schedule {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+}
+
+.buttons > * {
+	flex: 1;
+}
+
+.schedule > * {
+	flex: 1;
+	min-inline-size: 0;
+}
+
+.mono {
+	font-family: var(
+		--ui-font-mono,
+		ui-monospace,
+		'Cascadia Mono',
+		consolas,
+		monospace
+	);
+}
+
+.empty,
+.note {
+	margin: 0;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-13);
+}
+
+.form {
+	display: grid;
+	gap: var(--ui-space-16);
+}

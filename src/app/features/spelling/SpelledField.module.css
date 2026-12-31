@@ -1,0 +1,26 @@
+.field {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-inline-size: 0;
+}
+
+/* over the field, letter by letter: only its lines are seen, and nothing is pressed on it */
+.lines {
+	position: absolute;
+	box-sizing: border-box;
+	overflow: hidden;
+	color: transparent;
+	white-space: pre-wrap;
+	pointer-events: none;
+	user-select: none;
+
+	& mark {
+		color: transparent;
+		text-decoration: underline wavy
+			color-mix(in srgb, var(--ui-color-danger-text) 70%, transparent) 1px;
+		text-underline-offset: 3px;
+		text-decoration-skip-ink: none;
+		background: none;
+	}
+}

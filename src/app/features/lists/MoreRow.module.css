@@ -1,0 +1,6 @@
+.more {
+	display: flex;
+	flex: none;
+	justify-content: center;
+	padding-block: var(--ui-space-6);
+}

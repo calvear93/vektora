@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8" />
+<title>Configuración con cola</title>
+<link rel="stylesheet" href="base.css" />
+<script src="icons.js"></script><script src="base.js"></script>
+<style>
+	.stage { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 20px; margin-block-start: 18px; } @media (width < 1080px) { .stage { grid-template-columns: 1fr; } }
+	.win { position: relative; display: grid; grid-template: 1fr auto / 210px minmax(0, 1fr); overflow: hidden; block-size: 600px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+	.win.B { grid-template-columns: 200px minmax(0, 1fr) 270px; }
+	.side { display: flex; flex-direction: column; gap: 2px; padding: 14px 10px; border-inline-end: 1px solid var(--line); } .side strong { padding: 2px 8px 10px; font-size: 16px; }
+	.side button { display: flex; gap: 9px; align-items: center; padding: 7px 8px; text-align: start; background: none; border: 0; border-radius: 8px; } .side button:hover { background: var(--hover); } .side [aria-current] { font-weight: 600; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+	.count { display: grid; place-items: center; min-inline-size: 19px; block-size: 19px; margin-inline-start: auto; padding-inline: 5px; font-size: 11px; font-weight: 700; color: #fff; background: #c2560a; border-radius: 99px; }
+	.body { overflow: auto; padding: 18px 22px; } .body > h3 { margin-block-end: 12px; font-size: 17px; }
+	.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px 16px; align-items: start; } .opts section { padding: 4px 14px; background: var(--float); border: 1px solid var(--line); border-radius: 12px; }
+	.opts h4 { padding-block: 10px 4px; font-size: 13px; color: var(--soft); }
+	.opt { display: flex; gap: 12px; align-items: center; min-block-size: 50px; padding: 7px 8px; margin-inline: -8px; border-block-start: 1px solid var(--faint); border-radius: 6px; } .opt.wait { background: var(--pending-bg); } .opt > div:first-child { flex: 1; } .opt p { margin: 0; font-size: 12.5px; }
+	.dot { position: relative; display: inline-block; inline-size: 8px; block-size: 8px; margin-inline-start: 7px; vertical-align: 1px; background: var(--accent); border-radius: 9px; } .dot.wait { background: var(--pending); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pending) 30%, transparent); }
+	.opt .back { display: inline-grid; place-items: center; inline-size: 26px; block-size: 26px; padding: 0; background: none; border: 0; border-radius: 6px; } .opt .back:hover { background: var(--hover); } .opt .back svg { inline-size: 15px; }
+	select.in { inline-size: auto; }
+	.foot { grid-column: 1 / -1; border-block-start: 1px solid var(--line); background: var(--float); } .foot > .row { padding: 10px 16px; }
+	.queue { max-block-size: 220px; overflow: auto; padding: 6px 16px; border-block-end: 1px solid var(--line); } .change { display: flex; gap: 10px; align-items: center; min-block-size: 40px; border-block-start: 1px solid var(--faint); font-size: 13px; } .change:first-child { border: 0; } .change s { color: var(--soft); } .change b { color: var(--pending); font-weight: 600; } .change button { margin-inline-start: auto; }
+	.panel { overflow: auto; padding: 16px 14px; border-inline-start: 1px solid var(--line); } .panel .change { flex-wrap: wrap; padding-block: 8px; } .panel .change > span:first-child { inline-size: 100%; font-weight: 600; }
+	.bad-line { color: var(--bad); font-size: 12px; }
+	/* the app behind: it only changes once it is applied */
+	.app { position: sticky; inset-block-start: 70px; align-self: start; } .mini { overflow: hidden; margin-block-start: 10px; border: 1px solid var(--line); border-radius: 12px; --a: #2e62c9; background: #f8f9fc; color: #1e2229; font-size: 12px; transition: .25s; } .mini.dark { background: #171a1f; color: #edeef1; } .mini.big { font-size: 14px; }
+	.mini header { display: flex; gap: 6px; padding: 8px; background: color-mix(in srgb, currentcolor 8%, transparent); } .mini header i { inline-size: 42px; block-size: 14px; background: color-mix(in srgb, currentcolor 18%, transparent); border-radius: 5px; } .mini header i:first-child { background: var(--a); }
+	.mini pre { margin: 0; padding: 10px 12px; font: inherit; font-family: var(--mono); line-height: 1.6; } .mini footer { padding: 5px 10px; background: color-mix(in srgb, currentcolor 8%, transparent); } .mini:not(.status) footer { display: none; }
+	.go { min-inline-size: 176px; } .legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-block-start: 12px; font-size: 13px; }
+</style>
+<body>
+<h1>Nada cambia hasta aplicar</h1>
+<p>Mueve interruptores y opciones: a la derecha se ve la app, que sigue igual hasta que presionas Aplicar. Los cambios se acumulan aunque pases de una sección a otra.</p>
+<div class="legend"><span><i class="dot"></i>&nbsp; Distinto del valor de fábrica, ya aplicado</span><span><i class="dot wait"></i>&nbsp; Cambiado y sin aplicar</span></div>
+<div class="row wrap" style="margin-block-start:14px"><div class="seg" role="radiogroup" id="kind" aria-label="Cómo se ve la cola"><button role="radio" data-k="A">A · Barra que se abre</button><button role="radio" data-k="B">B · Panel al costado</button><button role="radio" data-k="C">C · Solo el contador</button></div><span class="mute" id="about"></span><span class="row end"><button class="sw" data-own role="switch" aria-checked="false" id="fail" aria-label="Que falle uno"></button> Que falle uno</span></div>
+<div class="stage"><div class="win" id="win"></div><aside class="app"><h4>La app, mientras tanto</h4><div class="mini status" id="mini"><header><i></i><i></i><i></i></header><pre>const saludo = 'hola';
+abrir(saludo);</pre><footer>main · Ln 1, Col 8</footer></div><p id="said" style="font-size:13px" aria-live="polite"></p></aside></div>
+<script>
+const SECTIONS = { look: ['Apariencia', 'sun'], editor: ['Editor', 'file-code'], terminal: ['Terminal', 'terminal'], data: ['Datos', 'database'] };
+const OPTIONS = {
+	theme: { in: 'look', group: 'Tema', name: 'Tema', about: 'Claro u oscuro', def: 'Claro', of: ['Claro', 'Oscuro'] },
+	accent: { in: 'look', group: 'Tema', name: 'Color de la app', about: 'Botones, enlaces y selección', def: 'Azul', of: ['Azul', 'Morado', 'Verde'] },
+	menus: { in: 'look', group: 'Tema', name: 'Color en los menús', about: 'Un color por tipo de acción', def: true },
+	status: { in: 'look', group: 'Ventana', name: 'Barra de estado', about: 'Al pie de la ventana', def: true },
+	size: { in: 'look', group: 'Ventana', name: 'Tamaño del texto', about: 'De toda la app', def: 'Normal', of: ['Normal', 'Grande'] },
+	calm: { in: 'look', group: 'Ventana', name: 'Menos movimiento', about: 'Sin animaciones', def: false },
+	wrap: { in: 'editor', group: 'Vista', name: 'Partir las líneas largas', about: 'En lugar de desplazarse', def: false },
+	map: { in: 'editor', group: 'Vista', name: 'Mapa de los cambios', about: 'Junto a la barra', def: true },
+	words: { in: 'editor', group: 'Autocompletado', name: 'Sugerir palabras del archivo', about: 'Mientras escribes', def: true },
+	list: { in: 'terminal', group: 'Autocompletado', name: 'Lista de sugerencias', about: 'Junto al cursor', def: false },
+	tab: { in: 'terminal', group: 'Autocompletado', name: 'Tab recorre carpetas', about: 'Como en Warp', def: false },
+	driver: { in: 'data', group: 'Drivers', name: 'Driver de SQL Server', about: 'Nativo, o el oficial por JDBC', def: 'Nativo', of: ['Nativo', 'JDBC'] },
+	page: { in: 'data', group: 'Resultados', name: 'Filas por página', about: 'En la grilla', def: '500', of: ['100', '500', '1000'] },
+};
+const ABOUT = { A: 'Recomendada: ocupa una línea y muestra el detalle cuando se pide.', B: 'Todo a la vista, a cambio de ancho.', C: 'La más discreta; no dice qué cambió.' };
+let kind = new URLSearchParams(location.search).get('k') ?? 'A', at = 'look', open = true, busy, wrong;
+const applied = Object.fromEntries(Object.entries(OPTIONS).map(([id, { def }]) => [id, def])); applied.map = false; applied.size = 'Grande';
+const draft = { ...applied, theme: 'Oscuro', status: false, tab: true };
+const waiting = () => Object.keys(OPTIONS).filter((id) => draft[id] !== applied[id]);
+const say = (value) => (value === true ? 'Sí' : value === false ? 'No' : value);
+const rest = (ms) => new Promise((done) => { setTimeout(done, ms); });
+const changes = () => waiting().map((id) => `<div class="change"><span>${SECTIONS[OPTIONS[id].in][0]} › ${OPTIONS[id].name}</span><span><s>${say(applied[id])}</s> → <b>${say(draft[id])}</b></span>${wrong === id ? '<span class="bad-line">No se pudo guardar: el archivo está en uso</span>' : ''}<button class="btn quiet sm" data-undo="${id}" type="button">Deshacer</button></div>`).join('');
+const control = (id) => { const { name, of } = OPTIONS[id]; return of ? `<select class="in" data-o="${id}" aria-label="${name}">${of.map((one) => `<option${one === draft[id] ? ' selected' : ''}>${one}</option>`).join('')}</select>` : `<button class="sw" data-own role="switch" type="button" aria-label="${name}" aria-checked="${draft[id]}" data-o="${id}"></button>`; };
+const draw = () => {
+	const wait = waiting(), n = wait.length, win = $('#win'), top = $('.body')?.scrollTop ?? 0, had = document.activeElement?.dataset?.o;
+	const groups = {}; for (const [id, one] of Object.entries(OPTIONS)) if (one.in === at) (groups[one.group] ??= []).push(id);
+	win.className = `win ${kind}`;
+	win.innerHTML = `<nav class="side"><strong>Configuración</strong>${Object.entries(SECTIONS).map(([id, [name, shape]]) => { const mine = wait.filter((one) => OPTIONS[one].in === id).length; return `<button type="button" data-s="${id}"${id === at ? ' aria-current="true"' : ''}>${icon(shape)}${name}${mine ? `<span class="count" title="${mine} sin aplicar">${mine}</span>` : ''}</button>`; }).join('')}</nav>
+	<div class="body"><h3>${SECTIONS[at][0]}</h3><div class="opts">${Object.entries(groups).map(([name, ids]) => `<section><h4>${name}</h4>${ids.map((id) => { const one = OPTIONS[id], isWaiting = wait.includes(id), isOwn = draft[id] !== one.def; return `<div class="opt${isWaiting ? ' wait' : ''}"><div>${one.name}${isWaiting ? `<i class="dot wait" title="Sin aplicar: ahora es ${say(applied[id])}"></i>` : isOwn ? `<i class="dot" title="De fábrica: ${say(one.def)}"></i>` : ''}<p>${isWaiting ? `Sin aplicar · ahora: ${say(applied[id])}` : one.about}</p></div>${isOwn ? `<button class="back" type="button" data-def="${id}" title="Volver al valor de fábrica" aria-label="Volver ${one.name} al valor de fábrica">${icon('undo-2')}</button>` : ''}${control(id)}</div>`; }).join('')}</section>`).join('')}</div></div>
+	${kind === 'B' ? `<aside class="panel"><h4>${n ? `${n} sin aplicar` : 'Sin cambios'}</h4>${changes() || '<p>Lo que cambies se junta aquí.</p>'}</aside>` : ''}
+	<footer class="foot">${kind === 'A' && open && n ? `<div class="queue">${changes()}</div>` : ''}<div class="row">${n ? `<i class="dot wait"></i>${kind === 'A' ? `<button class="btn quiet sm" id="more" type="button" aria-expanded="${open}">${n === 1 ? '1 cambio' : `${n} cambios`} sin aplicar ${icon(open ? 'chevron-down' : 'chevron-up')}</button>` : `<span>${n === 1 ? '1 cambio' : `${n} cambios`} sin aplicar</span>`}` : '<span class="mute">Todo aplicado</span>'}<span class="end"></span><button class="btn" id="drop" type="button"${n && !busy ? '' : ' disabled'}>Descartar</button><button class="btn main go" id="apply" type="button"${n ? '' : ' disabled'}${busy ? ' aria-busy="true"' : ''}>${busy ? `${icon('loader', 'spin')} Aplicando ${busy} de ${n}…` : 'Aplicar'}</button></div></footer>`;
+	$('.body').scrollTop = top; if (had) $(`[data-o="${had}"]`)?.focus();
+	const mini = $('#mini'); mini.className = `mini${applied.theme === 'Oscuro' ? ' dark' : ''}${applied.size === 'Grande' ? ' big' : ''}${applied.status ? ' status' : ''}`; mini.style.setProperty('--a', { Azul: '#2e62c9', Morado: '#7a56c8', Verde: '#1e8449' }[applied.accent]);
+	$('#about').textContent = ABOUT[kind]; for (const one of $$('#kind button')) one.setAttribute('aria-checked', one.dataset.k === kind);
+};
+const apply = async () => {
+	const ids = waiting(), fails = $('#fail').getAttribute('aria-checked') === 'true'; wrong = undefined;
+	for (let i = 1; i <= ids.length; i += 1) { busy = i; draw(); await rest(480); }
+	busy = undefined; if (fails) { wrong = ids.at(-1); open = true; }
+	for (const id of ids) if (id !== wrong) applied[id] = draft[id];
+	$('#said').textContent = wrong ? 'Se aplicó el resto. Lo que falló sigue en la cola, con su motivo.' : 'Aplicado.'; draw();
+};
+document.addEventListener('DOMContentLoaded', () => {
+	draw();
+	document.addEventListener('click', ({ target }) => {
+		const one = target.closest('button'); if (!one || busy) return;
+		const { def, k, o, s, undo } = one.dataset;
+		if (one.id === 'fail') one.setAttribute('aria-checked', one.getAttribute('aria-checked') !== 'true');
+		else if (one.id === 'apply') void apply();
+		else if (one.id === 'more') { open = !open; draw(); }
+		else if (one.id === 'drop') { Object.assign(draft, applied); wrong = undefined; draw(); }
+		else if (k) { kind = k; draw(); } else if (s) { at = s; draw(); } else if (o) { draft[o] = !draft[o]; draw(); } else if (undo) { draft[undo] = applied[undo]; draw(); } else if (def) { draft[def] = OPTIONS[def].def; draw(); }
+	});
+	document.addEventListener('change', ({ target }) => { if (target.dataset.o) { draft[target.dataset.o] = target.value; draw(); } });
+});
+</script>
+</body>
+</html>

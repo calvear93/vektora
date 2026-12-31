@@ -1,0 +1,421 @@
+/* at rest: it reads as a search field, in the middle of the title bar */
+.trigger {
+	display: grid;
+	flex: 0 1 52rem;
+
+	/* the same room at both ends: where the person is stays in the middle */
+	grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(
+			max-content,
+			1fr
+		);
+	container: search / inline-size;
+	gap: var(--ui-space-12);
+	align-items: center;
+	padding: 0 var(--ui-space-8) 0 var(--ui-space-14);
+	overflow: hidden;
+	color: var(--ui-color-muted-foreground);
+	font: inherit;
+	font-size: var(--ui-font-size-13);
+	background: var(--ui-color-card);
+	border: 1px solid var(--ui-color-line-soft);
+	border-radius: var(--ui-radius-base);
+	cursor: default;
+	transition:
+		border-color var(--ui-duration-fast),
+		color var(--ui-duration-fast);
+
+	/* as much on each side as the end of the bar takes: it stays in the middle */
+	max-inline-size: max(
+		2.75rem,
+		calc(100% - var(--app-size-bar-ends) - var(--more-ends, 0rem))
+	);
+	min-inline-size: 2.75rem;
+	block-size: var(--app-size-search);
+
+	/* with the tabs at the side, two more buttons are in the bar */
+	[data-tabs='side'] > header > & {
+		--more-ends: 8.5rem;
+	}
+
+	/* the tabs along the bar are what needs the room */
+	header:has([role='tablist']) > & {
+		flex-basis: 28rem;
+		max-inline-size: none;
+	}
+
+	&:hover {
+		color: var(--ui-color-foreground);
+		border-color: var(--ui-color-line);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+
+	& > svg {
+		inline-size: var(--ui-size-icon-sm);
+		block-size: var(--ui-size-icon-sm);
+	}
+}
+
+.triggerText,
+.here > * {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.here {
+	--avatar-badge: none;
+	--avatar-prop: none;
+
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	min-inline-size: 0;
+
+	& > strong {
+		color: var(--ui-color-foreground);
+		font-weight: 600;
+	}
+}
+
+/* its picture is not cut by what is written beside it */
+.hereMark {
+	display: grid;
+	flex: none;
+	place-items: center;
+	color: var(--ui-color-foreground-soft);
+}
+
+.triggerKeys {
+	justify-self: end;
+	font-size: var(--ui-font-size-12);
+}
+
+/* with no room for its words, it is its icon alone */
+@container search (inline-size < 6rem) {
+	.triggerText,
+	.here,
+	.triggerKeys {
+		display: none;
+	}
+}
+
+/* with some, where the person is goes before the shortcut */
+@container search (inline-size < 14rem) {
+	.triggerKeys,
+	.here > :last-child:not(strong) {
+		display: none;
+	}
+}
+
+/* open: the field, over the one at rest, and what it finds hanging from it */
+.panel {
+	position: fixed;
+	z-index: var(--ui-z-overlay);
+	display: flex;
+	flex-direction: column;
+	max-block-size: min(36rem, calc(100dvh - var(--ui-space-32)));
+	overflow: hidden;
+	color: var(--ui-color-popover-foreground);
+	background-color: color-mix(
+		in srgb,
+		var(--ui-color-popover) var(--ui-material-menu),
+		transparent
+	);
+	background-image: var(--ui-material-face);
+	backdrop-filter: var(--ui-material-menu-filter);
+	border: 1px solid var(--ui-color-line);
+	border-radius: var(--ui-radius-surface);
+	box-shadow: var(--ui-shadow-xl);
+	animation: panel-in
+		min(var(--ui-material-appear), var(--ui-duration-fast)) linear;
+
+	@media (forced-colors: active) {
+		border-color: CanvasText;
+	}
+}
+
+/* it takes the place of the field it opens over, so it does not move: it only shows */
+@keyframes panel-in {
+	from {
+		opacity: 0;
+	}
+}
+
+.field {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-8);
+	align-items: center;
+	padding-inline: var(--ui-space-12);
+}
+
+.glass {
+	flex: none;
+	color: var(--ui-color-foreground-soft);
+}
+
+.input {
+	flex: 1;
+	min-inline-size: 0;
+	padding: 0;
+	color: var(--ui-color-foreground);
+	font-size: var(--ui-font-size-14);
+	font-family: var(--ui-font-body);
+	background: transparent;
+	border: 0;
+	outline: none;
+	block-size: var(--app-size-search-field);
+
+	&::placeholder {
+		color: var(--ui-color-placeholder);
+		opacity: 1;
+	}
+}
+
+.chips {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	gap: var(--ui-space-4);
+	padding: 0 var(--ui-space-10) var(--ui-space-8);
+	border-block-end: 1px solid var(--ui-color-line-soft);
+}
+
+.chip {
+	display: inline-flex;
+	gap: var(--ui-space-4);
+	align-items: center;
+	padding: 0 var(--ui-space-8);
+	color: var(--ui-color-foreground-soft);
+	font: inherit;
+	font-size: var(--ui-font-size-12);
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: var(--ui-radius-full);
+	cursor: pointer;
+	block-size: var(--app-size-chip);
+
+	&:hover {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-hover);
+	}
+
+	&[aria-pressed='true'] {
+		color: var(--ui-color-foreground);
+		font-weight: 600;
+		background: color-mix(
+			in srgb,
+			var(--ui-color-control-checked) 16%,
+			transparent
+		);
+		border-color: var(--ui-color-control-checked);
+	}
+}
+
+.prefix {
+	font-family: var(--ui-font-mono);
+	opacity: 0.65;
+}
+
+.list {
+	flex: 1;
+	min-block-size: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+
+	&:not(:empty) {
+		padding: var(--ui-space-6);
+	}
+}
+
+.group {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	& + & {
+		margin-block-start: var(--ui-space-4);
+	}
+}
+
+.heading {
+	padding: var(--ui-space-4) var(--ui-space-8);
+	color: var(--ui-color-foreground-soft);
+	font-weight: 600;
+	font-size: var(--ui-font-size-11);
+}
+
+.row {
+	display: flex;
+	gap: var(--ui-space-10);
+	align-items: center;
+	padding: var(--ui-space-4) var(--ui-space-8);
+	font-size: var(--ui-font-size-13);
+	border-radius: var(--ui-radius-base);
+	cursor: pointer;
+	min-block-size: var(--app-size-search-row);
+	scroll-margin-block: var(--ui-space-24) var(--ui-space-6);
+
+	&[aria-selected='true'] {
+		background-color: var(--ui-color-hover);
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: -2px;
+
+		@media (forced-colors: active) {
+			outline: 2px solid Highlight;
+		}
+	}
+
+	&[aria-disabled='true'] {
+		color: var(--ui-color-disabled);
+		cursor: not-allowed;
+
+		& .leading {
+			opacity: 0.5;
+		}
+	}
+
+	&[data-kind='more'] {
+		color: var(--ui-color-foreground-soft);
+	}
+}
+
+.leading {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	inline-size: 1.375rem;
+	block-size: 1.375rem;
+}
+
+.tile {
+	--ui-tile-size: 22px;
+
+	& svg {
+		inline-size: 14px;
+		block-size: 14px;
+	}
+}
+
+.words {
+	display: flex;
+	flex: 1;
+	gap: var(--ui-space-8);
+	align-items: baseline;
+	min-inline-size: 0;
+
+	/* a line found in a text needs its own room: where it is goes under it */
+	&[data-stacked] {
+		flex-direction: column;
+		gap: 0;
+		align-items: stretch;
+
+		& .label {
+			font-size: var(--ui-font-size-12);
+			font-family: var(--ui-font-mono);
+		}
+	}
+}
+
+.label {
+	flex: 0 1 auto;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.about {
+	flex: 0 100 auto;
+	overflow: hidden;
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-12);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	min-inline-size: 4rem;
+}
+
+.state {
+	display: inline-flex;
+	flex: none;
+	gap: var(--ui-space-6);
+	align-items: center;
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-12);
+
+	&[data-tone='danger'] {
+		color: var(--ui-color-danger-text);
+	}
+
+	&[data-tone='info'] {
+		color: var(--ui-color-info-text);
+	}
+
+	&[data-tone='success'] {
+		color: var(--ui-color-success-text);
+	}
+
+	&[data-tone='warning'] {
+		color: var(--ui-color-warning-text);
+	}
+}
+
+.keys {
+	flex: none;
+	font-size: var(--ui-font-size-11);
+}
+
+/* what takes a row out of its list: seen on the row the keys or the pointer are on */
+.remove {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	color: var(--ui-color-foreground-soft);
+	background: transparent;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	opacity: 0;
+	cursor: pointer;
+	inline-size: 1.5rem;
+	block-size: 1.5rem;
+
+	[aria-selected='true'] > & {
+		opacity: 1;
+	}
+
+	&:hover {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-line-soft);
+	}
+}
+
+.note {
+	margin: 0;
+	padding: var(--ui-space-24) var(--ui-space-16);
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-13);
+	text-align: center;
+}
+
+.footer {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	gap: var(--ui-space-4) var(--ui-space-16);
+	padding: var(--ui-space-6) var(--ui-space-12);
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-11);
+	background-color: var(--ui-color-muted);
+	border-block-start: 1px solid var(--ui-color-line-soft);
+}
+
+.hint {
+	display: inline-flex;
+	gap: var(--ui-space-4);
+	align-items: center;
+}

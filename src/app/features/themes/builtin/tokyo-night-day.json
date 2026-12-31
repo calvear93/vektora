@@ -1,0 +1,52 @@
+{
+	"id": "tokyo-night-day",
+	"ansi": {
+		"black": "#343b58",
+		"red": "#8c4351",
+		"green": "#33635c",
+		"yellow": "#8f5e15",
+		"blue": "#2959aa",
+		"magenta": "#7b43ba",
+		"cyan": "#006c86",
+		"white": "#707280",
+		"brightBlack": "#343b58",
+		"brightRed": "#8c4351",
+		"brightGreen": "#33635c",
+		"brightYellow": "#8f5e15",
+		"brightBlue": "#2959aa",
+		"brightMagenta": "#7b43ba",
+		"brightCyan": "#006c86",
+		"brightWhite": "#707280"
+	},
+	"colors": {
+		"background": "#e6e7ed",
+		"page": "#d6d8df",
+		"surface": "#d6d8df",
+		"foreground": "#343b59",
+		"border": "#c1c2c7",
+		"accent": "#426cb3",
+		"success": "#33635c",
+		"warning": "#8f5e15",
+		"danger": "#8c4351",
+		"info": "#006c86"
+	},
+	"name": "Tokyo Night Light",
+	"syntax": {
+		"comment": "#888b94",
+		"keyword": "#65359d",
+		"string": "#385f0d",
+		"number": "#965027",
+		"type": "#343b58",
+		"function": "#2959aa",
+		"name": "#343b58",
+		"meta": "#006c86",
+		"invalid": "#942f2f",
+		"variable": "#343b58",
+		"property": "#0f4b6e",
+		"decorator": "#2959aa",
+		"tag": "#8c4351",
+		"attribute": "#65359d",
+		"regexp": "#33635c"
+	},
+	"type": "light"
+}

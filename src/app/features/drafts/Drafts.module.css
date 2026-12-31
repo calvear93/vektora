@@ -1,0 +1,140 @@
+/* over the corner of what is copied: solid, since there may be text under it */
+.corner {
+	position: absolute;
+	z-index: 1;
+	display: flex;
+	gap: 1px;
+	padding: 1px;
+	background: var(--ui-color-popover);
+	border: 1px solid var(--ui-color-border);
+	border-radius: var(--ui-radius-control);
+	box-shadow: var(--ui-shadow-sm);
+	animation: appear var(--ui-duration-fast) ease-out;
+}
+
+@keyframes appear {
+	from {
+		opacity: 0;
+	}
+}
+
+.notice {
+	display: inline-flex;
+	gap: var(--ui-space-6);
+	align-items: center;
+	padding: 0 var(--ui-space-8);
+	color: var(--ui-color-muted-foreground);
+	font: inherit;
+	white-space: nowrap;
+	background: transparent;
+	border: 0;
+	border-radius: var(--ui-radius-control);
+	cursor: default;
+	min-block-size: var(--app-size-list-row, 1.75rem);
+
+	&:hover {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+
+	&[data-new] {
+		color: color-mix(
+			in oklab,
+			var(--ui-color-primary) 65%,
+			var(--ui-color-foreground)
+		);
+		font-weight: 600;
+		background: color-mix(
+			in oklab,
+			var(--ui-color-primary) 14%,
+			transparent
+		);
+	}
+}
+
+.others {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-6);
+	margin-block-end: var(--ui-space-12);
+
+	& > button {
+		padding: var(--ui-space-4) var(--ui-space-12);
+		color: var(--ui-color-foreground-soft);
+		font: inherit;
+		font-size: var(--ui-font-size-12);
+		background: transparent;
+		border: 1px solid var(--ui-color-line);
+		border-radius: var(--ui-radius-full);
+		cursor: pointer;
+
+		&:hover {
+			border-color: var(--ui-color-input-hover);
+		}
+
+		&:focus-visible {
+			outline: var(--ui-ring-width) solid var(--ui-color-ring);
+			outline-offset: 2px;
+		}
+
+		&[aria-pressed='true'] {
+			color: var(--ui-color-foreground);
+			font-weight: 600;
+			background: color-mix(
+				in srgb,
+				var(--ui-accent-default) 14%,
+				transparent
+			);
+			border-color: var(--ui-accent-default);
+		}
+	}
+}
+
+/* the sheet it will be pasted in */
+.page {
+	padding: var(--ui-space-16) var(--ui-space-20);
+	line-height: 1.55;
+	overflow-wrap: anywhere;
+	background: var(--ui-color-card);
+	border: 1px solid var(--ui-color-line-soft);
+	border-radius: var(--ui-radius-control);
+	user-select: text;
+	margin-block-end: var(--ui-space-12);
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+
+	& > :first-child {
+		margin-block-start: 0;
+	}
+
+	& > :last-child {
+		margin-block-end: 0;
+	}
+
+	& :is(p, ul, ol, table, pre) {
+		margin-block: 0 var(--ui-space-12);
+	}
+
+	& pre {
+		overflow-x: auto;
+	}
+
+	& a {
+		color: var(--ui-color-link, var(--ui-color-primary));
+	}
+}
+
+.footer {
+	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	gap: var(--ui-space-8);
+	align-items: center;
+	justify-content: flex-end;
+}

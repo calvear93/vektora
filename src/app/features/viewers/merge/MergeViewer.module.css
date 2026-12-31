@@ -1,0 +1,240 @@
+.merge {
+	/* what has no clash is as quiet as it can be */
+	--merge-auto: var(--ui-color-muted-foreground);
+	--merge-conflict: var(
+		--ui-color-danger-strong,
+		var(--ui-color-danger-base)
+	);
+	--merge-settled: var(
+		--ui-color-success-strong,
+		var(--ui-color-success-base)
+	);
+
+	position: relative;
+	display: flex;
+	block-size: 100%;
+	min-block-size: 0;
+	overflow: hidden;
+	background: var(--ui-color-background);
+
+	& :global(.cm-scroller) {
+		overflow: auto;
+		overscroll-behavior: contain;
+	}
+
+	& :global(.cm-content) {
+		padding-block: 0;
+	}
+}
+
+.side,
+.result {
+	position: relative;
+	flex: 1 1 0;
+	min-inline-size: 0;
+	min-block-size: 0;
+}
+
+/* the result is where the work is done */
+.result {
+	flex-grow: 1.35;
+}
+
+.side:first-child :global(.cm-scroller),
+.result:not(:first-child) :global(.cm-scroller) {
+	scrollbar-width: none;
+}
+
+.host {
+	block-size: 100%;
+}
+
+.middle {
+	position: relative;
+	flex: none;
+	inline-size: 34px;
+	overflow: hidden;
+	background: var(--app-pane-ground);
+	border-inline: 1px solid var(--app-edge, var(--ui-color-line-soft));
+}
+
+.layer {
+	position: absolute;
+	inset: 0;
+	translate: 0 var(--merge-top, 0);
+	will-change: translate;
+}
+
+.bands {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	overflow: visible;
+
+	& path {
+		opacity: 0.13;
+	}
+
+	& path[data-kind='auto'] {
+		fill: var(--merge-auto);
+	}
+
+	& path[data-kind='conflict'] {
+		fill: var(--merge-conflict);
+	}
+
+	& path[data-kind='settled'] {
+		fill: var(--merge-settled);
+	}
+}
+
+.arrow {
+	position: absolute;
+	inset-inline: 0;
+	display: grid;
+	place-items: center;
+}
+
+.over {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.head {
+	position: absolute;
+	inset-inline: 0;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	overflow: hidden;
+	background: color-mix(
+		in srgb,
+		var(--merge-conflict) 7%,
+		var(--ui-color-card)
+	);
+	border-block: 1px solid
+		color-mix(in srgb, var(--merge-conflict) 24%, transparent);
+	pointer-events: auto;
+
+	/* its colour says how it is, at its start: no box around the text */
+	&::before {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: 0;
+		background: var(--merge-conflict);
+		content: '';
+		inline-size: 3px;
+	}
+
+	&[data-kind='settled'] {
+		background: color-mix(
+			in srgb,
+			var(--merge-settled) 7%,
+			var(--ui-color-card)
+		);
+		border-color: color-mix(in srgb, var(--merge-settled) 24%, transparent);
+
+		&::before {
+			background: var(--merge-settled);
+		}
+	}
+
+	&[data-current] {
+		box-shadow: inset 0 0 0 1px
+			color-mix(in srgb, var(--ui-color-primary) 60%, transparent);
+	}
+}
+
+.auto {
+	background: color-mix(in srgb, var(--merge-auto) 9%, transparent);
+}
+
+.conflict {
+	background: color-mix(in srgb, var(--merge-conflict) 9%, transparent);
+}
+
+.settled {
+	background: color-mix(in srgb, var(--merge-settled) 10%, transparent);
+}
+
+.letters {
+	background: color-mix(in srgb, currentcolor 18%, transparent);
+	border-radius: 2px;
+}
+
+.gap {
+	background: color-mix(
+		in srgb,
+		var(--ui-color-foreground) 3.5%,
+		transparent
+	);
+}
+
+.room {
+	background: color-mix(in srgb, var(--ui-color-foreground) 3%, transparent);
+}
+
+.fold {
+	position: sticky;
+	inset-inline-start: var(--sight-start, 0);
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	box-sizing: border-box;
+	inline-size: var(--sight, 100%);
+	padding-inline: var(--ui-space-16);
+	overflow: hidden;
+	color: var(--ui-color-muted-foreground);
+	font: inherit;
+	font-size: var(--ui-font-size-12);
+	font-family: var(--ui-font-body);
+	line-height: 1;
+	white-space: nowrap;
+	text-align: start;
+	background: var(--app-pane-ground);
+	border: 0;
+	border-block: 1px solid var(--app-edge);
+	cursor: pointer;
+
+	/* it opens to both sides */
+	&::before {
+		flex: none;
+		background: currentcolor;
+		content: '';
+		inline-size: 14px;
+		block-size: 14px;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5M7 9l5-5 5 5'/%3E%3C/svg%3E")
+			center / contain no-repeat;
+	}
+
+	&:hover {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: calc(var(--ui-ring-width) * -1);
+	}
+}
+
+.chosen {
+	position: absolute;
+	inset-block-end: var(--ui-space-16);
+	inset-inline-start: var(--ui-space-16);
+	z-index: 1;
+
+	&[data-side='theirs'] {
+		inset-inline: auto var(--ui-space-16);
+	}
+}
+
+@media (prefers-contrast: more) {
+	.conflict,
+	.settled,
+	.auto {
+		border-inline-start: 3px solid currentcolor;
+	}
+}

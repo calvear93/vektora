@@ -1,0 +1,173 @@
+/*
+ * Dark theme: data-theme="dark" on <html> (theme.store.ts writes it). It redefines tokens only,
+ * so every component follows: cool grays, with surfaces in steps wide enough to read without
+ * a shadow (page, card, raised).
+ *
+ * Pure black (data-dark="black", a choice of the person for OLED screens) takes the same theme
+ * down to a black page: only the surfaces and the lines change.
+ */
+
+@layer ui.tokens {
+	:root[data-theme='dark'] {
+		--ui-color-neutral-50: #212429;
+		--ui-color-neutral-100: #35383c;
+		--ui-color-neutral-200: #47494e;
+		--ui-color-neutral-300: #7b7c80;
+		--ui-color-neutral-400: #c1c3c6;
+		--ui-color-neutral-500: #dbdde0;
+		--ui-color-neutral-900: #ffffff;
+
+		/* surfaces: page, card, raised */
+		--ui-color-background: #12151a;
+		--ui-color-card: #171a1f;
+		--ui-color-popover: #22252b;
+		--ui-color-muted: #212429;
+		--ui-color-border: #2d3037;
+		--ui-color-input: #7b7c80;
+		--ui-color-input-hover: #95979b;
+		--ui-color-placeholder: #a0a2a6;
+		--ui-color-overlay: rgb(0, 0, 0, 0.6);
+		--ui-color-disabled: #47494e;
+		--ui-color-disabled-subtle: #212429;
+
+		/* a knob painted with the card would vanish on the dark track; the track of a switch
+		   that is on keeps the fill of the app, and its knob is white */
+		--ui-color-knob: #e5e5ea;
+		--ui-color-knob-checked: #ffffff;
+
+		/* the thumb over the chosen segment: lighter than its track, as the card is in light */
+		--ui-color-thumb: #44484e;
+
+		/* status: tinted dark fills, light texts (AA on their fill and on the card) */
+		--ui-color-info-strong: #81d5f0;
+		--ui-color-info-base: #4f7f90;
+		--ui-color-info-subtle: #24343c;
+		--ui-color-info-text: #91d9f0;
+		--ui-color-success-strong: #84dfa5;
+		--ui-color-success-base: #518466;
+		--ui-color-success-subtle: #243530;
+		--ui-color-success-text: #94e1b0;
+		--ui-color-warning-strong: #efcd79;
+		--ui-color-warning-base: #8c7a4e;
+		--ui-color-warning-subtle: #353229;
+		--ui-color-warning-text: #efd28b;
+		--ui-color-danger-strong: #fa9296;
+		--ui-color-danger-base: #925a5e;
+		--ui-color-danger-subtle: #37292e;
+		--ui-color-danger-text: #f8a0a4;
+		--ui-color-danger-line: #fa9296;
+
+		/* white text needs a deep fill here: the light text color would fail as one */
+		--ui-color-destructive-fill: #b3283a;
+
+		/* the chart palette as light tints, in the same order: 6.7:1 or more on the card and
+		   the page (higher still on the high-contrast surfaces) */
+		--ui-chart-1: #6ea2ff;
+		--ui-chart-2: #f39a45;
+		--ui-chart-3: #36c3cc;
+		--ui-chart-4: #f27db8;
+		--ui-chart-5: #ad95ff;
+		--ui-chart-6: #57c072;
+
+		/* a window of cards: the ground under them, darker than they are */
+		--ui-color-sheet: var(--ui-color-background);
+
+		/* what is changed and not applied yet */
+		--ui-color-pending: #c2560a;
+		--ui-color-pending-text: #f0a35e;
+
+		/* the kinds of action and of thing, by the colour of their icon: 3:1 or more on what
+		   floats, also under the pointer */
+		--ui-tone-agent: #f3a05f;
+		--ui-tone-create: #4ed5c8;
+		--ui-tone-edit: #f58bbd;
+		--ui-tone-git: #b79cf7;
+		--ui-tone-open: #86b1ff;
+		--ui-tone-run: #5fd08f;
+		--ui-tone-settings: #aab0bb;
+		--ui-tone-star: #f2c037;
+		--ui-tone-terminal: #5cc8ea;
+
+		/* the color of the app on the dark, whatever it is: itself for a fill (it keeps its
+		   white text), a lighter one for what is chosen, the focus and a link */
+		--ui-color-control-checked: color-mix(
+			in srgb,
+			var(--ui-color-primary) 64%,
+			#ffffff
+		);
+		--ui-color-control-checked-foreground: #0b0b0c;
+		--ui-color-ring: var(--ui-color-control-checked);
+		--ui-color-link: color-mix(
+			in srgb,
+			var(--ui-color-primary) 42%,
+			#ffffff
+		);
+		--ui-color-accent: color-mix(
+			in srgb,
+			var(--ui-accent-signature) 64%,
+			#ffffff
+		);
+		--ui-color-accent-foreground: #0b0b0c;
+		--ui-color-secondary: #313338;
+		--ui-color-foreground: #edeef1;
+		--ui-color-foreground-soft: #c1c3c6;
+		--ui-color-foreground-faint: #a0a2a6;
+		--ui-color-page: #0c0e13;
+		--ui-color-surface-2: #1b1e23;
+		--ui-color-line: #2d3037;
+		--ui-color-line-soft: #24272d;
+
+		/* elevation on the dark: shadows of black with a lit top edge, since a shadow alone
+		   hardly shows on a near-black page */
+		--ui-shadow-xs: 0 1px 2px rgb(0, 0, 0, 0.5);
+		--ui-shadow-sm:
+			inset 0 1px 0 rgb(255, 255, 255, 0.04), 0 1px 2px rgb(0, 0, 0, 0.5),
+			0 2px 8px -2px rgb(0, 0, 0, 0.4);
+		--ui-shadow-md:
+			inset 0 1px 0 rgb(255, 255, 255, 0.05),
+			0 2px 4px -1px rgb(0, 0, 0, 0.5), 0 8px 20px -6px rgb(0, 0, 0, 0.55);
+		--ui-shadow-lg:
+			inset 0 1px 0 rgb(255, 255, 255, 0.06), 0 0 0 1px rgb(0, 0, 0, 0.4),
+			0 4px 8px -2px rgb(0, 0, 0, 0.5),
+			0 16px 36px -8px rgb(0, 0, 0, 0.65);
+		--ui-shadow-xl:
+			inset 0 1px 0 rgb(255, 255, 255, 0.07), 0 0 0 1px rgb(0, 0, 0, 0.5),
+			0 8px 16px -4px rgb(0, 0, 0, 0.55),
+			0 32px 72px -16px rgb(0, 0, 0, 0.75);
+		--ui-shadow-side-end:
+			-2px 0 6px rgb(0, 0, 0, 0.5), -16px 0 40px -12px rgb(0, 0, 0, 0.7);
+		--ui-shadow-side-start:
+			2px 0 6px rgb(0, 0, 0, 0.5), 16px 0 40px -12px rgb(0, 0, 0, 0.7);
+		--ui-shadow-side-bottom:
+			0 -2px 6px rgb(0, 0, 0, 0.5), 0 -12px 28px -12px rgb(0, 0, 0, 0.7);
+
+		color-scheme: dark;
+	}
+
+	/* the lighter one of the app's own color, brighter than the mix every accent gets */
+	:root[data-theme='dark']:not([data-accent]) {
+		--ui-color-control-checked: var(--ui-accent-default-light);
+		--ui-color-link: var(--ui-accent-default-light);
+	}
+
+	/* pure black: the page is black (on an OLED screen its pixels are off), and each surface
+	   over it a step of near black, told from the page by its line */
+	:root[data-theme='dark'][data-dark='black'] {
+		--ui-color-neutral-50: #111113;
+		--ui-color-neutral-100: #262628;
+		--ui-color-neutral-200: #3a3a3c;
+		--ui-color-background: #000000;
+		--ui-color-card: #0a0a0b;
+		--ui-color-thumb: #48484a;
+		--ui-color-popover: #161618;
+		--ui-color-muted: #111113;
+		--ui-color-border: #262628;
+		--ui-color-disabled: #3a3a3c;
+		--ui-color-disabled-subtle: #111113;
+		--ui-color-secondary: #1f1f21;
+		--ui-color-page: #000000;
+		--ui-color-surface-2: #070708;
+		--ui-color-line: #262628;
+		--ui-color-line-soft: #1c1c1e;
+	}
+}

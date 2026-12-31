@@ -1,0 +1,86 @@
+.jar {
+	display: grid;
+	gap: var(--ui-space-16);
+	align-content: start;
+	min-block-size: 12rem;
+
+	& section {
+		min-inline-size: 0;
+	}
+
+	& header {
+		display: flex;
+		gap: var(--ui-space-8);
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	& h3 {
+		margin: 0;
+		overflow: hidden;
+		font-weight: 600;
+		font-size: var(--ui-font-size-13);
+		text-overflow: ellipsis;
+	}
+
+	& ul {
+		margin: 0;
+		padding: 0;
+		overflow: hidden;
+		list-style: none;
+		border: 1px solid var(--app-edge);
+		border-radius: var(--ui-radius-base);
+	}
+
+	& li {
+		display: flex;
+		gap: var(--ui-space-6);
+		align-items: center;
+		padding-inline-end: var(--ui-space-6);
+
+		&:not(:last-child) {
+			border-block-end: 1px solid var(--app-edge);
+		}
+
+		&:hover {
+			background: var(--ui-color-muted);
+		}
+
+		/* the cookie itself: its name, and the start of its value */
+		& > button:first-child {
+			display: grid;
+			flex: 1;
+			grid-template-columns: minmax(6rem, 1fr) minmax(0, 2fr) auto;
+			gap: var(--ui-space-12);
+			align-items: baseline;
+			padding: var(--ui-space-8) var(--ui-space-12);
+			color: inherit;
+			font: inherit;
+			font-size: var(--ui-font-size-13);
+			text-align: start;
+			background: none;
+			border: 0;
+			min-inline-size: 0;
+
+			& > * {
+				overflow: hidden;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+			}
+		}
+	}
+
+	& strong {
+		font-weight: 600;
+	}
+
+	& code {
+		color: var(--ui-color-foreground-soft);
+		font-size: var(--ui-font-size-12);
+	}
+
+	& small {
+		color: var(--ui-color-foreground-soft);
+		font-size: var(--ui-font-size-12);
+	}
+}

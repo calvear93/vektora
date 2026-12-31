@@ -1,0 +1,77 @@
+/* The native select, its open list drawn by the kit where the browser lets it
+   (`internal/select-picker`). */
+@layer ui.components {
+	.root {
+		position: relative;
+		display: block;
+		inline-size: 100%;
+	}
+
+	.indicator {
+		position: absolute;
+		color: var(--ui-color-foreground-soft);
+		transition: rotate var(--ui-duration-fast) var(--ui-easing-default);
+		pointer-events: none;
+		inset-block-start: 50%;
+		inset-inline-end: var(--ui-space-12);
+		translate: 0 -50%;
+
+		/* the system draws the select, with its own arrow */
+		@media (forced-colors: active) {
+			display: none;
+		}
+	}
+
+	/* through its wrapper: these win over the control's own (`control.control`, the same
+	   layer) whichever of the two stylesheets the page loads first */
+	.root > .select {
+		padding-inline-end: var(--ui-space-40);
+
+		@media (forced-colors: active) {
+			padding-inline-end: var(--ui-space-12);
+		}
+
+		&:open + .indicator {
+			rotate: 180deg;
+		}
+	}
+
+	/* one line (truncate): where the kit draws the select, the option chosen is an element
+	   of its own, cut with an ellipsis; the open list shows each option whole */
+	.truncate > .select selectedcontent {
+		display: block;
+		flex: 1;
+		min-inline-size: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+
+	/* the badge that heads an option: one width for the short codes, so the labels of the
+	   open list line up after them */
+	.root > .select .badge {
+		flex: none;
+		min-inline-size: 3.25rem;
+	}
+
+	/* the « · » between badge and label is for a browser that draws its own select, as text */
+	.root > .select .separator {
+		display: none;
+	}
+
+	/* compact: closed, only the badge of the option chosen, and the control as wide as it; the
+	   open list keeps badge and label */
+	.root.compact {
+		inline-size: max-content;
+	}
+
+	.compact > .select selectedcontent {
+		&:has(.badge) {
+			overflow: visible;
+		}
+
+		& .label {
+			display: none;
+		}
+	}
+}

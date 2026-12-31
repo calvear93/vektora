@@ -1,0 +1,51 @@
+{
+	"id": "one-light",
+	"ansi": {
+		"black": "#1f2430",
+		"red": "#c4314b",
+		"green": "#1a7f43",
+		"yellow": "#8a6100",
+		"blue": "#2f5bd0",
+		"magenta": "#8b3fc7",
+		"cyan": "#0d7c8c",
+		"white": "#5b647d",
+		"brightBlack": "#454c5e",
+		"brightRed": "#d9435c",
+		"brightGreen": "#1f9150",
+		"brightYellow": "#a17400",
+		"brightBlue": "#4169e1",
+		"brightMagenta": "#a155dd",
+		"brightCyan": "#128fa1",
+		"brightWhite": "#1f2430"
+	},
+	"colors": {
+		"background": "#fafafa",
+		"page": "#eaeaeb",
+		"surface": "#eaeaeb",
+		"foreground": "#383a42",
+		"border": "#dbdbdc",
+		"accent": "#5871ef",
+		"success": "#1a7f43",
+		"warning": "#8a6100",
+		"danger": "#c4314b",
+		"info": "#0d7c8c"
+	},
+	"name": "One Light",
+	"syntax": {
+		"comment": "#a0a1a7",
+		"keyword": "#a626a4",
+		"string": "#50a14f",
+		"number": "#986801",
+		"type": "#c18401",
+		"function": "#4078f2",
+		"name": "#e45649",
+		"meta": "#383a42",
+		"invalid": "#50a14f",
+		"variable": "#e45649",
+		"decorator": "#4078f2",
+		"tag": "#e45649",
+		"attribute": "#986801",
+		"regexp": "#0184bc"
+	},
+	"type": "light"
+}

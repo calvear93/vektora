@@ -1,0 +1,357 @@
+@layer ui.components {
+	@keyframes go-by {
+		from {
+			translate: -100%;
+		}
+
+		to {
+			translate: 200%;
+		}
+	}
+
+	.label {
+		display: contents;
+	}
+
+	.root {
+		--ui-button-height: var(--ui-size-control-md);
+		--ui-button-padding-inline: var(--ui-space-16);
+		--ui-button-font-size: var(--ui-font-size-14);
+
+		position: relative;
+		/* what fills it while it works goes between its color and its text */
+		isolation: isolate;
+		display: inline-flex;
+		gap: var(--ui-space-8);
+		align-items: center;
+		justify-content: center;
+		font-weight: 500;
+		font-size: var(--ui-button-font-size);
+		font-family: var(--ui-font-body);
+		line-height: 1;
+		white-space: nowrap;
+		text-align: center;
+		text-decoration: none;
+		border: 1px solid transparent;
+		border-radius: var(--ui-radius-control);
+		corner-shape: var(--ui-corner-shape);
+		cursor: pointer;
+		transition:
+			background-color var(--ui-duration-fast) var(--ui-easing-default),
+			border-color var(--ui-duration-fast) var(--ui-easing-default),
+			color var(--ui-duration-fast) var(--ui-easing-default),
+			scale var(--ui-duration-fast) var(--ui-easing-default);
+		min-inline-size: var(--ui-size-touch-min);
+		min-block-size: var(--ui-button-height);
+		padding-block: var(--ui-space-6);
+		padding-inline: var(--ui-button-padding-inline);
+
+		&:focus-visible {
+			outline: var(--ui-ring-width) solid var(--ui-color-ring);
+			outline-offset: 2px;
+		}
+
+		&:disabled,
+		&[aria-disabled='true']:not([data-loading]) {
+			cursor: not-allowed;
+			opacity: var(--ui-opacity-disabled);
+		}
+
+		&:disabled {
+			pointer-events: none;
+		}
+
+		/* a press is felt: the button gives a little */
+		&:active:not([aria-disabled='true']) {
+			scale: 0.98;
+
+			:root[data-motion='reduce'] & {
+				scale: none;
+			}
+		}
+
+		&[data-loading] {
+			cursor: progress;
+
+			/* a round one: the spinner takes the place of the icon */
+			&.iconOnly .icon {
+				opacity: 0;
+			}
+		}
+	}
+
+	/* how far it is: under what the button says, over its own color */
+	.track {
+		position: absolute;
+		z-index: -1;
+		overflow: hidden;
+		border-radius: inherit;
+		inset: -1px;
+		pointer-events: none;
+
+		.solid &[data-endless],
+		.destructive &[data-endless] {
+			background-color: rgb(0, 0, 0, 0.3);
+		}
+	}
+
+	/* a light button is filled with a tint of its text */
+	.fill {
+		position: absolute;
+		inset-block: 0;
+		inset-inline: 0 auto;
+		background-color: color-mix(in srgb, currentcolor 18%, transparent);
+		transition: inline-size 350ms var(--ui-easing-default);
+		inline-size: var(--ui-button-progress, 0%);
+
+		/* a coloured one starts darker and gets its color back: its text is read better, not
+		   worse, over what is left */
+		.solid &,
+		.destructive & {
+			inset-inline: var(--ui-button-progress, 0%) 0;
+			background-color: rgb(0, 0, 0, 0.3);
+			transition: inset-inline-start 350ms var(--ui-easing-default);
+			inline-size: auto;
+		}
+
+		/* nobody knows how far it is: a light goes by again and again */
+		[data-endless] & {
+			inset-inline: 0 auto;
+			background: linear-gradient(
+				90deg,
+				transparent,
+				color-mix(in srgb, currentcolor 22%, transparent),
+				transparent
+			);
+			animation: go-by 1.4s linear infinite;
+			inline-size: 50%;
+		}
+
+		:root[data-motion='reduce'] [data-endless] & {
+			animation-duration: 6s;
+		}
+
+		@media (forced-colors: active) {
+			background-color: Highlight;
+			opacity: 0.35;
+		}
+	}
+
+	/* over the pointer too: it says how it ended, not that it can be pressed */
+	.root.root[data-outcome='done'] {
+		color: #ffffff;
+		background: var(--ui-button-done, #1c7a49);
+		border-color: transparent;
+	}
+
+	.root.root[data-outcome='failed'] {
+		color: #ffffff;
+		background: var(--ui-button-failed, #b9560a);
+		border-color: transparent;
+	}
+
+	.spinner {
+		position: absolute;
+	}
+
+	/* the one that acts: the color of the app, lit a little from above */
+	.solid {
+		color: var(--ui-color-primary-foreground);
+		background-color: var(--ui-color-primary-fill);
+		background-image: var(--ui-fill-shade);
+		box-shadow: var(
+			--ui-fill-shadow,
+			inset 0 0.5px 0 rgb(255, 255, 255, 0.35),
+			0 1px 2px
+				color-mix(
+					in srgb,
+					var(--ui-color-primary-fill) 30%,
+					transparent
+				)
+		);
+
+		&:hover {
+			background-color: color-mix(
+				in srgb,
+				var(--ui-color-primary-fill) 85%,
+				black
+			);
+		}
+	}
+
+	.filled {
+		color: var(--ui-color-secondary-foreground);
+		background-color: var(--ui-color-secondary);
+
+		&:hover {
+			background-color: color-mix(
+				in srgb,
+				var(--ui-color-secondary) 88%,
+				var(--ui-color-secondary-foreground)
+			);
+		}
+	}
+
+	/* the second one: neutral, a little raised */
+	.outlined {
+		color: var(--ui-color-secondary-foreground);
+		background-color: var(--ui-color-popover);
+		border-color: var(--ui-color-line);
+		box-shadow: var(--ui-shadow-xs);
+
+		&:hover {
+			background-color: var(--ui-color-secondary);
+		}
+	}
+
+	.ghost {
+		color: var(--ui-color-secondary-foreground);
+		background-color: transparent;
+
+		&:hover {
+			background-color: var(--ui-color-hover);
+		}
+	}
+
+	.destructive {
+		color: var(--ui-color-destructive-foreground);
+		background-color: var(--ui-color-destructive-fill);
+
+		&:hover {
+			background-color: color-mix(
+				in srgb,
+				var(--ui-color-destructive-fill) 85%,
+				black
+			);
+		}
+	}
+
+	/* goes ahead, and lets more happen than the usual: an orange, never the red */
+	.caution {
+		color: var(--ui-color-caution-foreground);
+		background-color: var(--ui-color-caution-fill);
+
+		&:hover {
+			background-color: color-mix(
+				in srgb,
+				var(--ui-color-caution-fill) 88%,
+				black
+			);
+		}
+	}
+
+	/* goes ahead with something to look at first: a yellow, with dark words */
+	.warning {
+		color: var(--ui-color-warning-fill-foreground);
+		background-color: var(--ui-color-warning-fill);
+
+		&:hover {
+			background-color: color-mix(
+				in srgb,
+				var(--ui-color-warning-fill) 88%,
+				black
+			);
+		}
+	}
+
+	.link {
+		min-inline-size: 0;
+		padding-inline: 0;
+		color: var(--ui-color-link);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		background-color: transparent;
+
+		&:hover {
+			text-decoration-thickness: 2px;
+		}
+	}
+
+	.inverse {
+		color: var(--ui-color-secondary-foreground);
+		background-color: var(--ui-color-card);
+
+		&:hover {
+			background-color: var(--ui-color-secondary);
+		}
+	}
+
+	.sm {
+		--ui-button-height: var(--ui-size-control-sm);
+		--ui-button-padding-inline: var(--ui-space-12);
+		--ui-button-font-size: var(--ui-font-size-13);
+	}
+
+	.lg {
+		--ui-button-height: var(--ui-size-control-lg);
+		--ui-button-padding-inline: var(--ui-space-20);
+	}
+
+	/* as a sheet of paper on the page: large, it lifts under the pointer and is pressed
+	   down against it */
+	.paper {
+		--ui-button-height: calc(var(--ui-size-control-lg) + 2px);
+		--ui-button-padding-inline: var(--ui-space-20);
+		--ui-button-font-size: var(--ui-font-size-15);
+
+		max-inline-size: 100%;
+		line-height: 1.25;
+		white-space: normal;
+		overflow-wrap: break-word;
+		transition:
+			background-color var(--ui-duration-fast) var(--ui-easing-default),
+			border-color var(--ui-duration-fast) var(--ui-easing-default),
+			box-shadow var(--ui-duration-fast) var(--ui-easing-default),
+			translate var(--ui-duration-fast) var(--ui-easing-default);
+
+		&.sm {
+			--ui-button-height: var(--ui-size-control-md);
+			--ui-button-padding-inline: var(--ui-space-16);
+			--ui-button-font-size: var(--ui-font-size-14);
+		}
+
+		&:not(.ghost, :disabled) {
+			box-shadow: var(--ui-material-edge), var(--ui-shadow-sm);
+
+			&:hover {
+				box-shadow: var(--ui-material-edge), var(--ui-shadow-md);
+				translate: 0 -1px;
+			}
+
+			:root[data-style='flat'] & {
+				box-shadow: none;
+				translate: none;
+			}
+		}
+
+		&:active:not(:disabled, [aria-disabled='true']) {
+			box-shadow: inset 0 1px 3px rgb(0, 0, 0, 0.2);
+			scale: none;
+			translate: 0 1px;
+
+			:root[data-style='flat'] & {
+				box-shadow: none;
+				translate: none;
+			}
+		}
+
+		:root[data-motion='reduce'] &:is(:hover, :active) {
+			translate: none;
+		}
+	}
+
+	.iconOnly {
+		inline-size: var(--ui-button-height);
+		min-inline-size: var(--ui-button-height);
+
+		/* the height is the size's alone: a padding around the icon made a small one taller than wide */
+		padding: 0;
+		border-radius: var(--ui-radius-full);
+		corner-shape: round;
+	}
+
+	.block {
+		display: flex;
+		inline-size: 100%;
+	}
+}

@@ -1,0 +1,28 @@
+ClinicLog ; what the clinic writes down
+#include %occErrors
+#define LIMIT 100
+	quit
+	;
+log(what, count) public {
+	new line
+	set line = $increment(^ClinicLog)
+	set ^ClinicLog(line) = $listbuild($horolog, what, count)
+	if line > $$$LIMIT {
+		do trim
+	}
+	else  write !, "kept"
+	quit $$last^ClinicLog(line)
+}
+trim
+	set key = ""
+	for  set key = $order(^ClinicLog(key)) quit:key=""  do
+	. if key < 10 kill ^ClinicLog(key)
+	. . set done = 1
+	q
+last(line)
+	quit $get(^ClinicLog(line))
+show(text) private {
+	#dim count As %Integer = $length(text)
+	do trim
+	do ^ClinicLog
+}

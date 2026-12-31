@@ -1,0 +1,52 @@
+{
+	"requests": [
+		{
+			"id": "",
+			"name": "List",
+			"line": 2,
+			"method": "GET",
+			"url": "https://api.example.com/users",
+			"headers": [],
+			"body": null,
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "",
+			"timeoutMs": null,
+			"follow": false,
+			"examples": ["./list.200.json", "answers/list empty.json"]
+		},
+		{
+			"id": "",
+			"name": "Create",
+			"line": 8,
+			"method": "POST",
+			"url": "https://api.example.com/users",
+			"headers": [["Content-Type", "text/html"]],
+			"body": "<> this one is sent: something follows it\n<b>Ana</b>",
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "",
+			"timeoutMs": null,
+			"follow": false,
+			"examples": ["./create.201.json"]
+		},
+		{
+			"id": "",
+			"name": "GET https://api.example.com/none",
+			"line": 17,
+			"method": "GET",
+			"url": "https://api.example.com/none",
+			"headers": [],
+			"body": null,
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "",
+			"timeoutMs": null,
+			"follow": false
+		}
+	],
+	"variables": []
+}

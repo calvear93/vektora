@@ -1,0 +1,56 @@
+.usage {
+	margin: 0;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-13);
+}
+
+.form {
+	display: grid;
+	gap: var(--ui-space-16);
+}
+
+.rows {
+	display: grid;
+	gap: var(--ui-space-8);
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+
+	& legend {
+		padding: 0;
+		font-weight: 600;
+		font-size: var(--ui-font-size-13);
+	}
+}
+
+/* a value: its name, what it is, whether it is a secret, and a way to drop it */
+.row {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto auto auto;
+	gap: var(--ui-space-8);
+	align-items: center;
+
+	&[data-secret] {
+		padding: var(--ui-space-8);
+		background: var(--ui-color-background);
+		border: 1px solid var(--ui-color-line-soft);
+		border-radius: var(--ui-radius-base);
+	}
+}
+
+/* what a secret needs besides: where it may go, and whether a command may have it */
+.secret {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	gap: var(--ui-space-8);
+	align-items: center;
+}
+
+/* what a switch of a row turns on, in words beside it */
+.mark {
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-13);
+	white-space: nowrap;
+}

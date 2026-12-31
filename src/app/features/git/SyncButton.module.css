@@ -1,0 +1,15 @@
+.root {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+}
+
+.main {
+	white-space: nowrap;
+}
+
+.count {
+	font-size: var(--ui-font-size-12);
+	font-variant-numeric: tabular-nums;
+	margin-inline-start: var(--ui-space-4);
+}

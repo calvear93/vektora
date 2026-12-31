@@ -1,0 +1,57 @@
+/* what tells a model, a mode or a level of reasoning at a glance */
+.mark,
+.bars {
+	--mark: var(--ui-accent-graphite);
+
+	flex: none;
+	color: var(--mark);
+
+	&[data-hue='blue'] {
+		--mark: var(--ui-accent-default);
+	}
+
+	&[data-hue='green'] {
+		--mark: var(--ui-accent-green);
+	}
+
+	&[data-hue='orange'] {
+		--mark: var(--ui-accent-orange);
+	}
+
+	&[data-hue='pink'] {
+		--mark: var(--ui-accent-pink);
+	}
+
+	&[data-hue='purple'] {
+		--mark: var(--ui-accent-purple);
+	}
+
+	&[data-hue='red'] {
+		--mark: var(--ui-color-danger-base);
+	}
+}
+
+.mark {
+	display: grid;
+	place-items: center;
+	inline-size: 1rem;
+	block-size: 1rem;
+}
+
+.bars {
+	display: flex;
+	gap: 1px;
+	align-items: flex-end;
+	inline-size: 1rem;
+	block-size: 0.75rem;
+}
+
+.step {
+	flex: 1;
+	background: color-mix(in srgb, var(--mark) 25%, transparent);
+	border-radius: 1px;
+
+	&[data-on] {
+		background: var(--mark);
+	}
+}

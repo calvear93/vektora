@@ -1,0 +1,53 @@
+/* a choice of the session: its mark, what it is, and that there are more */
+.choice {
+	display: inline-flex;
+	gap: var(--ui-space-6);
+	align-items: center;
+	min-block-size: var(--app-size-list-row, 1.75rem);
+	padding: 0 var(--ui-space-8);
+	color: var(--ui-color-foreground);
+	font: inherit;
+	white-space: nowrap;
+	background: transparent;
+	border: 1px solid var(--ui-color-border);
+	border-radius: var(--ui-radius-full, 999px);
+	cursor: default;
+	transition: background-color var(--ui-duration-fast);
+
+	& > svg {
+		flex: none;
+		color: var(--ui-color-muted-foreground);
+		inline-size: var(--ui-size-icon-xs);
+		block-size: var(--ui-size-icon-xs);
+	}
+
+	&:hover:not(:disabled),
+	&[aria-expanded='true'] {
+		background: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+
+	&:disabled {
+		opacity: 0.55;
+	}
+}
+
+.option {
+	display: flex;
+	flex: 1;
+	gap: var(--ui-space-12);
+	align-items: center;
+
+	& > svg {
+		flex: none;
+		margin-inline-start: auto;
+	}
+}
+
+.optionHint {
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+}

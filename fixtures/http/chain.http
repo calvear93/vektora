@@ -1,0 +1,25 @@
+### Log in
+# @name login
+# @save ACCESS_TOKEN = $.access_token secret api.example.com *.example.org
+# @save user = $.user.id
+POST https://auth.example.com/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials&client_secret={{secret:CLIENT_SECRET}}
+
+### Users
+# @name users
+# @depends login, other
+# @timeout 5000
+# @follow
+< {%
+pm.variables.set('page', 1);
+%}
+GET https://api.example.com/users?page={{page}}
+Authorization: Bearer {{secret:ACCESS_TOKEN}}
+
+> {%
+pm.test('ok', () => {
+	pm.expect(pm.response.code).to.equal(200);
+});
+%}

@@ -1,0 +1,51 @@
+{
+	"id": "vercel-2024-light",
+	"ansi": {
+		"black": "#1f2430",
+		"red": "#af3029",
+		"green": "#0f7e32",
+		"yellow": "#b38f00",
+		"blue": "#0060f1",
+		"magenta": "#1b9e97",
+		"cyan": "#1b9e97",
+		"white": "#5b647d",
+		"brightBlack": "#454c5e",
+		"brightRed": "#af3029",
+		"brightGreen": "#0f7e32",
+		"brightYellow": "#b38f00",
+		"brightBlue": "#0060f1",
+		"brightMagenta": "#1b9e97",
+		"brightCyan": "#1b9e97",
+		"brightWhite": "#1f2430"
+	},
+	"colors": {
+		"background": "#ffffff",
+		"page": "#ffffff",
+		"surface": "#ededed",
+		"foreground": "#171717",
+		"border": "#d8d8d8",
+		"accent": "#0060f1",
+		"success": "#0f7e32",
+		"warning": "#b38f00",
+		"danger": "#af3029",
+		"info": "#1b9e97"
+	},
+	"name": "Vercel 2024 Light",
+	"syntax": {
+		"comment": "#666666",
+		"keyword": "#c31562",
+		"string": "#0f7e32",
+		"number": "#171717",
+		"type": "#b38f00",
+		"function": "#7d00cc",
+		"name": "#171717",
+		"meta": "#171717",
+		"invalid": "#af3029",
+		"variable": "#171717",
+		"decorator": "#b38f00",
+		"tag": "#0f7e32",
+		"attribute": "#7d00cc",
+		"operator": "#c31562"
+	},
+	"type": "light"
+}

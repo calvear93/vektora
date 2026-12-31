@@ -1,0 +1,54 @@
+.pill {
+	position: absolute;
+	z-index: 3;
+	inset-block-end: var(--ui-space-16);
+	inset-inline: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-2);
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	padding: var(--ui-space-4);
+	font-size: var(--ui-font-size-12);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	background: var(--ui-color-card);
+	border: 1px solid var(--app-edge);
+	border-radius: var(--app-radius-block);
+	box-shadow: var(--ui-shadow-lg);
+	inline-size: fit-content;
+	margin-inline: auto;
+	max-inline-size: calc(100% - 1rem);
+}
+
+.scale {
+	padding: 0;
+	color: var(--ui-color-foreground);
+	font: inherit;
+	line-height: var(--app-size-button);
+	text-align: center;
+	background: none;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	min-inline-size: 3.25rem;
+}
+
+button.scale {
+	cursor: pointer;
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}
+
+.rule {
+	align-self: stretch;
+	margin: var(--ui-space-4);
+	background: var(--app-edge);
+	inline-size: 1px;
+}

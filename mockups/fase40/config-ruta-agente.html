@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vektora, fase 40: configuración de una ruta o un agente</title>
+<style>
+:root { --page: #0a0d12; --bg: #11151a; --surface: #171b21; --raised: #1c2128; --muted: #252a31; --thumb: #434a55; --line: #2d333c; --soft-line: #232830; --ink: #eceff4; --soft: #b8bfca; --faint: #8e96a3; --accent: #8fb4ff; --fill: #2f64d6; --sel: #1d3059; --mod: #f2cf7e; --hover: rgb(255 255 255 / .06); --veil: rgb(4 6 9 / .6); --shadow: 0 18px 50px rgb(0 0 0 / .5); color-scheme: dark; }
+:root[data-theme='light'] { --page: #e6e9ef; --bg: #fdfdfe; --surface: #f4f6fa; --raised: #fff; --muted: #e6e9ef; --thumb: #fff; --line: #d0d6e0; --soft-line: #e4e8ee; --ink: #1b212b; --soft: #475061; --faint: #636c7c; --accent: #1f58c9; --fill: #2f64d6; --sel: #dce7ff; --mod: #7d5300; --hover: rgb(0 0 0 / .05); --veil: rgb(30 38 52 / .32); --shadow: 0 18px 50px rgb(30 40 60 / .22); color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.5 Inter, 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; color: var(--ink); background: var(--page); }
+button, select, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+svg { display: block; flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+main { max-width: 1440px; margin: auto; padding: 24px 24px 60px; }
+h1 { margin: 0 0 4px; font-size: 23px; font-weight: 650; }
+.say { max-width: 90ch; margin: 0; color: var(--soft); }
+.set { display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: end; margin: 18px 0 14px; }
+.set > div > span { display: block; margin-bottom: 4px; color: var(--soft); font-size: 12.5px; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px; background: var(--muted); border-radius: 9px; }
+.seg button { min-height: 29px; padding: 0 11px; background: none; border: 0; border-radius: 7px; font-size: 13px; }
+.seg button:hover { background: var(--hover); }
+.seg button[aria-pressed='true'] { background: var(--thumb); box-shadow: 0 1px 2px rgb(0 0 0 / .22); font-weight: 600; }
+.pros { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; max-width: 110ch; margin: 0 0 16px; font-size: 13.5px; }
+.pros dt { color: var(--soft); } .pros dd { margin: 0; }
+
+/* the app */
+.app { position: relative; display: grid; grid-template-columns: 210px minmax(0, 1fr); grid-template-rows: 40px minmax(0, 1fr); height: 730px; overflow: hidden; background: var(--page); border: 1px solid var(--line); border-radius: 12px; }
+.bar { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; color: var(--soft); font-size: 13px; }
+.tabs { display: flex; flex-direction: column; gap: 4px; padding: 6px 8px; }
+.tab { display: flex; gap: 9px; align-items: center; width: 100%; padding: 7px 8px; text-align: start; background: none; border: 1px solid transparent; border-radius: 9px; }
+.tab:hover { background: var(--hover); } .tab[aria-current='true'] { background: var(--surface); border-color: var(--line); }
+.tab b { flex: 1; overflow: hidden; font-weight: 550; font-size: 13px; white-space: nowrap; text-overflow: ellipsis; }
+.gear { display: grid; place-items: center; width: 24px; height: 24px; margin: -3px; color: var(--soft); border-radius: 6px; opacity: 0; } .tab:hover .gear, .tab[aria-current='true'] .gear { opacity: 1; } .gear:hover { background: var(--hover); color: var(--ink); }
+.mark { display: grid; flex: none; place-items: center; width: 28px; height: 28px; color: #fff; font-weight: 700; font-size: 11.5px; background: var(--c); border-radius: 8px; }
+.mark.big { width: 42px; height: 42px; font-size: 16px; border-radius: 11px; } .mark.big svg { width: 24px; height: 24px; }
+.work { position: relative; display: flex; min-width: 0; margin: 0 8px 8px 0; overflow: hidden; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.term { position: relative; flex: 1; min-width: 0; padding: 18px 20px; font: 13.5px/1.75 'Cascadia Mono', Consolas, monospace; } .term p { margin: 0; } .term .q { color: var(--faint); }
+.abar { position: absolute; right: 0; bottom: 14px; left: 0; display: flex; gap: 4px; align-items: center; width: fit-content; margin: auto; padding: 4px; font: 13px Inter, 'Segoe UI', sans-serif; background: var(--raised); border: 1px solid var(--line); border-radius: 11px; }
+.abar button { display: flex; gap: 7px; align-items: center; min-height: 29px; padding: 0 9px; background: none; border: 0; border-radius: 8px; } .abar button:hover, .abar button[aria-expanded='true'] { background: var(--hover); }
+
+/* what floats */
+.pop { position: absolute; z-index: 5; padding: 5px; background: var(--raised); border: 1px solid var(--line); border-radius: 11px; box-shadow: var(--shadow); }
+.menu button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 32px; padding: 0 10px; text-align: start; background: none; border: 0; border-radius: 7px; font-size: 13.5px; } .menu button:hover { background: var(--hover); } .menu kbd { margin-left: auto; color: var(--faint); font: inherit; font-size: 12px; } .menu hr { margin: 5px 4px; border: 0; border-top: 1px solid var(--line); } .menu .new { background: var(--sel); font-weight: 600; } .menu small { padding: 5px 10px 2px; display: block; color: var(--faint); font-size: 12px; } .menu svg { color: var(--soft); }
+.menu .on::after { margin-left: auto; content: '✓'; }
+.veil { position: absolute; z-index: 6; inset: 0; display: grid; place-items: center; padding: 16px; background: var(--veil); }
+.win { display: flex; flex-direction: column; overflow: hidden; background: var(--raised); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.modal { width: min(820px, 100%); height: min(600px, 100%); }
+.modal .in { display: grid; grid-template-columns: 188px minmax(0, 1fr); flex: 1; min-height: 0; }
+.nav { display: flex; flex-direction: column; gap: 2px; padding: 12px; background: var(--surface); border-inline-end: 1px solid var(--soft-line); } .nav button { display: flex; gap: 10px; align-items: center; min-height: 34px; padding: 0 10px; text-align: start; background: none; border: 0; border-radius: 8px; } .nav button:hover { background: var(--hover); } .nav button[aria-selected='true'] { color: #fff; font-weight: 600; background: var(--fill); }
+.scroll { padding: 18px 22px; overflow: auto; }
+.top { display: flex; gap: 13px; align-items: center; padding: 15px 18px; border-bottom: 1px solid var(--soft-line); } .top > div { flex: 1; min-width: 0; } .top strong { display: block; font-size: 16px; line-height: 1.3; } .top code { display: block; overflow: hidden; color: var(--faint); font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
+.x { display: grid; place-items: center; width: 31px; height: 31px; background: none; border: 0; border-radius: 8px; } .x:hover { background: var(--hover); }
+.drawer { flex: none; width: 400px; border-width: 0 0 0 1px; border-radius: 0; box-shadow: none; } .drawer .scroll { flex: 1; }
+.card { z-index: 7; width: 372px; max-height: 640px; padding: 0; } .card .scroll { padding: 13px 16px; }
+.foot { display: flex; gap: 8px; align-items: center; padding: 11px 18px; border-top: 1px solid var(--soft-line); } .foot p { flex: 1; margin: 0; color: var(--soft); font-size: 12.5px; line-height: 1.4; }
+.drawer .foot, .card .foot { flex-wrap: wrap; justify-content: end; } .drawer .foot p, .card .foot p { flex: 1 0 100%; }
+.row small { flex-wrap: wrap; gap: 0 6px; } .row small button { white-space: nowrap; }
+.do { min-height: 34px; padding: 0 14px; font-weight: 600; font-size: 13.5px; background: none; border: 1px solid var(--line); border-radius: 8px; white-space: nowrap; } .do:hover { background: var(--hover); } .do.main { color: #fff; background: var(--fill); border-color: transparent; } .do.main:hover { filter: brightness(1.1); } .do:disabled { cursor: default; opacity: .45; }
+h3 { margin: 0 0 8px; font-weight: 600; font-size: 13px; color: var(--soft); } .scroll h3:not(:first-child) { margin-top: 20px; }
+.rows { border: 1px solid var(--soft-line); border-radius: 11px; } .row { display: flex; flex-wrap: wrap; gap: 7px 14px; align-items: center; justify-content: space-between; padding: 10px 13px; } .row + .row { border-top: 1px solid var(--soft-line); } .row > div:first-child { flex: 1; min-width: 130px; } .row b { display: block; font-weight: 550; } .row small { display: flex; gap: 6px; align-items: center; color: var(--faint); font-size: 12.5px; }
+.row small.own { color: var(--mod); } .row small.own::before { flex: none; width: 7px; height: 7px; background: currentColor; border-radius: 9px; content: ''; } .row small button { padding: 0; color: var(--accent); text-decoration: underline; background: none; border: 0; }
+select, input[type='text'], textarea { min-height: 34px; padding: 0 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; } select { min-width: 156px; } option { background: var(--raised); } textarea { padding: 7px 10px; resize: none; } .wide { width: 100%; }
+.dots { display: flex; gap: 8px; } .dots button { width: 24px; height: 24px; background: var(--c); border: 0; border-radius: 50%; } .dots button[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--raised), 0 0 0 4px var(--c); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; } .chips span { padding: 3px 10px; font: 12.5px 'Cascadia Mono', Consolas, monospace; background: var(--muted); border-radius: 7px; }
+.toast { position: absolute; z-index: 9; bottom: 20px; left: 50%; padding: 9px 15px; color: var(--bg); font-weight: 550; font-size: 13px; background: var(--ink); border-radius: 9px; transform: translateX(-50%); }
+</style>
+</head>
+<body>
+<main>
+<h1>Configurar una ruta o un agente</h1>
+<p class="say">La misma ventana para los dos. Se abre desde la tuerca de la pestaña, desde su menú (clic derecho) o desde «Agentes». Todo aquí funciona: cambia un valor y mira qué dice debajo.</p>
+<div class="set" id="set"></div>
+<dl class="pros" id="pros"></dl>
+<div class="app" id="app"></div>
+</main>
+<script>
+const P = { gear: '<circle cx="12" cy="12" r="2.8"/><path d="M18.8 10.1 L21.5 10.4 L21.5 13.6 L18.8 13.9 L18.2 15.5 L19.8 17.5 L17.5 19.8 L15.5 18.2 L13.9 18.8 L13.6 21.5 L10.4 21.5 L10.1 18.8 L8.5 18.2 L6.5 19.8 L4.2 17.5 L5.8 15.5 L5.2 13.9 L2.5 13.6 L2.5 10.4 L5.2 10.1 L5.8 8.5 L4.2 6.5 L6.5 4.2 L8.5 5.8 L10.1 5.2 L10.4 2.5 L13.6 2.5 L13.9 5.2 L15.5 5.8 L17.5 4.2 L19.8 6.5 L18.2 8.5 Z"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>', bot: '<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13v1M15 13v1"/>', look: '<path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2.200S14 16 15.500 16H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10z"/><path d="M8 10h.01M12 7.500h.01M16 10h.01"/>', term: '<path d="m5 8 4 4-4 4M12 17h7"/>', star: '<path d="m12 4 2.400 5 5.600.700-4 3.900 1 5.400-5-2.700L7 19l1-5.400-4-3.900 5.600-.700z"/>', pen: '<path d="M4 20l4-1L19 8l-3-3L5 16z"/>', copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5h10"/>', down: '<path d="m7 10 5 5 5-5"/>', pin: '<path d="M5 12l5 5L20 7"/>' };
+const i = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const COLORS = ['#2f64d6', '#7a4fd0', '#c93a7c', '#b9530a', '#1c7f45', '#5d6470'];
+const MODELS = ['Como Claude', 'Opus', 'Sonnet', 'Haiku'], EFFORTS = ['Como Claude', 'Bajo', 'Medio', 'Alto', 'Máximo'], MODES = ['Como Claude', 'Manual', 'Plan', 'Aceptar cambios', 'Automático'];
+const saved = { ruta: { name: 'vektora', color: 0, model: 'Opus', effort: 'Medio', mode: 'Como Claude', account: 'Principal', shell: 'PowerShell' }, agente: { name: 'AI.Harness.Informes', color: 3, model: 'Sonnet', effort: 'Alto', mode: 'Plan', account: 'Principal', shell: 'PowerShell' } };
+const s = { option: 'A', kind: 'ruta', auto: false, theme: 'dark', part: 'Claude', open: true, menu: false, bar: false, more: false, toast: '' };
+let now = structuredClone(saved);
+const PATHS = { ruta: 'D:/Personal/Repositories/vektora', agente: 'D:/Work/Harnesses/AI.Harness.Informes' };
+const PROS = { A: ['Ventana con secciones, al estilo de Configuración. Es la que recomiendo.', 'Cabe todo y queda sitio para crecer. La misma reemplaza «Aspecto y ajustes» de Agentes.', 'Tapa la terminal mientras está abierta.'], B: ['Panel al costado de la terminal.', 'Ves la pestaña y al agente mientras cambias cosas.', 'Achica la terminal, y Claude redibuja su pantalla al abrir y cerrar.'], C: ['Tarjeta pequeña junto a la pestaña.', 'Lo más rápido para cambiar modelo, razonamiento o color.', 'Lo menos usado queda tras «Más opciones», y la tarjeta se alarga.'] };
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const v = () => now[s.kind], base = () => saved[s.kind];
+const dirty = () => Object.keys(v()).some((k) => v()[k] !== base()[k]);
+const mark = (kind, big = '') => `<span class="mark ${big}" style="--c:${COLORS[now[kind].color]}">${kind === 'agente' ? i('bot') : 'Ve'}</span>`;
+const seg = (key, label, all) => `<div><span>${label}</span><div class="seg">${all.map(([id, text]) => `<button data-set="${key}" data-to="${id}" aria-pressed="${String(s[key]) === id}">${text}</button>`).join('')}</div></div>`;
+const pick = (key, all) => `<select data-key="${key}" aria-label="${key}">${all.map((o) => `<option ${v()[key] === o ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
+const from = (key) => v()[key] !== base()[key] ? `<small class="own">Solo en esta pestaña <button data-undo="${key}">Volver a ${esc(key === 'color' ? 'su color' : base()[key])}</button></small>` : v()[key] === 'Como Claude' ? '<small>Lo que diga la configuración de Claude</small>' : `<small>Por defecto ${s.kind === 'ruta' ? 'de esta ruta' : 'de este agente'}</small>`;
+const row = (title, key, control) => `<div class="row"><div><b>${title}</b>${from(key)}</div><div>${control}</div></div>`;
+const claude = () => `<h3>Con qué inicia Claude</h3><div class="rows">${row('Modelo', 'model', pick('model', MODELS))}${row('Razonamiento', 'effort', pick('effort', EFFORTS))}${row('Permisos', 'mode', pick('mode', MODES))}${row('Cuenta', 'account', pick('account', ['Principal', 'Trabajo']))}</div>`;
+const dots = () => `<div class="dots">${COLORS.map((c, n) => `<button style="--c:${c}" data-color="${n}" aria-label="Color ${n + 1}" aria-pressed="${v().color === n}"></button>`).join('')}</div>`;
+const look = () => `<h3>Aspecto</h3><div class="rows">${row('Nombre', 'name', `<input type="text" data-key="name" value="${esc(v().name)}" />`)}${row('Color', 'color', dots())}<div class="row"><div><b>${s.kind === 'ruta' ? 'Ícono' : 'Avatar'}</b><small>${s.kind === 'ruta' ? 'Un ícono, unas letras o el automático' : 'La figura del agente, o la automática'}</small></div><button class="do">Elegir…</button></div>${s.kind === 'agente' ? '<div class="row"><div><b>Descripción</b></div><textarea class="wide" rows="2">Genera informes HTML con el estilo de la casa desde Markdown</textarea></div>' : ''}</div>`;
+const opening = () => s.kind === 'ruta' ? `<h3>Al abrir una pestaña aquí</h3><div class="rows">${row('Terminal', 'shell', pick('shell', ['PowerShell', 'Git Bash', 'CMD']))}</div>` : '<h3>Atajos de su barra</h3><div class="rows"><div class="row"><div class="chips"><span>/informe</span><span>/harness-start</span><span>/harness-audit</span></div><button class="do">Editar…</button></div></div>';
+const last = () => s.kind === 'ruta' ? 'Al abrir' : 'Atajos';
+const head = () => `<div class="top">${mark(s.kind, 'big')}<div><strong>${esc(v().name)}</strong><code>${PATHS[s.kind]}</code></div><button class="x" data-do="close" aria-label="Cerrar">${i('x')}</button></div>`;
+const what = () => s.kind === 'ruta' ? 'esta ruta' : 'este agente';
+const foot = () => s.auto ? `<div class="foot"><p>Cada cambio se guarda solo como valor por defecto de ${what()}.</p></div>` : `<div class="foot"><p>${dirty() ? 'Lo que cambiaste vale solo en esta pestaña.' : `Todo está como el valor por defecto de ${what()}.`}</p>${dirty() ? '<button class="do" data-do="undo">Deshacer</button>' : ''}<button class="do main" data-do="save" ${dirty() ? '' : 'disabled'}>Establecer por defecto</button></div>`;
+const views = {
+	A: () => `<div class="veil" data-do="veil"><section class="win modal" role="dialog" aria-label="Configurar">${head()}<div class="in"><nav class="nav">${[['Claude', 'bot'], ['Aspecto', 'look'], [last(), 'term']].map(([n, icon]) => `<button data-part="${n}" aria-selected="${s.part === n}">${i(icon)}${n}</button>`).join('')}</nav><div class="scroll">${s.part === 'Claude' ? claude() : s.part === 'Aspecto' ? look() : opening()}</div></div>${foot()}</section></div>`,
+	B: () => `<section class="win drawer" aria-label="Configurar">${head()}<div class="scroll">${claude()}${look()}${opening()}</div>${foot()}</section>`,
+	C: () => `<section class="win pop card" style="left:200px;top:${s.kind === 'ruta' ? 44 : 84}px" role="dialog" aria-label="Configurar">${head()}<div class="scroll"><div class="rows">${row('Modelo', 'model', pick('model', MODELS))}${row('Razonamiento', 'effort', pick('effort', EFFORTS))}${row('Permisos', 'mode', pick('mode', MODES))}${row('Color', 'color', dots())}</div>${s.more ? look() + opening() : '<button class="do wide" style="margin-top:12px" data-do="more">Más opciones</button>'}</div>${foot()}</section>`,
+};
+const menu = () => `<div class="pop menu" style="left:96px;top:${s.kind === 'ruta' ? 74 : 116}px;width:262px"><button class="new" data-do="config">${i('gear')}Configurar ${what()}…</button><hr/><button>${i('star')}Destacar</button><button>${i('pen')}Renombrar<kbd>F2</kbd></button><button>${i('copy')}Duplicar</button><hr/><button>${i('bot')}Abrir Claude aquí</button><hr/><button>${i('x')}Cerrar<kbd>Ctrl+W</kbd></button></div>`;
+const barMenu = () => `<div class="pop menu" style="bottom:46px;left:0;width:290px"><small>Modelo de este agente</small>${MODELS.slice(1).map((m) => `<button class="${v().model === m ? 'on' : ''}" data-model="${m}">${m}</button>`).join('')}<hr/>${s.auto ? `<small>Queda también por defecto en ${what()}</small>` : `<button data-do="save" ${dirty() ? '' : 'disabled style="opacity:.45"'}>${i('pin')}Establecer por defecto</button>`}</div>`;
+const draw = () => {
+	document.documentElement.dataset.theme = s.theme;
+	set.innerHTML = seg('option', 'Opción', [['A', 'A. Ventana'], ['B', 'B. Panel al costado'], ['C', 'C. Tarjeta']]) + seg('kind', 'Pestaña', [['ruta', 'De una ruta'], ['agente', 'De un agente']]) + seg('auto', 'Guardar automáticamente la configuración', [['false', 'Desactivado'], ['true', 'Activado']]) + seg('theme', 'Tema', [['dark', 'Oscuro'], ['light', 'Claro']]);
+	const [is, good, bad] = PROS[s.option];
+	pros.innerHTML = `<dt>Qué es</dt><dd>${is}</dd><dt>A favor</dt><dd>${good}</dd><dt>En contra</dt><dd>${bad}</dd>`;
+	app.innerHTML = `<div class="bar">${esc(v().name)}</div><div class="tabs">${['ruta', 'agente'].map((k) => `<div class="tab" tabindex="0" role="button" data-tab="${k}" aria-current="${s.kind === k}">${mark(k)}<b>${esc(now[k].name)}</b><span class="gear" data-gear="${k}" title="Configurar">${i('gear')}</span></div>`).join('')}</div><div class="work"><div class="term"><p>Claude Code</p><p class="q">${PATHS[s.kind]}</p><p>&nbsp;</p><p>❯ </p><div class="abar">${s.bar ? barMenu() : ''}<button data-do="bar" aria-expanded="${s.bar}">${esc(v().model === 'Como Claude' ? 'Opus' : v().model)} · ${esc(v().effort === 'Como Claude' ? 'Medio' : v().effort)}${v().mode === 'Como Claude' ? '' : ` · ${v().mode}`} ${i('down')}</button><button data-do="config" aria-label="Configurar">${i('gear')}</button></div></div>${s.open && s.option === 'B' ? views.B() : ''}</div>${s.open && s.option !== 'B' ? views[s.option]() : ''}${s.menu ? menu() : ''}${s.toast ? `<div class="toast" role="status">${s.toast}</div>` : ''}`;
+};
+const keep = () => { if (s.auto) saved[s.kind] = { ...v() }; };
+const tell = (t) => { s.toast = t; draw(); setTimeout(() => { s.toast = ''; draw(); }, 1800); };
+document.addEventListener('click', (e) => {
+	const t = e.target.closest('[data-set],[data-gear],[data-tab],[data-part],[data-color],[data-undo],[data-model],[data-do]');
+	if (!t) { if (s.menu || s.bar) { s.menu = s.bar = false; draw(); } return; }
+	const d = t.dataset;
+	if (d.set) { s[d.set] = d.set === 'auto' ? d.to === 'true' : d.to; if (d.set === 'kind') s.part = 'Claude'; if (d.set === 'option') s.open = true; s.menu = s.bar = false; keep(); }
+	else if (d.gear) { s.kind = d.gear; s.open = true; s.menu = false; s.part = 'Claude'; }
+	else if (d.tab) { s.kind = d.tab; s.menu = false; s.part = 'Claude'; }
+	else if (d.part) s.part = d.part;
+	else if (d.color) { v().color = +d.color; keep(); }
+	else if (d.undo) v()[d.undo] = base()[d.undo];
+	else if (d.model) { v().model = d.model; s.bar = false; keep(); }
+	else if (d.do === 'veil') { if (e.target !== t) return; s.open = false; }
+	else if (d.do === 'close') s.open = false;
+	else if (d.do === 'config') { s.open = true; s.menu = false; }
+	else if (d.do === 'more') s.more = true;
+	else if (d.do === 'bar') s.bar = !s.bar;
+	else if (d.do === 'undo') now[s.kind] = { ...base() };
+	else if (d.do === 'save') { saved[s.kind] = { ...v() }; s.bar = false; return tell(`Guardado para ${what()}`); }
+	draw();
+});
+document.addEventListener('contextmenu', (e) => { const t = e.target.closest('[data-tab]'); if (!t) return; e.preventDefault(); s.kind = t.dataset.tab; s.open = false; s.menu = true; draw(); });
+document.addEventListener('change', (e) => { const k = e.target.dataset.key; if (!k) return; v()[k] = e.target.value; keep(); draw(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { s.open = s.menu = s.bar = false; draw(); } });
+draw();
+</script>
+</body>
+</html>

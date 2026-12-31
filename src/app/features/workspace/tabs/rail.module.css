@@ -1,0 +1,911 @@
+/* the rail keeps its place in the window; what opens is drawn over what is beside it */
+.box {
+	--app-rail-open: var(--ui-color-card);
+
+	position: relative;
+	z-index: 4;
+	flex: none;
+	inline-size: var(--app-size-rail);
+}
+
+.rail {
+	--rail-inset: calc((var(--app-size-rail) - var(--app-size-tile)) / 2);
+
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: 0;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border-start-end-radius: var(--app-radius-block);
+	border-end-end-radius: var(--app-radius-block);
+	inline-size: var(--app-size-rail);
+	transition:
+		inline-size var(--app-duration-rail) var(--app-easing-out),
+		background-color var(--ui-duration-normal),
+		box-shadow var(--ui-duration-normal);
+
+	[data-open] > & {
+		background: var(--app-rail-open);
+		box-shadow: var(--ui-shadow-lg);
+		inline-size: var(--rail-wide);
+	}
+
+	[data-resizing] > & {
+		transition: none;
+	}
+}
+
+.railList {
+	--rail-gap: var(--ui-space-6);
+
+	position: relative;
+	display: flex;
+	flex: 0 1 auto;
+	flex-direction: column;
+	gap: var(--rail-gap);
+	min-block-size: 0;
+	padding: var(--ui-space-6) var(--rail-inset);
+	overflow: hidden auto;
+	overscroll-behavior: contain;
+	scrollbar-width: none;
+}
+
+/* a group is a ground of its colour, as wide as a tab: folded, it is one more */
+.railGroup {
+	--rail-gap: var(--ui-space-4);
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--rail-gap);
+	background: color-mix(in srgb, var(--tab-color) 15%, transparent);
+	border-radius: var(--app-radius-tab-tile);
+
+	/* open, the ground alone holds its tabs together: a line would run into their edges */
+	&:has(.tab) {
+		background: color-mix(in srgb, var(--tab-color) 26%, transparent);
+	}
+
+	&[data-lifted] {
+		outline: 1px dashed
+			color-mix(in srgb, var(--tab-color) 45%, transparent);
+		outline-offset: -1px;
+
+		& > * {
+			opacity: 0;
+		}
+	}
+}
+
+.group {
+	position: relative;
+	display: flex;
+	flex: none;
+	align-items: center;
+	padding: 0 var(--ui-space-8) 0 0;
+	color: color-mix(in srgb, var(--tab-color) 45%, var(--ui-color-foreground));
+	font: inherit;
+	font-weight: 600;
+	font-size: var(--ui-font-size-13);
+	text-align: start;
+	background: transparent;
+	border: 0;
+	border-radius: inherit;
+	cursor: default;
+	inline-size: 100%;
+	block-size: var(--app-size-tile);
+
+	&:hover {
+		background: color-mix(in srgb, var(--tab-color) 16%, transparent);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: -1px;
+	}
+
+	& > svg {
+		flex: none;
+		inline-size: var(--ui-size-icon-xs);
+		block-size: var(--ui-size-icon-xs);
+		opacity: 0;
+		transition:
+			opacity var(--ui-duration-fast),
+			transform var(--ui-duration-fast);
+	}
+
+	[data-open] & > svg {
+		opacity: 1;
+	}
+
+	&[aria-expanded='false'] > svg {
+		transform: rotate(-90deg);
+	}
+}
+
+.groupHover {
+	display: flex;
+	inline-size: 100%;
+}
+
+.groupMark {
+	display: grid;
+	flex: none;
+	place-items: center;
+	font-size: 0.8125rem;
+	inline-size: var(--app-size-tile);
+
+	/* its own icon is as large as the ones of the tabs */
+	& > svg {
+		inline-size: var(--app-size-tile-icon);
+		block-size: var(--app-size-tile-icon);
+		opacity: 1;
+	}
+}
+
+.groupName,
+.groupCount {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	opacity: 0;
+	transition: opacity var(--ui-duration-normal);
+
+	[data-open] & {
+		opacity: 1;
+	}
+}
+
+.groupName {
+	flex: 1;
+	min-inline-size: 0;
+}
+
+.groupCount {
+	margin-inline-end: var(--ui-space-4);
+	font-weight: normal;
+	font-variant-numeric: tabular-nums;
+}
+
+.groupAlert {
+	--sign-out: 0rem;
+	--sign-size: 1rem;
+
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: calc(var(--app-size-tile) - var(--sign-size));
+	inline-size: var(--sign-size);
+	block-size: var(--sign-size);
+}
+
+.tab {
+	--tile-ink: var(--tab-color, var(--ui-color-foreground-soft));
+
+	position: relative;
+	display: flex;
+	flex: none;
+	align-items: center;
+	color: var(--ui-color-foreground-soft);
+	border-radius: var(--app-radius-tab-tile);
+	block-size: var(--app-size-tile);
+	transition:
+		background-color var(--ui-duration-fast),
+		color var(--ui-duration-fast);
+	user-select: none;
+
+	&:hover {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-hover);
+	}
+
+	&[data-active] {
+		color: var(--ui-color-foreground);
+
+		[data-open] & {
+			background: var(--ui-color-hover);
+		}
+	}
+
+	&[data-lifted] {
+		background: color-mix(in srgb, var(--tile-ink) 14%, transparent);
+		outline: 1px dashed color-mix(in srgb, var(--tile-ink) 45%, transparent);
+		outline-offset: -1px;
+
+		& > * {
+			opacity: 0;
+		}
+	}
+
+	&[data-leaving] {
+		opacity: 0.4;
+	}
+
+	&[data-ended] .tabTitle {
+		text-decoration: line-through;
+	}
+}
+
+/* the handle of the current one, at the edge of the window */
+.tab[data-active]::before {
+	position: absolute;
+	inset-block: 25%;
+	inset-inline-start: calc(var(--rail-inset) * -1);
+	background: var(--tab-color, var(--ui-color-control-checked));
+	border-start-end-radius: 3px;
+	border-end-end-radius: 3px;
+	inline-size: 3px;
+	content: '';
+	animation: handle-in var(--ui-duration-slow) var(--app-easing-out);
+}
+
+.tabHover {
+	display: flex;
+	flex: 1;
+	min-inline-size: 0;
+	block-size: 100%;
+}
+
+.tabButton {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	padding: 0;
+	color: inherit;
+	font: inherit;
+	font-size: var(--ui-font-size-13);
+	text-align: start;
+	background: transparent;
+	border: 0;
+	border-radius: inherit;
+	cursor: default;
+	min-inline-size: 0;
+	block-size: 100%;
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: -1px;
+	}
+}
+
+.tile {
+	--avatar-badge: none;
+	--avatar-prop: none;
+
+	position: relative;
+	display: grid;
+	flex: none;
+	place-items: center;
+	color: color-mix(in srgb, var(--tile-ink) 80%, var(--ui-color-foreground));
+	border-radius: var(--app-radius-tab-tile);
+	inline-size: var(--app-size-tile);
+	block-size: var(--app-size-tile);
+	transition:
+		background-color var(--ui-duration-fast),
+		box-shadow var(--ui-duration-fast);
+
+	& > svg {
+		inline-size: var(--app-size-tile-icon);
+		block-size: var(--app-size-tile-icon);
+
+		/* the one of an agent has a face to be read */
+		&[data-figure] {
+			inline-size: var(--app-size-tile-avatar);
+			block-size: var(--app-size-tile-avatar);
+		}
+	}
+
+	[data-color] > * > * > & {
+		background: color-mix(in srgb, var(--tab-color) 17%, transparent);
+	}
+
+	/* its group tells the colour already; one of its own stands on it */
+	.railGroup [data-color]:not([data-color-own]) > * > * > & {
+		background: color-mix(in srgb, var(--tab-color) 12%, transparent);
+	}
+
+	[data-active] > * > * > & {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-card);
+		box-shadow:
+			0 0 0 1.5px
+				color-mix(
+					in srgb,
+					var(--tab-color, var(--ui-color-control-checked)) 80%,
+					transparent
+				),
+			var(--ui-shadow-xs);
+	}
+
+	/* now and then it asks again */
+	[data-attention='waiting'][data-nudge] > * > * > &,
+	[data-attention='error'][data-nudge] > * > * > & {
+		animation: tile-nudge 2.8s ease-in-out infinite;
+	}
+}
+
+.letters {
+	font-weight: 600;
+	font-size: 0.9375rem;
+	letter-spacing: -0.01em;
+
+	&[data-letters='3'] {
+		font-size: 0.75rem;
+	}
+}
+
+/*
+ * A file is under the tab it was opened from: smaller, set in, and tied to it by a
+ * line. So it is with the rail closed, where its place is all that tells it.
+ */
+.tab[data-nested] {
+	--nested-inset: var(--ui-space-8);
+	--nested-tile: calc(var(--app-size-tile) - var(--nested-inset));
+
+	margin-inline-start: var(--nested-inset);
+	block-size: var(--nested-tile);
+
+	& .tile {
+		inline-size: var(--nested-tile);
+		block-size: var(--nested-tile);
+
+		& svg {
+			inline-size: 1.125rem;
+			block-size: 1.125rem;
+		}
+	}
+
+	& .dirty {
+		inset-inline-start: calc(var(--nested-tile) - 0.5rem);
+	}
+
+	/* the handle of the current one stays at the edge of the window */
+	&[data-active]::before {
+		inset-inline-start: calc(
+			(var(--rail-inset) + var(--nested-inset)) * -1
+		);
+	}
+
+	/* the line comes down from its tab, and turns to it */
+	&::after {
+		position: absolute;
+		inset-block: calc(var(--rail-gap) * -1) 50%;
+		inset-inline-start: calc(var(--nested-inset) * -1 + 2px);
+		border: solid var(--ui-color-line);
+		border-width: 0 0 1.5px 1.5px;
+		border-end-start-radius: var(--ui-radius-base);
+		inline-size: calc(var(--nested-inset) - 4px);
+		content: '';
+		pointer-events: none;
+	}
+
+	/* it goes by the file before, down to this one */
+	& + &::after {
+		inset-block-start: calc(var(--nested-tile) * -0.5 - var(--rail-gap));
+	}
+
+	/* lifted to be moved, it is tied to nothing */
+	&[data-lifted]::after {
+		content: none;
+	}
+}
+
+/* the person marked it: a star at the corner where nothing else goes */
+.star {
+	position: absolute;
+	inset-block-start: -0.125rem;
+	inset-inline-start: -0.125rem;
+	display: grid;
+	place-items: center;
+	color: var(--ui-color-warning-strong);
+	background: var(--app-bar-ground, var(--ui-color-page));
+	border-radius: var(--ui-radius-full);
+	inline-size: 0.875rem;
+	block-size: 0.875rem;
+
+	& svg {
+		inline-size: 0.625rem;
+		block-size: 0.625rem;
+	}
+
+	/* the kit draws the lines of an icon alone */
+	& svg > * {
+		fill: currentcolor;
+	}
+}
+
+/* the account of Claude it runs with, at the corner its state and its star leave free */
+.account {
+	position: absolute;
+	inset-block-end: -0.125rem;
+	inset-inline-start: -0.125rem;
+	display: grid;
+	padding: 2px;
+	background-color: var(--ui-color-card);
+	border-radius: 50%;
+}
+
+/* it will be closed on letting the button go */
+.closing {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	color: var(--ui-color-danger-text);
+	background: color-mix(
+		in srgb,
+		var(--ui-color-danger-base) 24%,
+		var(--ui-color-card)
+	);
+	border-radius: inherit;
+
+	& > svg {
+		inline-size: var(--app-size-tile-icon);
+		block-size: var(--app-size-tile-icon);
+	}
+}
+
+/* while a gap closes, what comes under the pointer is neither lit nor pressed */
+.railList[data-settling] > * {
+	pointer-events: none;
+}
+
+.dirty {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: calc(var(--app-size-tile) - 0.5rem);
+	background: var(--ui-color-warning-base);
+	border-radius: 50%;
+	inline-size: 0.4375rem;
+	block-size: 0.4375rem;
+}
+
+.tabText {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	padding-inline: var(--ui-space-10) var(--ui-space-4);
+	line-height: 1.3;
+	opacity: 0;
+	transition: opacity var(--ui-duration-normal);
+	min-inline-size: 0;
+
+	[data-open] & {
+		opacity: 1;
+	}
+}
+
+.tabTitle,
+.tabPath {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.tabTitle[data-preview] {
+	font-style: italic;
+}
+
+.tabPath {
+	color: var(--ui-color-foreground-faint);
+	font-size: var(--ui-font-size-12);
+}
+
+/* what is only there once it opens: out of reach until then */
+.tabFold,
+.tabClose {
+	display: none;
+	flex: none;
+	align-items: center;
+	padding: 0;
+	color: var(--ui-color-foreground-soft);
+	font: inherit;
+	font-size: var(--ui-font-size-12);
+	background: transparent;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	cursor: default;
+	block-size: 1.5rem;
+
+	[data-open] & {
+		display: flex;
+	}
+
+	& svg {
+		inline-size: var(--ui-size-icon-xs);
+		block-size: var(--ui-size-icon-xs);
+		transition: transform var(--ui-duration-fast);
+	}
+
+	&:hover {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}
+
+.tabFold {
+	gap: var(--ui-space-2);
+	padding-inline: var(--ui-space-4);
+
+	&[aria-expanded='false'] svg {
+		transform: rotate(-90deg);
+	}
+
+	/* closed, how many files it has is a mark on its tile, that folds them away */
+	.box:not([data-open]) & {
+		position: absolute;
+		inset-block-end: -0.1875rem;
+		inset-inline-end: -0.1875rem;
+		z-index: 1;
+		display: flex;
+		justify-content: center;
+		padding-inline: 0.1875rem;
+		color: var(--ui-color-foreground-soft);
+		font-weight: 600;
+		font-size: 0.625rem;
+		line-height: 1;
+		background: var(--ui-color-card);
+		border-radius: 999px;
+		box-shadow: 0 0 0 1px var(--ui-color-line);
+		min-inline-size: 1rem;
+		block-size: 1rem;
+
+		& svg {
+			display: none;
+		}
+
+		&[aria-expanded='false'] {
+			color: var(--ui-color-on-fill);
+			background: var(--tab-color, var(--ui-color-control-checked));
+			box-shadow: none;
+		}
+	}
+}
+
+.tabClose {
+	justify-content: center;
+	margin-inline-end: var(--ui-space-6);
+	opacity: var(--app-quiet);
+	inline-size: 1.5rem;
+
+	.tab:hover &,
+	.tab[data-active] &,
+	&:focus-visible {
+		opacity: 1;
+	}
+}
+
+/* a new tab, after the ones there are: past a line and some room, for what makes one
+   not to be taken for one of them */
+.new {
+	position: relative;
+	flex: none;
+	margin-block-start: var(--ui-space-8);
+	padding-block-start: var(--ui-space-8);
+	padding-inline: var(--rail-inset);
+
+	&::before {
+		position: absolute;
+		inset: 0 var(--ui-space-12) auto;
+		background: var(--app-edge);
+		block-size: 1px;
+		content: '';
+		pointer-events: none;
+	}
+}
+
+.more {
+	position: absolute;
+	/* as the button it is over: the room above it is of the line, not of the row */
+	inset-block: var(--ui-space-8) 0;
+	inset-inline-end: var(--rail-inset);
+	display: flex;
+	align-items: center;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity var(--ui-duration-fast);
+
+	[data-open] & {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+
+.tools {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: var(--ui-space-4);
+	position: relative;
+	margin-block-start: auto;
+	padding: var(--ui-space-8) var(--rail-inset);
+
+	&::before {
+		align-self: center;
+		margin-block-end: var(--ui-space-6);
+		background: var(--app-edge);
+		inline-size: 100%;
+		block-size: 1px;
+		content: '';
+	}
+}
+
+/* what is left of the views when they are put away: how many things wait in them, and
+   whether one is on show */
+.handle {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-2);
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	color: var(--ui-color-foreground-soft);
+	font: inherit;
+	background: transparent;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	cursor: default;
+	inline-size: var(--app-size-tile);
+	block-size: 1.125rem;
+
+	& svg {
+		inline-size: 0.875rem;
+		block-size: 0.875rem;
+		transition: transform var(--ui-duration-normal);
+	}
+
+	&:hover {
+		color: var(--ui-color-foreground);
+	}
+
+	&[aria-expanded='true'] svg {
+		transform: rotate(180deg);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: -1px;
+	}
+}
+
+.waiting {
+	padding-inline: 0.21875rem;
+	color: var(--ui-color-primary-foreground);
+	font-weight: 600;
+	font-size: 0.625rem;
+	line-height: 0.9375rem;
+	text-align: center;
+	background: var(--ui-color-primary);
+	border-radius: var(--ui-radius-full);
+	min-inline-size: 0.9375rem;
+}
+
+.shown {
+	flex: none;
+	background: var(--ui-color-control-checked);
+	border-radius: var(--ui-radius-full);
+	inline-size: 0.3125rem;
+	block-size: 0.3125rem;
+}
+
+/* put away, they come up over the tabs, which stay where they are */
+.views {
+	position: absolute;
+	inset-block-end: 100%;
+	inset-inline: 0;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-4);
+	padding: var(--ui-space-8) var(--rail-inset);
+	overflow: hidden auto;
+	background: var(--app-rail-open);
+	border-start-start-radius: var(--app-radius-block);
+	border-start-end-radius: var(--app-radius-block);
+	box-shadow: 0 0 0 1px var(--app-edge);
+	scrollbar-width: none;
+	max-block-size: calc(100vh - 14rem);
+	opacity: 0;
+	visibility: hidden;
+	clip-path: inset(100% -1px 0);
+	transition:
+		clip-path var(--ui-duration-normal) var(--app-easing-out),
+		opacity var(--ui-duration-fast),
+		visibility 0s var(--ui-duration-normal);
+
+	&[data-unfolded] {
+		opacity: 1;
+		visibility: visible;
+		clip-path: inset(-1px -1px 0);
+		transition:
+			clip-path var(--ui-duration-normal) var(--app-easing-out),
+			opacity var(--ui-duration-fast),
+			visibility 0s;
+	}
+}
+
+.tool {
+	/* a theme may give each view a colour of its own */
+	color: var(--app-place, var(--ui-color-foreground-soft));
+	display: flex;
+	flex: none;
+	align-items: center;
+	padding: 0;
+	font: inherit;
+	font-size: var(--ui-font-size-13);
+	text-align: start;
+	background: transparent;
+	border: 0;
+	border-radius: var(--app-radius-tab-tile);
+	cursor: default;
+	inline-size: 100%;
+	block-size: calc(var(--app-size-tile) - 0.125rem);
+	transition:
+		background-color var(--ui-duration-fast),
+		color var(--ui-duration-fast);
+	touch-action: none;
+
+	&:hover {
+		color: var(--app-place, var(--ui-color-foreground));
+		background: var(--ui-color-hover);
+	}
+
+	/* the settings are not one of the views: they stay last, apart from what can be
+	   reordered, past a line and some room */
+	&[data-fixed] {
+		position: relative;
+		margin-block-start: calc(var(--ui-space-12) + 1px);
+
+		&::before {
+			position: absolute;
+			inset: calc(var(--ui-space-6) * -1 - 1px) 0 auto;
+			background: var(--app-edge);
+			block-size: 1px;
+			content: '';
+			pointer-events: none;
+		}
+	}
+
+	/* the one that is being taken to another place */
+	&[data-tool-dragged] {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-hover);
+		box-shadow: var(--ui-shadow-sm);
+	}
+
+	&[aria-pressed='true'] {
+		color: var(--ui-color-control-checked);
+		background: color-mix(
+			in srgb,
+			var(--ui-color-control-checked) 14%,
+			transparent
+		);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: -1px;
+	}
+}
+
+.toolIcon {
+	position: relative;
+	display: grid;
+	flex: none;
+	place-items: center;
+	inline-size: var(--app-size-tile);
+
+	& svg {
+		inline-size: var(--app-size-tile-icon);
+		block-size: var(--app-size-tile-icon);
+	}
+}
+
+.toolName {
+	flex: 1;
+	overflow: hidden;
+	padding-inline-start: var(--ui-space-10);
+	white-space: nowrap;
+	opacity: 0;
+	transition: opacity var(--ui-duration-normal);
+	min-inline-size: 0;
+
+	[data-open] & {
+		opacity: 1;
+	}
+}
+
+.count {
+	position: absolute;
+	inset-block-start: -0.5rem;
+	inset-inline-start: calc(50% + 0.25rem);
+	padding-inline: 0.21875rem;
+
+	/* the colour of the app: a count is what the eye should find first in the bar */
+	color: var(--ui-color-primary-foreground);
+	font-weight: 600;
+	font-size: 0.625rem;
+	line-height: 0.9375rem;
+	text-align: center;
+	background: var(--ui-color-primary);
+	border-radius: var(--ui-radius-full);
+	box-shadow: 0 0 0 1.5px var(--app-bar-ground, var(--ui-color-page));
+	min-inline-size: 0.9375rem;
+	font-variant-numeric: tabular-nums;
+
+	&[data-view='agents'] {
+		color: #1d1d1f;
+		background: var(--ui-color-warning-base);
+	}
+
+	[data-open] & {
+		box-shadow: 0 0 0 1.5px var(--app-rail-open);
+	}
+
+	/* in a menu it is at the end of its row, over nothing */
+	&[data-in-menu] {
+		position: static;
+		box-shadow: none;
+	}
+}
+
+@keyframes handle-in {
+	from {
+		transform: scaleY(0.2);
+		opacity: 0;
+	}
+}
+
+@keyframes tile-nudge {
+	0%,
+	24%,
+	100% {
+		transform: none;
+	}
+
+	4%,
+	12% {
+		transform: rotate(-4deg);
+	}
+
+	8%,
+	16% {
+		transform: rotate(4deg);
+	}
+}
+
+/* less movement: the sign says what it is at */
+:root[data-motion='reduce'] .tile {
+	animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root:not([data-motion]) .tile {
+		animation: none;
+	}
+}
+
+/* the system takes the colours that tell what is current: a line says it */
+@media (forced-colors: active) {
+	.tab[data-active],
+	.tool[aria-pressed='true'] {
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
+}
+
+/* what is dragged would go in this group */
+.group[data-joining] {
+	box-shadow: 0 0 0 2px
+		color-mix(in srgb, var(--tab-color) 55%, var(--ui-color-foreground));
+}
+
+/* the tab of another window that is over this one, where it would go */
+.tab[data-incoming] {
+	outline: 1px dashed var(--tab-color, var(--ui-color-control-checked));
+	outline-offset: -1px;
+}

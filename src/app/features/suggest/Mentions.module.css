@@ -1,0 +1,34 @@
+/* over the whole window, where nothing cuts it */
+.root {
+	position: fixed;
+	inset: 0;
+	overflow: hidden;
+	inline-size: 100%;
+	block-size: 100%;
+	max-inline-size: none;
+	max-block-size: none;
+	padding: 0;
+	margin: 0;
+	background: none;
+	border: 0;
+	pointer-events: none;
+	container-type: size;
+}
+
+.menu {
+	/* where what is named starts, as far as the list fits */
+	--wide: min(var(--app-suggest-wide), 100% - var(--ui-space-16));
+
+	position: absolute;
+	inset-inline-start: max(
+		var(--ui-space-8),
+		min(var(--at) - 2.5rem, 100% - var(--wide) - var(--ui-space-8))
+	);
+
+	&:has([data-completion-detail]) {
+		--wide: min(
+			var(--app-suggest-wide) + 15rem + var(--ui-space-6),
+			100% - var(--ui-space-16)
+		);
+	}
+}

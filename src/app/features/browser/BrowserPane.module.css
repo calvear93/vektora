@@ -1,0 +1,76 @@
+.pane {
+	display: flex;
+	flex-direction: column;
+	block-size: 100%;
+	min-block-size: 0;
+	container-type: inline-size;
+}
+
+.bar {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-4);
+	align-items: center;
+	padding: var(--ui-space-4) var(--ui-space-8);
+	border-block-end: 1px solid var(--app-edge);
+}
+
+/* in a narrow pane the address is what matters */
+@container (inline-size < 18rem) {
+	.wide {
+		display: none;
+	}
+}
+
+.address {
+	flex: 1;
+	min-inline-size: 0;
+	margin-inline: var(--ui-space-4);
+}
+
+.wrong {
+	margin: 0;
+	padding: var(--ui-space-4) var(--ui-space-12);
+	color: var(--ui-color-danger-text);
+	font-size: var(--ui-font-size-13);
+}
+
+.ask {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	gap: var(--ui-space-8);
+	align-items: center;
+	padding: var(--ui-space-6) var(--ui-space-12);
+	font-size: var(--ui-font-size-13);
+	background: var(--ui-color-card);
+	border-block-end: 1px solid var(--app-edge);
+
+	& > p {
+		display: flex;
+		flex: 1 1 12rem;
+		gap: var(--ui-space-8);
+		align-items: center;
+		min-inline-size: 0;
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+}
+
+/* the page is over it: only what takes its place is seen */
+.host {
+	display: grid;
+	flex: 1;
+
+	/* what is square stays inside the round corners of the pane */
+	margin: 0 var(--ui-space-4) var(--ui-space-4);
+	overflow: hidden;
+	min-block-size: 0;
+	place-items: center;
+
+	& > img {
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: fill;
+	}
+}

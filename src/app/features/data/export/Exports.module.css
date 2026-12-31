@@ -1,0 +1,280 @@
+.dialog.dialog {
+	max-inline-size: 1120px;
+}
+
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-20);
+	min-inline-size: 0;
+
+	& h3 {
+		margin: 0;
+		font-size: var(--ui-font-size-14);
+	}
+}
+
+.how {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-12);
+}
+
+.unseen {
+	position: absolute;
+	overflow: hidden;
+	block-size: 1px;
+	inline-size: 1px;
+	clip-path: inset(50%);
+}
+
+.strategies > div {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+	gap: var(--ui-space-8);
+}
+
+.why,
+.hint {
+	margin: 0;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-13);
+}
+
+.knobs {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+	gap: var(--ui-space-12);
+	align-items: start;
+}
+
+.checks {
+	display: flex;
+	flex-wrap: wrap;
+	grid-column: 1 / -1;
+	gap: var(--ui-space-8) var(--ui-space-16);
+}
+
+.two {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: var(--ui-space-24);
+
+	@media (width <= 860px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.columns,
+.preview {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-8);
+	align-items: stretch;
+	min-inline-size: 0;
+
+	& > header {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--ui-space-8);
+		align-items: center;
+		justify-content: space-between;
+		min-block-size: 2rem;
+	}
+
+	& > button {
+		align-self: flex-start;
+	}
+}
+
+.list {
+	position: relative;
+	padding: var(--ui-space-4);
+	overflow: auto;
+	border: 1px solid var(--ui-color-line-soft);
+	border-radius: var(--ui-radius-base);
+	max-block-size: 22rem;
+}
+
+.column {
+	display: grid;
+	grid-template-columns: auto auto minmax(0, 1fr) minmax(0, 1fr) 9rem;
+	gap: var(--ui-space-6);
+	align-items: center;
+	padding-block: var(--ui-space-2);
+
+	&[data-off] > .from {
+		opacity: 0.55;
+	}
+
+	& select,
+	& button {
+		white-space: nowrap;
+	}
+
+	&[data-lifted] {
+		opacity: 0.4;
+	}
+}
+
+.grip {
+	cursor: grab;
+	touch-action: none;
+}
+
+.from {
+	display: flex;
+	flex-direction: column;
+	min-inline-size: 0;
+	line-height: 1.25;
+
+	& > * {
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+
+	& > small {
+		color: var(--ui-color-muted-foreground);
+		font-size: var(--ui-font-size-12);
+	}
+}
+
+.preview > pre {
+	margin: 0;
+	padding: var(--ui-space-12);
+	overflow: auto;
+	font-size: var(--ui-font-size-12);
+	font-family: ui-monospace, 'consolas', monospace;
+	white-space: pre;
+	background: var(--ui-color-muted);
+	border: 1px solid var(--ui-color-line-soft);
+	border-radius: var(--ui-radius-base);
+	block-size: 11rem;
+
+	&[aria-busy='true'] {
+		opacity: 0.6;
+	}
+}
+
+.error {
+	margin: 0;
+	color: var(--ui-color-danger-text, var(--ui-color-destructive));
+	font-size: var(--ui-font-size-13);
+	overflow-wrap: anywhere;
+
+	& > small {
+		display: block;
+		color: var(--ui-color-muted-foreground);
+	}
+}
+
+.file {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: var(--ui-space-8);
+}
+
+.presets {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: var(--ui-space-8);
+	align-items: center;
+
+	/* the name of a saved one gives up its room, and no button does */
+	& > * {
+		flex: none;
+	}
+
+	& > :first-child:not(button) {
+		flex: 0 1 14rem;
+		min-inline-size: 0;
+	}
+}
+
+.empty {
+	margin: 0;
+	color: var(--ui-color-muted-foreground);
+}
+
+.jobs {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.job {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	gap: var(--ui-space-12);
+	align-items: center;
+	padding-block: var(--ui-space-12);
+
+	@media (width <= 640px) {
+		grid-template-columns: auto minmax(0, 1fr);
+
+		& > .actions {
+			grid-column: 2;
+		}
+	}
+
+	& + & {
+		border-block-start: 1px solid var(--ui-color-line-soft);
+	}
+
+	& > svg {
+		color: var(--ui-color-muted-foreground);
+	}
+
+	&[data-state='running'] > svg {
+		color: var(--ui-color-brand);
+
+		@media (prefers-reduced-motion: no-preference) {
+			animation: turn 1.4s linear infinite;
+		}
+	}
+
+	&[data-state='failed'] > svg {
+		color: var(--ui-color-warning-text, var(--ui-color-warning));
+	}
+
+	&[data-state='done'] > svg {
+		color: var(--ui-color-success-text, var(--ui-color-success));
+	}
+}
+
+@keyframes turn {
+	to {
+		rotate: 1turn;
+	}
+}
+
+.about {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-4);
+	min-inline-size: 0;
+
+	& > strong {
+		font-weight: 600;
+		font-size: var(--ui-font-size-13);
+		overflow-wrap: anywhere;
+	}
+
+	& > p {
+		margin: 0;
+		font-size: var(--ui-font-size-12);
+	}
+
+	& > p:not(.error) {
+		color: var(--ui-color-muted-foreground);
+	}
+}
+
+.actions {
+	display: flex;
+	gap: var(--ui-space-4);
+	align-items: center;
+}

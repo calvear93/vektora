@@ -1,0 +1,82 @@
+.note {
+	margin: 0;
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-13);
+	line-height: 1.5;
+}
+
+.item {
+	display: grid;
+	gap: var(--ui-space-8);
+	min-inline-size: 0;
+}
+
+.head {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+
+	& > :first-child {
+		display: grid;
+		flex: 1;
+		gap: var(--ui-space-2);
+		min-inline-size: 0;
+	}
+
+	& strong {
+		overflow: hidden;
+		font-weight: 600;
+		text-overflow: ellipsis;
+	}
+
+	& small {
+		overflow: hidden;
+		color: var(--ui-color-foreground-soft);
+		font-size: var(--ui-font-size-13);
+		text-overflow: ellipsis;
+	}
+}
+
+.certificate {
+	display: grid;
+	gap: var(--ui-space-8);
+	padding: var(--ui-space-12);
+	border: 1px solid var(--app-edge);
+	border-radius: var(--ui-radius-base);
+}
+
+.facts {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: var(--ui-space-4) var(--ui-space-12);
+	margin: 0;
+	font-size: var(--ui-font-size-12);
+
+	& dt {
+		color: var(--ui-color-foreground-soft);
+	}
+
+	& dd {
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+}
+
+.form {
+	display: grid;
+	gap: var(--ui-space-16);
+}
+
+.actions {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+}
+
+/* the button is on the line of the field, whatever is said under it */
+.add {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: var(--ui-space-8);
+	align-items: end;
+}

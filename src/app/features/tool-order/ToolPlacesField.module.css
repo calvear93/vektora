@@ -1,0 +1,103 @@
+/* the two places of the buttons of a bar, side by side; one over the other when narrow */
+.root {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+	gap: var(--ui-space-12);
+	inline-size: 100%;
+
+	/* in the settings, inside the card of its group */
+	&:has(> .hint) {
+		padding: var(--ui-space-12) var(--ui-space-16);
+	}
+}
+
+.hint {
+	grid-column: 1 / -1;
+	margin: 0;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+}
+
+.place {
+	min-inline-size: 0;
+	padding: var(--ui-space-8);
+	background: color-mix(in srgb, var(--ui-color-foreground) 4%, transparent);
+	border: 1px solid var(--ui-color-border);
+	border-radius: var(--ui-radius-control);
+
+	& > h4 {
+		display: flex;
+		gap: var(--ui-space-6);
+		align-items: center;
+		margin: 0;
+		padding: var(--ui-space-2) var(--ui-space-4) var(--ui-space-8);
+		color: var(--ui-color-muted-foreground);
+		font-weight: 600;
+		font-size: var(--ui-font-size-12);
+	}
+
+	& > ul {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--ui-space-4);
+		align-content: start;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		min-block-size: 4rem;
+	}
+}
+
+.item {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	padding: var(--ui-space-4) var(--ui-space-8);
+	color: var(--ui-color-foreground);
+	font: inherit;
+	font-size: var(--ui-font-size-13);
+	text-align: start;
+	background: var(--ui-color-card);
+	border: 1px solid var(--ui-color-border);
+	border-radius: var(--ui-radius-base);
+	cursor: grab;
+	inline-size: 100%;
+	touch-action: none;
+	user-select: none;
+
+	& > span {
+		overflow: hidden;
+		min-inline-size: 0;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	&:hover {
+		border-color: var(--ui-color-input);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+
+	/* its place, while it is seen under the pointer */
+	&[data-lifted] {
+		opacity: 0.35;
+	}
+}
+
+.grip {
+	color: var(--ui-color-foreground-faint);
+}
+
+.empty {
+	padding: var(--ui-space-8);
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	text-align: center;
+}
+
+.reset {
+	grid-column: 1 / -1;
+	justify-self: end;
+}

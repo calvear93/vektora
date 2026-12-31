@@ -1,0 +1,44 @@
+.panel {
+	display: flex;
+	flex-direction: column;
+	min-inline-size: 0;
+	block-size: 100%;
+	border-inline-start: 1px solid var(--ui-color-line-soft);
+	background: var(--ui-color-page);
+}
+
+.head {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-4);
+	align-items: center;
+	padding: var(--ui-space-4) var(--ui-space-8) var(--ui-space-4)
+		var(--ui-space-12);
+	border-block-end: 1px solid var(--ui-color-line-soft);
+}
+
+.title {
+	flex: 1;
+	margin: 0;
+	overflow: hidden;
+	font-weight: 600;
+	font-size: var(--ui-font-size-13);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.error {
+	/* as wide as the panel, less its margins */
+	inline-size: auto;
+	margin: var(--ui-space-12);
+}
+
+.frame {
+	flex: 1;
+
+	/* a page with no colours of its own is read on white, as in a browser */
+	background: #ffffff;
+	border: 0;
+	inline-size: 100%;
+	min-block-size: 0;
+}

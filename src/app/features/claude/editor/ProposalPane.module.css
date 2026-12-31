@@ -1,0 +1,59 @@
+.root {
+	display: flex;
+	flex-direction: column;
+	block-size: 100%;
+	min-block-size: 0;
+	color: var(--ui-color-foreground);
+	font-size: var(--ui-font-size-13);
+	container-type: inline-size;
+}
+
+.actions {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-6);
+	align-items: center;
+}
+
+.counts {
+	display: inline-flex;
+	flex: none;
+	gap: var(--ui-space-4);
+	font-size: var(--ui-font-size-12);
+	font-variant-numeric: tabular-nums;
+
+	& ins {
+		color: var(--ui-color-success-text);
+		text-decoration: none;
+	}
+
+	& del {
+		color: var(--ui-color-danger-text);
+		text-decoration: none;
+	}
+}
+
+.viewer {
+	flex: 1;
+	min-block-size: 0;
+}
+
+/* what is decided is under what is read, and it is always whole */
+.foot {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	gap: var(--ui-space-8) var(--ui-space-12);
+	align-items: center;
+	justify-content: flex-end;
+	padding: var(--ui-space-8) var(--ui-space-12);
+	background: var(--ui-color-card);
+	border-block-start: 1px solid var(--ui-color-border);
+
+	& > p {
+		flex: 1 1 12rem;
+		margin: 0;
+		color: var(--ui-color-muted-foreground);
+		font-size: var(--ui-font-size-12);
+	}
+}

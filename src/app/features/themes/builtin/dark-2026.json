@@ -1,0 +1,52 @@
+{
+	"id": "dark-2026",
+	"ansi": {
+		"black": "#1f2430",
+		"red": "#ff6b6b",
+		"green": "#5fd38d",
+		"yellow": "#f2c66d",
+		"blue": "#6ea8ff",
+		"magenta": "#c792ea",
+		"cyan": "#5ccfe6",
+		"white": "#c9d1e0",
+		"brightBlack": "#6b7590",
+		"brightRed": "#ff8f8f",
+		"brightGreen": "#7fe3a6",
+		"brightYellow": "#ffd98a",
+		"brightBlue": "#93bfff",
+		"brightMagenta": "#d8b0f5",
+		"brightCyan": "#86e1f2",
+		"brightWhite": "#ffffff"
+	},
+	"colors": {
+		"background": "#121314",
+		"page": "#191a1b",
+		"surface": "#202122",
+		"foreground": "#bbbebf",
+		"border": "#2a2b2c",
+		"accent": "#297aa0",
+		"success": "#5fd38d",
+		"warning": "#f2c66d",
+		"danger": "#ff6b6b",
+		"info": "#5ccfe6"
+	},
+	"name": "Dark 2026",
+	"syntax": {
+		"comment": "#8b949e",
+		"keyword": "#c586c0",
+		"string": "#a5d6ff",
+		"number": "#b5cea8",
+		"type": "#4ec9b0",
+		"function": "#d2a8ff",
+		"name": "#c9d1d9",
+		"meta": "#d4d4d4",
+		"invalid": "#ffa198",
+		"variable": "#79c0ff",
+		"constant": "#569cd6",
+		"decorator": "#d2a8ff",
+		"tag": "#7ee787",
+		"attribute": "#9cdcfe",
+		"punctuation": "#bbbebf"
+	},
+	"type": "dark"
+}

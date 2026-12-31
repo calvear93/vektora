@@ -1,0 +1,74 @@
+/* in the middle, at the foot of the terminal: right over the bar of the agent, where
+   Claude asks it and where the eyes are */
+.notice {
+	position: absolute;
+	z-index: 2;
+	display: grid;
+	gap: var(--ui-space-8);
+	justify-items: center;
+	padding: var(--ui-space-12) var(--ui-space-16);
+	color: var(--ui-color-foreground);
+	font-size: var(--ui-text-sm);
+	text-align: center;
+	background: var(--ui-color-popover);
+	border: 1px solid var(--ui-color-line);
+	border-radius: var(--ui-radius-surface);
+	box-shadow: var(--ui-shadow-md);
+	animation: appear var(--ui-duration-normal) ease-out;
+	inset-block-end: var(--ui-space-12);
+	inset-inline: 0;
+	margin-inline: auto;
+	inline-size: fit-content;
+	max-inline-size: min(24rem, calc(100% - var(--ui-space-48)));
+}
+
+.question {
+	margin: 0;
+	font-weight: 600;
+}
+
+.detail {
+	margin: 0;
+	color: var(--ui-color-muted-foreground);
+}
+
+.options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-8);
+	justify-content: center;
+}
+
+/* how it is doing is told by a colour too: bad, fine, good */
+.option[data-tone] {
+	color: var(--tone-text);
+	background: color-mix(in srgb, var(--tone) 14%, transparent);
+	border-color: color-mix(in srgb, var(--tone) 55%, transparent);
+
+	&:hover:not(:disabled) {
+		background: color-mix(in srgb, var(--tone) 24%, transparent);
+		border-color: var(--tone);
+	}
+}
+
+.option[data-tone='danger'] {
+	--tone: var(--ui-color-danger-strong);
+	--tone-text: var(--ui-color-danger-text);
+}
+
+.option[data-tone='warning'] {
+	--tone: var(--ui-color-warning-strong);
+	--tone-text: var(--ui-color-warning-text);
+}
+
+.option[data-tone='success'] {
+	--tone: var(--ui-color-success-strong);
+	--tone-text: var(--ui-color-success-text);
+}
+
+@keyframes appear {
+	from {
+		opacity: 0;
+		translate: 0 0.25rem;
+	}
+}

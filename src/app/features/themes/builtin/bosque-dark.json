@@ -1,0 +1,51 @@
+{
+	"id": "bosque-dark",
+	"name": "Bosque",
+	"type": "dark",
+	"colors": {
+		"background": "#0d1811",
+		"page": "#07110b",
+		"surface": "#121d17",
+		"foreground": "#eaf0ec",
+		"border": "#27342c",
+		"accent": "#74c692",
+		"success": "#84dfa5",
+		"warning": "#efcd79",
+		"danger": "#fa9296",
+		"info": "#81d5f0",
+		"fill": "#0d844c"
+	},
+	"syntax": {
+		"comment": "#96a49b",
+		"keyword": "#7ed49d",
+		"string": "#d5bd62",
+		"number": "#f9a779",
+		"type": "#4ed5d5",
+		"function": "#6cc9fd",
+		"name": "#eaf0ec",
+		"meta": "#b6c1ba",
+		"invalid": "#fa9296",
+		"property": "#b9def4",
+		"decorator": "#f9a779",
+		"tag": "#6cc9fd",
+		"attribute": "#f9a779"
+	},
+	"ansi": {
+		"black": "#3f4b44",
+		"red": "#fc9192",
+		"green": "#75ca8e",
+		"yellow": "#efc876",
+		"blue": "#84b6ff",
+		"magenta": "#d998e8",
+		"cyan": "#5ac7d2",
+		"white": "#b6c1ba",
+		"brightBlack": "#8c9991",
+		"brightRed": "#ffbebd",
+		"brightGreen": "#9ae6ae",
+		"brightYellow": "#fedb92",
+		"brightBlue": "#b5d3ff",
+		"brightMagenta": "#f2b9ff",
+		"brightCyan": "#85e2ed",
+		"brightWhite": "#eaf0ec"
+	}
+}

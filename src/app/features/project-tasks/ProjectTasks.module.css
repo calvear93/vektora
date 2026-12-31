@@ -1,0 +1,15 @@
+.ask {
+	display: grid;
+	gap: var(--ui-space-8);
+	overflow-wrap: anywhere;
+}
+
+.line {
+	display: block;
+	max-block-size: 12rem;
+	overflow: auto;
+	padding: var(--ui-space-8) var(--ui-space-10);
+	border-radius: var(--ui-radius-sm);
+	background: var(--ui-surface-sunken);
+	white-space: pre-wrap;
+}

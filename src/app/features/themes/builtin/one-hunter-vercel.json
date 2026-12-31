@@ -1,0 +1,49 @@
+{
+	"id": "one-hunter-vercel",
+	"ansi": {
+		"black": "#34393e",
+		"red": "#e61f44",
+		"green": "#5bd1b9",
+		"yellow": "#43aaf9",
+		"blue": "#43aaf9",
+		"magenta": "#dd4f7d",
+		"cyan": "#b267e6",
+		"white": "#dce3ea",
+		"brightBlack": "#454d54",
+		"brightRed": "#e61f44",
+		"brightGreen": "#b7f0e5",
+		"brightYellow": "#a7d1f5",
+		"brightBlue": "#a7d1f5",
+		"brightMagenta": "#dd4f7d",
+		"brightCyan": "#d7c9f0",
+		"brightWhite": "#dce3ea"
+	},
+	"colors": {
+		"background": "#000000",
+		"page": "#010101",
+		"surface": "#34393e",
+		"foreground": "#dce3ea",
+		"border": "#232425",
+		"accent": "#43aaf9",
+		"success": "#5bd1b9",
+		"warning": "#fac760",
+		"danger": "#e61f44",
+		"info": "#b267e6"
+	},
+	"name": "One Hunter Vercel",
+	"syntax": {
+		"comment": "#888888",
+		"keyword": "#dd4f7d",
+		"string": "#5bd1b9",
+		"number": "#fac760",
+		"type": "#fac760",
+		"function": "#43aaf9",
+		"name": "#dce3ea",
+		"meta": "#efefef",
+		"invalid": "#e34234",
+		"constant": "#43aaf9",
+		"decorator": "#43aaf9",
+		"operator": "#43aaf9"
+	},
+	"type": "dark"
+}

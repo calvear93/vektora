@@ -1,0 +1,14 @@
+.form {
+	display: grid;
+	gap: var(--ui-space-12);
+}
+
+.of {
+	margin: 0;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+}
+
+.all {
+	justify-self: start;
+}

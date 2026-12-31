@@ -1,0 +1,224 @@
+.list {
+	display: grid;
+	margin: 0;
+	padding: 0 var(--ui-space-16);
+	list-style: none;
+}
+
+.entry,
+.line {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	padding-block: var(--ui-space-8);
+}
+
+.entry + .entry,
+.line + .line {
+	border-block-start: 1px solid var(--ui-color-line-soft);
+}
+
+.what {
+	display: grid;
+	flex: 1;
+	gap: var(--ui-space-4);
+	min-inline-size: 0;
+}
+
+.head,
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-8);
+	align-items: center;
+}
+
+.actions {
+	flex-shrink: 0;
+}
+
+.name {
+	font-weight: 600;
+}
+
+.target,
+.rule,
+.mono {
+	font-size: var(--ui-font-size-12);
+	font-family: var(
+		--ui-font-mono,
+		ui-monospace,
+		'Cascadia Mono',
+		consolas,
+		monospace
+	);
+}
+
+.target,
+.rule {
+	overflow-wrap: anywhere;
+}
+
+.target {
+	color: var(--ui-color-muted-foreground);
+}
+
+.rule[data-beaten='true'] {
+	color: var(--ui-color-muted-foreground);
+	text-decoration: line-through;
+}
+
+.note,
+.empty {
+	margin: 0;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	overflow-wrap: anywhere;
+}
+
+.empty {
+	font-size: var(--ui-font-size-13);
+}
+
+.warning {
+	color: var(--ui-color-warning-text);
+	font-size: var(--ui-font-size-12);
+}
+
+.answer {
+	color: var(--ui-color-danger-text);
+	font-size: var(--ui-font-size-12);
+	overflow-wrap: anywhere;
+
+	&[data-ok='true'] {
+		color: var(--ui-color-success-text);
+	}
+}
+
+.add {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	gap: var(--ui-space-8);
+	align-items: center;
+	padding-block: var(--ui-space-8);
+}
+
+.form {
+	display: grid;
+	gap: var(--ui-space-16);
+	min-inline-size: 0;
+}
+
+.variables {
+	display: grid;
+	gap: var(--ui-space-8);
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+
+	& > legend {
+		padding: 0;
+		font-weight: 500;
+		font-size: var(--ui-font-size-13);
+	}
+}
+
+.variable {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+
+	& > * {
+		flex: 1 1 0;
+		min-inline-size: 0;
+	}
+
+	& > button {
+		flex: none;
+	}
+}
+
+/* what will be run stays in sight, however long the form is */
+.preview {
+	position: sticky;
+	inset-block-end: 0;
+	display: grid;
+	gap: var(--ui-space-8);
+	max-block-size: 9rem;
+	padding: var(--ui-space-12);
+	overflow: auto;
+	font-size: var(--ui-font-size-13);
+	background: var(--ui-color-background);
+	border: 1px solid var(--ui-color-line-soft);
+	border-radius: var(--ui-radius-base);
+
+	& > div {
+		display: grid;
+		gap: var(--ui-space-4);
+	}
+}
+
+.diff {
+	block-size: 45vh;
+	overflow: hidden;
+	border: 1px solid var(--ui-color-line-soft);
+	border-radius: var(--ui-radius-base);
+}
+
+.plain {
+	margin: 0;
+	font-size: var(--ui-font-size-13);
+}
+
+.permissions {
+	display: grid;
+	gap: var(--ui-space-8);
+	margin: 0;
+
+	& > div {
+		display: grid;
+		grid-template-columns: 9rem minmax(0, 1fr);
+		gap: var(--ui-space-12);
+	}
+
+	& dt {
+		color: var(--ui-color-muted-foreground);
+	}
+
+	& dd {
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+}
+
+.code {
+	block-size: 40vh;
+	overflow: hidden;
+	border: 1px solid var(--ui-color-line-soft);
+	border-radius: var(--ui-radius-base);
+}
+
+.result {
+	display: grid;
+	gap: var(--ui-space-8);
+
+	& > pre {
+		max-block-size: 30vh;
+		margin: 0;
+		padding: var(--ui-space-12);
+		overflow: auto;
+		font-size: var(--ui-font-size-12);
+		white-space: pre-wrap;
+		background: var(--ui-color-muted);
+		border-radius: var(--ui-radius-base);
+	}
+
+	&[data-ok='false'] > pre:first-of-type {
+		color: var(--ui-color-danger-text);
+	}
+
+	& > .logs {
+		color: var(--ui-color-muted-foreground);
+	}
+}

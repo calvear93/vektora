@@ -1,0 +1,86 @@
+.trigger {
+	display: inline-flex;
+	gap: var(--ui-space-4);
+	align-items: center;
+	min-block-size: var(--app-size-list-row, 1.75rem);
+	padding: 0 var(--ui-space-8);
+	color: var(--ui-color-muted-foreground);
+	font: inherit;
+	font-variant-numeric: tabular-nums;
+	background: transparent;
+	border: 0;
+	border-radius: var(--ui-radius-control);
+	cursor: pointer;
+
+	&:hover,
+	&[aria-expanded='true'] {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-hover);
+	}
+}
+
+.panel [role='dialog'] {
+	inline-size: min(26rem, 90vw);
+}
+
+.title {
+	margin: 0 0 var(--ui-space-8);
+	font-weight: 600;
+	font-size: var(--ui-font-size-13);
+}
+
+.log {
+	display: grid;
+	gap: var(--ui-space-2);
+	max-block-size: 18rem;
+	margin: 0;
+	padding: 0;
+	overflow: auto;
+	font-size: var(--ui-font-size-12);
+	list-style: none;
+
+	& > li {
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		gap: var(--ui-space-8);
+		align-items: start;
+		padding: var(--ui-space-4) 0;
+	}
+
+	& > li > svg {
+		margin-block-start: 0.1em;
+		color: var(--ui-color-muted-foreground);
+	}
+
+	& > li:not([data-state='done']) .when em {
+		color: var(--ui-color-danger-text);
+	}
+}
+
+.what {
+	display: grid;
+	min-inline-size: 0;
+
+	& > b {
+		font-weight: 500;
+	}
+
+	& > code {
+		overflow: hidden;
+		color: var(--ui-color-muted-foreground);
+		font-family: ui-monospace, consolas, monospace;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}
+
+.when {
+	display: grid;
+	justify-items: end;
+	color: var(--ui-color-muted-foreground);
+	font-variant-numeric: tabular-nums;
+
+	& > em {
+		font-style: normal;
+	}
+}

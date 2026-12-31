@@ -1,0 +1,19 @@
+@host = api.example.com
+@path=/v1
+
+GET https://{{host}}{{path}}/users HTTP/1.1
+Accept: application/json
+# X-Off: not sent
+
+### Create
+
+post https://{{host}}/users
+Content-Type: application/json
+
+{
+  "name": "Ana"
+}
+
+###
+// a comment
+https://example.com/a b

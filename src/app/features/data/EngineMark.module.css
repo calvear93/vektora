@@ -1,0 +1,42 @@
+.mark {
+	--tone: var(--ui-color-muted-foreground);
+
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	color: var(--tone);
+	font-weight: bold;
+	font-size: 0.6rem;
+	line-height: 1;
+	background: color-mix(in srgb, var(--tone) 14%, transparent);
+	border-radius: 5px;
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+
+	&[data-size='md'] {
+		font-size: var(--ui-font-size-12);
+		border-radius: var(--ui-radius-base);
+		inline-size: 1.875rem;
+		block-size: 1.875rem;
+	}
+
+	&[data-tone='blue'] {
+		--tone: var(--ui-color-info-text);
+	}
+
+	&[data-tone='green'] {
+		--tone: var(--ui-color-success-text);
+	}
+
+	&[data-tone='orange'] {
+		--tone: var(--ui-color-warning-text);
+	}
+
+	&[data-tone='pink'] {
+		--tone: var(--ui-color-danger-text);
+	}
+
+	&[data-tone='purple'] {
+		--tone: color-mix(in oklab, #8a4fd0 80%, var(--ui-color-foreground));
+	}
+}

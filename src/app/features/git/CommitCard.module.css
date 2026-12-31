@@ -1,0 +1,96 @@
+.hover {
+	--hover-card-size: 34rem;
+	--hover-card-room: 0;
+
+	display: block;
+}
+
+.card {
+	display: grid;
+	font-size: var(--ui-font-size-13);
+	overflow-wrap: anywhere;
+
+	& > * {
+		padding: var(--ui-space-8) var(--ui-space-12);
+		min-inline-size: 0;
+	}
+
+	& > * + * {
+		border-block-start: 1px solid var(--ui-color-line-soft);
+	}
+}
+
+.who {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-4) var(--ui-space-8);
+	align-items: center;
+	color: var(--ui-color-muted-foreground);
+
+	& strong {
+		color: var(--ui-color-link);
+	}
+}
+
+.message {
+	max-block-size: 16rem;
+	overflow-y: auto;
+	line-height: 1.55;
+	user-select: text;
+}
+
+.subject,
+.body {
+	margin: 0;
+}
+
+.subject {
+	font-weight: 600;
+}
+
+.body {
+	margin-block-start: var(--ui-space-8);
+	color: var(--ui-color-foreground-soft);
+	white-space: pre-wrap;
+}
+
+.counts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-4) var(--ui-space-12);
+	margin: 0;
+	font-variant-numeric: tabular-nums;
+
+	& [data-side='added'] {
+		color: var(--ui-color-success-text);
+	}
+
+	& [data-side='removed'] {
+		color: var(--ui-color-danger-text);
+	}
+}
+
+.refs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-4);
+}
+
+.end {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	color: var(--ui-color-link);
+
+	& code {
+		white-space: nowrap;
+	}
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-4);
+	justify-content: flex-end;
+	margin-inline-start: auto;
+}

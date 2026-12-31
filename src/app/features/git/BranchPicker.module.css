@@ -1,0 +1,13 @@
+/* a name, when it was worked on and what it says: the popover of the kit is narrow */
+.root > [role='dialog'] {
+	inline-size: min(26rem, calc(100vw - var(--ui-space-16)));
+}
+
+.panel {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-8);
+	max-block-size: min(30rem, 70vh);
+	color: var(--ui-color-foreground);
+	white-space: normal;
+}

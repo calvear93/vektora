@@ -1,0 +1,55 @@
+.view {
+	position: relative;
+	overflow: hidden;
+	background: var(--app-desk);
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+.pane {
+	overflow: hidden;
+	cursor: grab;
+	inline-size: 100%;
+	block-size: 100%;
+	touch-action: none;
+
+	&:active {
+		cursor: grabbing;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--ui-color-control-checked);
+		outline-offset: -2px;
+	}
+}
+
+/* what is clear in it shows a chequered ground, as large at any zoom */
+.image {
+	display: block;
+	--ground: #ffffff;
+	--check: #eeeef0;
+
+	background: repeating-conic-gradient(var(--check) 0 25%, transparent 0 50%)
+		0 0 / calc(var(--square) * 2) calc(var(--square) * 2) var(--ground);
+	transform-origin: 0 0;
+	user-select: none;
+	max-inline-size: none;
+
+	&[data-dark] {
+		--ground: #1c1c1f;
+		--check: #29292d;
+	}
+
+	/* its points are seen as they are, once they are large */
+	&[data-near] {
+		image-rendering: pixelated;
+	}
+}
+
+.facts {
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	padding-inline: var(--ui-space-8);
+}

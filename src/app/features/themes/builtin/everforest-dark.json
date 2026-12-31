@@ -1,0 +1,51 @@
+{
+	"id": "everforest-dark",
+	"ansi": {
+		"black": "#343f44",
+		"red": "#e67e80",
+		"green": "#a7c080",
+		"yellow": "#dbbc7f",
+		"blue": "#7fbbb3",
+		"magenta": "#d699b6",
+		"cyan": "#83c092",
+		"white": "#d3c6aa",
+		"brightBlack": "#859289",
+		"brightRed": "#e67e80",
+		"brightGreen": "#a7c080",
+		"brightYellow": "#dbbc7f",
+		"brightBlue": "#7fbbb3",
+		"brightMagenta": "#d699b6",
+		"brightCyan": "#83c092",
+		"brightWhite": "#d3c6aa"
+	},
+	"colors": {
+		"background": "#2d353b",
+		"page": "#2d353b",
+		"surface": "#2d353b",
+		"foreground": "#d3c6aa",
+		"border": "#2d353b",
+		"accent": "#a7c080",
+		"success": "#a7c080",
+		"warning": "#dbbc7f",
+		"danger": "#e67e80",
+		"info": "#83c092"
+	},
+	"name": "Everforest Dark",
+	"syntax": {
+		"comment": "#859289",
+		"keyword": "#e67e80",
+		"string": "#dbbc7f",
+		"number": "#d699b6",
+		"type": "#7fbbb3",
+		"function": "#a7c080",
+		"name": "#d3c6aa",
+		"meta": "#d3c6aa",
+		"invalid": "#e67e80",
+		"variable": "#d3c6aa",
+		"decorator": "#a7c080",
+		"tag": "#e69875",
+		"attribute": "#dbbc7f",
+		"operator": "#e69875"
+	},
+	"type": "dark"
+}

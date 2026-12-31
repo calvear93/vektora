@@ -1,0 +1,51 @@
+{
+	"id": "peonia-light",
+	"name": "Peonía",
+	"type": "light",
+	"colors": {
+		"background": "#fefdfd",
+		"page": "#faedf1",
+		"surface": "#fef7f9",
+		"foreground": "#2d1c22",
+		"border": "#e7d3da",
+		"accent": "#a7336b",
+		"success": "#036a34",
+		"warning": "#815709",
+		"danger": "#af2934",
+		"info": "#126686",
+		"fill": "#ab366e"
+	},
+	"syntax": {
+		"comment": "#6e5e64",
+		"keyword": "#93315f",
+		"string": "#006e30",
+		"number": "#824c00",
+		"type": "#68449c",
+		"function": "#025da1",
+		"name": "#2d1c22",
+		"meta": "#5d4950",
+		"invalid": "#af2934",
+		"property": "#234566",
+		"decorator": "#824c00",
+		"tag": "#025da1",
+		"attribute": "#824c00"
+	},
+	"ansi": {
+		"black": "#2d1c22",
+		"red": "#a03e43",
+		"green": "#1a763f",
+		"yellow": "#7e5e01",
+		"blue": "#2f62ac",
+		"magenta": "#834791",
+		"cyan": "#06717a",
+		"white": "#5d4950",
+		"brightBlack": "#76636a",
+		"brightRed": "#873237",
+		"brightGreen": "#106333",
+		"brightYellow": "#694e03",
+		"brightBlue": "#255192",
+		"brightMagenta": "#6e3a7a",
+		"brightCyan": "#045e66",
+		"brightWhite": "#2d1c22"
+	}
+}

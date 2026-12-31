@@ -1,0 +1,111 @@
+/* The look every text control shares: Input, Textarea, Select, InputRut, InputPhone and the
+   fields of the pickers. One height, one radius, a border that reaches 3:1 on every surface
+   and darkens on hover, and its own focus: a solid line, which is what tells it (3:1), and a halo around
+   it with no blur. An invalid field keeps both in red. The outline is for forced colors, which
+   draw no shadow. */
+@layer ui.components {
+	.control {
+		display: block;
+		color: var(--ui-color-foreground);
+		font-size: var(--ui-control-font-size);
+		font-family: var(--ui-font-body);
+		line-height: 1.4;
+		background-color: var(--ui-color-card);
+		border: 1px solid var(--ui-color-input);
+		border-radius: var(--ui-radius-control);
+		corner-shape: var(--ui-corner-shape);
+		transition:
+			border-color var(--ui-duration-fast) var(--ui-easing-default),
+			box-shadow var(--ui-duration-fast) var(--ui-easing-default);
+		inline-size: 100%;
+		min-block-size: var(--ui-size-control-md);
+		padding-block: var(--ui-space-6);
+		padding-inline: var(--ui-space-12);
+
+		&::placeholder {
+			color: var(--ui-color-placeholder);
+			opacity: 1;
+		}
+
+		&:hover {
+			border-color: var(--ui-color-input-hover);
+		}
+
+		&:focus-visible {
+			border-color: var(--ui-color-ring);
+			outline: 2px solid transparent;
+			box-shadow:
+				0 0 0 var(--ui-focus-line) var(--ui-color-ring),
+				0 0 0 calc(var(--ui-focus-line) + 3.5px)
+					color-mix(
+						in srgb,
+						var(--ui-color-ring) var(--ui-focus-halo),
+						transparent
+					);
+		}
+
+		&[aria-invalid='true'] {
+			border-color: var(--ui-color-danger-line);
+
+			&:focus-visible {
+				border-color: var(--ui-color-danger-line);
+				box-shadow:
+					0 0 0 var(--ui-focus-line) var(--ui-color-danger-line),
+					0 0 0 calc(var(--ui-focus-line) + 3.5px)
+						color-mix(
+							in srgb,
+							var(--ui-color-danger-line) var(--ui-focus-halo),
+							transparent
+						);
+			}
+		}
+
+		/* a value to read, copy and send, not to edit: a quiet fill, the border of a field */
+		&[readonly] {
+			background-color: var(--ui-color-muted);
+
+			&:hover {
+				border-color: var(--ui-color-input);
+			}
+		}
+
+		&:disabled {
+			color: var(--ui-color-foreground-soft);
+			background-color: var(--ui-color-disabled-subtle);
+			border-color: var(--ui-color-border);
+			cursor: not-allowed;
+		}
+	}
+
+	.sm {
+		min-block-size: var(--ui-size-control-sm);
+		padding-block: var(--ui-space-4);
+		font-size: var(--ui-font-size-14);
+	}
+
+	.lg {
+		min-block-size: var(--ui-size-control-lg);
+	}
+
+	/* the text under a control: a hint, or what is wrong and how to fix it */
+	.hint,
+	.error {
+		display: block;
+		margin: var(--ui-space-6) 0 0;
+		color: var(--ui-color-foreground-soft);
+		font-size: var(--ui-font-size-12);
+		font-family: var(--ui-font-body);
+		line-height: 1.4;
+	}
+
+	.error {
+		color: var(--ui-color-danger-text);
+		font-weight: 600;
+	}
+
+	/* an error is announced when it appears: its node is always there, empty until then */
+	.hint:empty,
+	.error:empty {
+		margin: 0;
+	}
+}

@@ -1,0 +1,1292 @@
+/* The colour a tab or a group was given: one of the accents of the kit. */
+[data-color='blue'] {
+	--tab-color: var(--ui-accent-default);
+}
+
+[data-color='purple'] {
+	--tab-color: var(--ui-accent-purple);
+}
+
+[data-color='pink'] {
+	--tab-color: var(--ui-accent-pink);
+}
+
+[data-color='orange'] {
+	--tab-color: var(--ui-accent-orange);
+}
+
+[data-color='green'] {
+	--tab-color: var(--ui-accent-green);
+}
+
+[data-color='graphite'] {
+	--tab-color: var(--ui-accent-graphite);
+}
+
+/* a dot of a colour: in a menu, on a group */
+.swatch {
+	display: block;
+	flex: none;
+	background: var(--tab-color, transparent);
+	border-radius: var(--ui-radius-full);
+	box-shadow: inset 0 0 0 1px
+		color-mix(in srgb, var(--ui-color-foreground) 25%, transparent);
+	inline-size: 0.875rem;
+	block-size: 0.875rem;
+
+	&[data-small] {
+		inline-size: 0.5rem;
+		block-size: 0.5rem;
+	}
+
+	/* any colour: the wheel of them */
+	&[data-any] {
+		background: conic-gradient(
+			#ef4444,
+			#eab308,
+			#22c55e,
+			#06b6d4,
+			#6366f1,
+			#d946ef,
+			#ef4444
+		);
+	}
+}
+
+/* the tabs along the title bar */
+.strip {
+	position: relative;
+	display: flex;
+	gap: var(--ui-space-2);
+	align-items: center;
+	align-self: stretch;
+	min-inline-size: 0;
+	padding-inline-start: var(--ui-space-8);
+	overflow: hidden;
+}
+
+.tab {
+	position: relative;
+	display: flex;
+	align-items: center;
+	color: var(--ui-color-muted-foreground);
+
+	/* a line so faint it only says where a tab ends; it firms up with the pointer
+	   over it and on the current one */
+	border: 1px solid
+		color-mix(in srgb, var(--ui-color-line-soft) 70%, transparent);
+	border-radius: var(--app-radius-tab);
+	transition:
+		background-color var(--ui-duration-fast),
+		border-color var(--ui-duration-fast),
+		box-shadow var(--ui-duration-fast),
+		color var(--ui-duration-fast);
+	user-select: none;
+
+	&:hover {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-hover);
+		border-color: var(--ui-color-line-soft);
+	}
+
+	/* the one that is open: a firm edge, of its colour or of the accent */
+	&[data-active] {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-card);
+		border-color: var(--tab-color, var(--ui-color-control-checked));
+		box-shadow:
+			inset 0 0 0 0.5px var(--tab-color, var(--ui-color-control-checked)),
+			var(--ui-shadow-xs);
+	}
+
+	&[data-ended] .tabTitle {
+		text-decoration: line-through;
+	}
+
+	/* a tab comes in; one that blinks keeps its blinking */
+	&:not([data-attention], [data-lifted]) {
+		animation: tab-in var(--ui-duration-spring) var(--ui-easing-spring);
+	}
+
+	/* its agent wants the person: it blinks as a window does in the task bar */
+	&[data-attention] {
+		color: var(--ui-color-warning-text);
+		background: color-mix(
+			in srgb,
+			var(--ui-color-warning-base) 28%,
+			transparent
+		);
+		animation: tab-attention 1.1s ease-in-out infinite;
+	}
+
+	&[data-attention='error'] {
+		color: var(--ui-color-danger-text);
+		background: color-mix(
+			in srgb,
+			var(--ui-color-danger-base) 26%,
+			transparent
+		);
+	}
+
+	/* done is news, not a question: it blinks a few times and stays lit */
+	&[data-attention='done'] {
+		color: var(--ui-color-success-text);
+		background: color-mix(
+			in srgb,
+			var(--ui-color-success-base) 24%,
+			transparent
+		);
+		animation-iteration-count: 3;
+	}
+
+	/* now and then it shakes a little, as a notification does */
+	&[data-attention][data-nudge] {
+		animation-name: tab-attention, tab-nudge;
+		animation-duration: 1.1s, 2.8s;
+		animation-timing-function: ease-in-out;
+		animation-iteration-count: infinite;
+
+		&[data-attention='done'] {
+			animation-iteration-count: 3, 1;
+		}
+	}
+
+	/* its colour: a wash of it and a faint edge, firmer on the tab that is open */
+	&[data-color]:not([data-attention]) {
+		color: color-mix(
+			in srgb,
+			var(--tab-color) 45%,
+			var(--ui-color-foreground)
+		);
+		background: color-mix(in srgb, var(--tab-color) 12%, transparent);
+		border-color: color-mix(in srgb, var(--tab-color) 30%, transparent);
+
+		&:hover {
+			background: color-mix(in srgb, var(--tab-color) 18%, transparent);
+			border-color: color-mix(in srgb, var(--tab-color) 45%, transparent);
+		}
+
+		&[data-active] {
+			color: var(--ui-color-foreground);
+			background: color-mix(
+				in srgb,
+				var(--tab-color) 22%,
+				var(--ui-color-card)
+			);
+			border-color: var(--tab-color);
+		}
+	}
+
+	/* a colour of its own is drawn on a ground of its own: the one of its group would
+	   mix with it */
+	&[data-color-own]:not([data-attention], [data-active]) {
+		background: color-mix(
+			in srgb,
+			var(--tab-color) 16%,
+			var(--ui-color-card)
+		);
+
+		&:hover {
+			background: color-mix(
+				in srgb,
+				var(--tab-color) 24%,
+				var(--ui-color-card)
+			);
+		}
+	}
+
+	&[data-layout='top'] {
+		flex: 0 1 auto;
+		inline-size: 14rem;
+		min-inline-size: var(--app-size-tab-min);
+		block-size: var(--app-size-tab);
+	}
+
+	&[data-layout='side'] {
+		min-block-size: var(--app-size-tab-side);
+		padding-block: var(--ui-space-6);
+	}
+}
+
+.tabButton {
+	display: flex;
+	flex: 1;
+	gap: var(--ui-space-10);
+	align-items: center;
+	padding: 0 var(--ui-space-4) 0 var(--ui-space-12);
+	color: inherit;
+	font: inherit;
+	font-size: var(--ui-font-size-13);
+	text-align: start;
+	background: transparent;
+	border: 0;
+	border-radius: inherit;
+	cursor: default;
+	min-inline-size: 0;
+	block-size: 100%;
+
+	& svg {
+		flex: none;
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}
+
+/* a file, under the tab it was opened from: smaller, and tied to it by a line */
+.tab[data-nested] {
+	&:after {
+		position: absolute;
+		border: solid var(--ui-color-line);
+		content: '';
+		pointer-events: none;
+	}
+
+	&[data-layout='side'] {
+		min-block-size: var(--app-size-tab-nested);
+		margin-inline-start: var(--ui-space-24);
+		padding-block: 0;
+
+		&:after {
+			inset-block: calc(var(--ui-space-6) * -1 - 1px) 50%;
+			inset-inline-start: calc(var(--ui-space-12) * -1 - 1px);
+			border-width: 0 0 1px 1px;
+			border-end-start-radius: var(--ui-radius-base);
+			inline-size: var(--ui-space-12);
+		}
+	}
+
+	/* the line goes by the one before, down to this one */
+	&[data-layout='side'] + &[data-layout='side']:after {
+		inset-block-start: calc(var(--app-size-tab-nested) * -0.5 - 0.5rem);
+		border-end-start-radius: var(--ui-radius-base);
+	}
+
+	&[data-layout='top'] {
+		inline-size: 10rem;
+		min-inline-size: 5rem;
+		block-size: calc(var(--app-size-tab) - var(--ui-space-8));
+		margin-inline-start: var(--ui-space-6);
+
+		&[data-active] {
+			min-inline-size: 7.5rem;
+		}
+
+		&:after {
+			inset-block-start: 50%;
+			inset-inline-start: calc(var(--ui-space-8) * -1 - 1px);
+			border-width: 1px 0 0;
+			inline-size: var(--ui-space-8);
+		}
+	}
+
+	/* narrowed to its icons, it is set in and tied all the same, in the room there is */
+	[data-narrow] &[data-layout='side'] {
+		margin-inline-start: var(--ui-space-10);
+
+		&:after {
+			inset-inline-start: calc(var(--ui-space-6) * -1 - 1px);
+			inline-size: var(--ui-space-6);
+		}
+	}
+}
+
+/* along the top there is little room: the name takes that of the button to close until
+   the pointer is over the tab */
+:root:not([data-density='touch'])
+	.tab[data-layout='top']:not(:hover, [data-active], :focus-within)
+	.tabClose {
+	margin-inline-end: 0;
+	inline-size: 0;
+}
+
+.tab[data-layout='top'] {
+	& > .tabHover > .tabButton {
+		gap: var(--ui-space-8);
+		padding-inline: var(--ui-space-10) var(--ui-space-6);
+	}
+
+	/* smaller than down a column: what it is over is seen under it */
+	& .mark {
+		--sign-out: 0.3125rem;
+		--sign-size: 0.8125rem;
+	}
+
+	&:has(> .tabFold) {
+		min-inline-size: 7rem;
+	}
+}
+
+/* how many files are under a tab; a press folds them away */
+.tabFold {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-2);
+	align-items: center;
+	padding: 0 var(--ui-space-4);
+	color: var(--ui-color-muted-foreground);
+	font: inherit;
+	font-size: var(--ui-font-size-12);
+	background: transparent;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	cursor: default;
+	block-size: var(--app-size-button);
+
+	& svg {
+		inline-size: var(--ui-size-icon-xs);
+		block-size: var(--ui-size-icon-xs);
+		transition: transform var(--ui-duration-fast);
+	}
+
+	&[aria-expanded='false'] svg {
+		transform: rotate(-90deg);
+	}
+
+	&:hover {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+
+	/* narrowed to its icons, how many files it has is a mark on it, that folds them away */
+	[data-narrow] & {
+		position: absolute;
+		inset-block-end: -0.1875rem;
+		inset-inline-end: -0.1875rem;
+		z-index: 1;
+		display: flex;
+		justify-content: center;
+		padding-inline: 0.1875rem;
+		color: var(--ui-color-foreground-soft);
+		font-weight: 600;
+		font-size: 0.625rem;
+		line-height: 1;
+		background: var(--ui-color-card);
+		border-radius: 999px;
+		box-shadow: 0 0 0 1px var(--ui-color-line);
+		min-inline-size: 1rem;
+		block-size: 1rem;
+
+		& svg {
+			display: none;
+		}
+
+		&[aria-expanded='false'] {
+			color: var(--ui-color-on-fill);
+			background: var(--tab-color, var(--ui-color-control-checked));
+			box-shadow: none;
+		}
+	}
+}
+
+/* what holds the tab and its card: it takes the room the tab had */
+.tabHover {
+	display: flex;
+	flex: 1;
+	min-inline-size: 0;
+	block-size: 100%;
+}
+
+/* the card of a tab would open over the search, which is what is being looked at. The
+   search tells the page it is open: a `:root:has(…)` here would have the styles of
+   every element worked out again each time anything changes */
+:root[data-dragging] [popover]:has(.card),
+:root[data-searching] [popover]:has(.card) {
+	display: none;
+}
+
+/* a closed tab in the history: its name, and under it where it was and when */
+.closed {
+	display: flex;
+	flex-direction: column;
+	min-inline-size: 0;
+	max-inline-size: 18rem;
+}
+
+/* why the tab wants the person: a mark that stays until it is looked at */
+/* its icon, with what it is at over the corner */
+.mark {
+	--avatar-badge: none;
+	--avatar-prop: none;
+	--sign-out: 0.25rem;
+	--sign-size: 0.9375rem;
+
+	position: relative;
+	display: grid;
+	flex: none;
+	place-items: center;
+}
+
+/* the person marked it */
+.star {
+	display: grid;
+	flex: none;
+	place-items: center;
+	color: var(--ui-color-warning-strong);
+
+	& svg {
+		inline-size: 0.6875rem;
+		block-size: 0.6875rem;
+	}
+
+	/* the kit draws the lines of an icon alone */
+	& svg > * {
+		fill: currentcolor;
+	}
+
+	[data-narrow] & {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-start: 0;
+	}
+}
+
+.tabIcon {
+	inline-size: var(--ui-size-icon-sm);
+	block-size: var(--ui-size-icon-sm);
+
+	[data-color] > .tabButton > .mark > & {
+		color: var(--tab-color);
+	}
+}
+
+/* told not to draw it: a rail with room for nothing else still does */
+.tab[data-no-icon]:not([data-narrow] *) .mark {
+	& > :first-child,
+	&:not(:has([data-sign])) {
+		display: none;
+	}
+
+	/* with no icon to be over, what it is at stands in its place */
+	& > [data-sign] {
+		position: static;
+	}
+}
+
+.tabText {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-inline-size: 0;
+}
+
+.tabTitle,
+.tabPath {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.tabPath {
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-12);
+}
+
+.tabClose {
+	display: grid;
+	flex: none;
+	padding: 0;
+	color: inherit;
+	background: transparent;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	cursor: default;
+	opacity: var(--app-quiet);
+	transition: opacity var(--ui-duration-fast);
+	place-items: center;
+	inline-size: var(--app-size-button);
+	block-size: var(--app-size-button);
+	margin-inline-end: var(--ui-space-6);
+
+	& svg {
+		inline-size: var(--ui-size-icon-xs);
+		block-size: var(--ui-size-icon-xs);
+	}
+
+	.tab:hover &,
+	.tab[data-active] &,
+	&:focus-visible {
+		opacity: 1;
+	}
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}
+
+/* the name of a tab or a group, while it is written */
+.rename {
+	flex: 1;
+	padding: 0 var(--ui-space-6);
+	color: var(--ui-color-foreground);
+	font: inherit;
+	font-size: var(--ui-font-size-13);
+	background: var(--ui-color-background);
+	border: 1px solid var(--ui-color-ring);
+	border-radius: var(--ui-radius-base);
+	outline: none;
+	min-inline-size: 0;
+	block-size: 1.5rem;
+	margin-inline: var(--ui-space-4);
+
+	/* along the title bar there is room for a whole name: the tabs beside it give theirs */
+	.strip & {
+		flex: none;
+		field-sizing: content;
+		min-inline-size: 16rem;
+		max-inline-size: min(28rem, 60vw);
+	}
+}
+
+.strip .tab:has(> .rename) {
+	flex: none;
+	inline-size: auto;
+	max-inline-size: none;
+}
+
+/* down a column it takes the whole of it */
+.railGroup > .rename {
+	display: block;
+	box-sizing: border-box;
+	inline-size: calc(100% - 2 * var(--ui-space-4));
+	margin-block: var(--ui-space-4);
+}
+
+/* a group: its name and its tabs on a ground of its colour */
+.stripGroup,
+.railGroup {
+	--group-ground: 18%;
+
+	position: relative;
+	background: color-mix(
+		in srgb,
+		var(--tab-color) var(--group-ground),
+		transparent
+	);
+	border-radius: var(--app-radius-tab);
+
+	/* open, the ground alone holds its tabs together: a line would run into their edges */
+	&:has(.tab) {
+		--group-ground: 26%;
+	}
+}
+
+/* along the title bar the ground goes past the tabs, which keep the height they have
+   outside. The tabs shrink as the loose ones do, and the name a little: past
+   its room it would be over the tab beside it */
+.stripGroup {
+	display: flex;
+	flex: 0 1 auto;
+	gap: var(--ui-space-2);
+	align-items: center;
+	margin-inline: var(--ui-space-4);
+	box-shadow: 0 0 0 3px
+		color-mix(in srgb, var(--tab-color) var(--group-ground), transparent);
+	min-inline-size: calc(
+		6.5rem + var(--group-tabs) * (var(--app-size-tab-min) + 0.125rem)
+	);
+	block-size: var(--app-size-tab);
+
+	/* folded, its name is all there is of it: it is said whole */
+	&:not(:has(.tab)) {
+		flex: none;
+		min-inline-size: 0;
+	}
+}
+
+/* while its name is written, the field is not squeezed by its tabs */
+.stripGroup:has(> .rename) {
+	flex: none;
+}
+
+/* what the card of a group hangs from: its name, as it is without it */
+.groupHover {
+	display: flex;
+	flex: none;
+	min-inline-size: 0;
+	max-inline-size: 100%;
+}
+
+.stripGroup > .groupHover {
+	flex: 0 1 auto;
+	min-inline-size: 6.5rem;
+	block-size: 100%;
+
+	& > .group {
+		flex: 0 1 auto;
+		min-inline-size: 0;
+	}
+}
+
+.groupIcon {
+	display: grid;
+	flex: none;
+	place-items: center;
+	color: color-mix(in srgb, var(--tab-color) 70%, var(--ui-color-foreground));
+}
+
+/* its name is as tall as a tab */
+.stripGroup > .groupHover > .group {
+	border-radius: inherit;
+	block-size: 100%;
+}
+
+/* it will be closed on letting the button go */
+.tab[data-closing] {
+	color: var(--ui-color-danger-text);
+	background: color-mix(
+		in srgb,
+		var(--ui-color-danger-base) 20%,
+		transparent
+	);
+	border-color: var(--ui-color-danger-base);
+
+	& .tabClose {
+		opacity: 1;
+	}
+}
+
+/* while a gap closes, what comes under the pointer is neither lit nor pressed */
+:is(.strip, .railList)[data-settling] > * {
+	pointer-events: none;
+}
+
+/* the place of what is being dragged: a gap of its size, where it would go */
+.tab[data-lifted],
+.stripGroup[data-lifted],
+.railGroup[data-lifted] {
+	background: color-mix(
+		in srgb,
+		var(--tab-color, var(--ui-color-foreground)) 14%,
+		transparent
+	);
+	border-color: transparent;
+	outline: 1px dashed
+		color-mix(
+			in srgb,
+			var(--tab-color, var(--ui-color-foreground)) 45%,
+			transparent
+		);
+	outline-offset: -1px;
+	box-shadow: none;
+	animation: none;
+
+	/* hidden for the eyes alone: it keeps the focus it has */
+	& > * {
+		opacity: 0;
+	}
+}
+
+/* what is dragged would go in this group */
+.group[data-joining] {
+	box-shadow: 0 0 0 2px
+		color-mix(in srgb, var(--tab-color) 55%, var(--ui-color-foreground));
+}
+
+/* the tab of another window that is over this one, where it would go */
+.tab[data-incoming] {
+	background: color-mix(
+		in srgb,
+		var(--tab-color, var(--ui-color-control-checked)) 16%,
+		transparent
+	);
+	border-color: transparent;
+	outline: 1px dashed var(--tab-color, var(--ui-color-control-checked));
+	outline-offset: -1px;
+}
+
+.tab[data-leaving] {
+	opacity: 0.4;
+}
+
+/* the name of a group, before its tabs */
+.group {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-6);
+	align-items: center;
+	padding: 0 var(--ui-space-12);
+	color: var(--ui-color-foreground);
+	font: inherit;
+	font-weight: 500;
+	font-size: var(--ui-font-size-12);
+	background: transparent;
+	border: 0;
+	border-radius: var(--ui-radius-full);
+	cursor: default;
+	transition: background-color var(--ui-duration-fast);
+	max-inline-size: 12rem;
+	block-size: var(--app-size-group);
+
+	&:hover {
+		background: color-mix(in srgb, var(--tab-color) 20%, transparent);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+
+	& svg {
+		flex: none;
+		inline-size: var(--ui-size-icon-xs);
+		block-size: var(--ui-size-icon-xs);
+		transition: transform var(--ui-duration-fast);
+	}
+
+	&[aria-expanded='false'] svg {
+		transform: rotate(-90deg);
+	}
+}
+
+.groupName {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.groupCount {
+	color: var(--ui-color-foreground-soft);
+	font-weight: normal;
+}
+
+/* a tab of the folded group wants the person */
+.groupAlert {
+	--sign-out: 0rem;
+	--sign-size: 1rem;
+
+	position: relative;
+	flex: none;
+	inline-size: var(--sign-size);
+	block-size: var(--sign-size);
+}
+
+/* the tabs down the side of the window */
+.rail {
+	display: flex;
+	flex-direction: column;
+	min-block-size: 0;
+	block-size: 100%;
+}
+
+.railHead {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-2);
+	align-items: center;
+	padding: var(--ui-space-6) var(--ui-space-6) var(--ui-space-8)
+		var(--ui-space-12);
+
+	[data-narrow] & {
+		flex-direction: column;
+		padding-inline: var(--ui-space-4);
+	}
+}
+
+.railTitle {
+	flex: 1;
+	margin: 0;
+	color: var(--ui-color-foreground-soft);
+	font-weight: 600;
+	font-size: var(--ui-font-size-12);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+
+	[data-narrow] &,
+	:root[data-density='touch'] & {
+		display: none;
+	}
+}
+
+.railList {
+	position: relative;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--ui-space-6);
+	min-block-size: 0;
+	padding: var(--ui-space-4) var(--ui-space-8) var(--ui-space-8);
+	overflow: hidden auto;
+}
+
+.railGroup {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-2);
+
+	& > .group {
+		align-self: stretch;
+		justify-content: flex-start;
+		max-inline-size: none;
+		padding-block: var(--ui-space-4);
+		block-size: auto;
+		min-block-size: var(--app-size-group);
+		border-radius: inherit;
+	}
+}
+
+[data-narrow] {
+	/* out of sight, and still the name of the tab for who listens to the screen */
+	& .tabText {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	& .tabClose,
+	& .groupName,
+	& .groupCount {
+		display: none;
+	}
+
+	& .tabButton {
+		justify-content: center;
+		padding: 0;
+	}
+
+	& .railList {
+		padding-inline: var(--ui-space-6);
+	}
+
+	& .group {
+		justify-content: center;
+		padding: 0;
+	}
+}
+
+@keyframes tab-attention {
+	50% {
+		background: transparent;
+	}
+}
+
+@keyframes tab-nudge {
+	0%,
+	24%,
+	100% {
+		transform: none;
+	}
+
+	4%,
+	12% {
+		transform: translateX(-0.125rem) rotate(-0.7deg);
+	}
+
+	8%,
+	16% {
+		transform: translateX(0.125rem) rotate(0.7deg);
+	}
+
+	20% {
+		transform: translateX(-0.0625rem) rotate(-0.3deg);
+	}
+}
+
+/* less movement: what wants the person stays lit, and nothing blinks or shakes */
+:root[data-motion='reduce'] .tab {
+	animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root:not([data-motion]) .tab {
+		animation: none;
+	}
+}
+
+@keyframes tab-in {
+	from {
+		transform: translateY(0.25rem) scale(0.96);
+		opacity: 0;
+	}
+}
+
+/* a look at a file: its tab is taken by the next file looked at */
+.tabTitle[data-preview] {
+	font-style: italic;
+}
+
+/* changes that are not saved */
+.dirty {
+	flex: none;
+	background: var(--ui-color-warning-base);
+	border-radius: 50%;
+	inline-size: 0.4375rem;
+	block-size: 0.4375rem;
+}
+
+/* a tab dragged out of another window is over this one: it can be dropped here */
+[data-drop-target] {
+	background: color-mix(
+		in srgb,
+		var(--ui-color-control-checked) 12%,
+		transparent
+	);
+	outline: 2px dashed var(--ui-color-control-checked);
+	outline-offset: -3px;
+}
+
+/* what is known of a tab, on the card that opens over it */
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-8);
+	font-size: var(--ui-font-size-12);
+	min-inline-size: 15rem;
+	max-inline-size: 24rem;
+}
+
+.groupTitle {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	font-size: var(--ui-font-size-14);
+
+	& small {
+		margin-inline-start: auto;
+		color: var(--ui-color-foreground-soft);
+		font-weight: normal;
+		font-size: var(--ui-font-size-12);
+	}
+}
+
+.groupTabs {
+	display: grid;
+	overflow: hidden auto;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	max-block-size: 16rem;
+
+	& button {
+		display: flex;
+		gap: var(--ui-space-8);
+		align-items: center;
+		padding: var(--ui-space-4) var(--ui-space-6);
+		color: inherit;
+		font: inherit;
+		text-align: start;
+		background: none;
+		border: 0;
+		border-radius: var(--ui-radius-control);
+		cursor: default;
+		inline-size: 100%;
+
+		&:hover {
+			background: var(--ui-color-hover);
+		}
+
+		&:focus-visible {
+			outline: var(--ui-ring-width) solid var(--ui-color-ring);
+			outline-offset: -1px;
+		}
+
+		& > :nth-child(2) {
+			flex: 1;
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			min-inline-size: 0;
+		}
+
+		& small {
+			flex: none;
+			overflow: hidden;
+			color: var(--ui-color-foreground-soft);
+			font-size: var(--ui-font-size-12);
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			max-inline-size: 9rem;
+
+			&[data-kind='waiting'] {
+				color: var(--ui-color-warning-text);
+			}
+
+			&[data-kind='error'] {
+				color: var(--ui-color-danger-text);
+			}
+
+			&[data-kind='done'] {
+				color: var(--ui-color-success-text);
+			}
+		}
+	}
+}
+
+.groupTabMark {
+	display: grid;
+	flex: none;
+	place-items: center;
+	color: color-mix(in srgb, var(--tab-color) 70%, var(--ui-color-foreground));
+	inline-size: 1.25rem;
+}
+
+.cardTitle {
+	font-size: var(--ui-font-size-14);
+}
+
+.cardWanted {
+	align-self: flex-start;
+	padding: var(--ui-space-2) var(--ui-space-8);
+	color: var(--ui-color-warning-text);
+	background: color-mix(
+		in srgb,
+		var(--ui-color-warning-base) 24%,
+		transparent
+	);
+	border-radius: var(--ui-radius-full);
+
+	&[data-kind='error'] {
+		color: var(--ui-color-danger-text);
+		background: color-mix(
+			in srgb,
+			var(--ui-color-danger-base) 22%,
+			transparent
+		);
+	}
+
+	&[data-kind='done'] {
+		color: var(--ui-color-success-text);
+		background: color-mix(
+			in srgb,
+			var(--ui-color-success-base) 22%,
+			transparent
+		);
+	}
+}
+
+.cardWorkers {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-4);
+
+	& > span {
+		display: flex;
+		gap: var(--ui-space-6);
+		align-items: center;
+	}
+}
+
+.cardFacts {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-4);
+	margin: 0;
+
+	& > div {
+		display: flex;
+		gap: var(--ui-space-8);
+	}
+
+	& dt {
+		flex: none;
+		color: var(--ui-color-muted-foreground);
+		inline-size: 4.5rem;
+	}
+
+	& dd {
+		margin: 0;
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+	}
+
+	& + & {
+		padding-block-start: var(--ui-space-8);
+		border-block-start: 1px solid var(--ui-color-line-soft);
+	}
+}
+
+/* how much of its context a session has taken */
+.cardContext {
+	display: flex;
+	flex: 1;
+	gap: var(--ui-space-8);
+	align-items: center;
+}
+
+.cardGauge {
+	flex: 1;
+	overflow: hidden;
+	max-inline-size: 7rem;
+	background: var(--ui-color-line-soft);
+	border-radius: var(--ui-radius-full);
+	block-size: 4px;
+
+	& > i {
+		display: block;
+		background: var(--ui-chart-1);
+		border-radius: inherit;
+		block-size: 100%;
+	}
+
+	&[data-high] > i {
+		background: var(--ui-color-warning-strong);
+	}
+}
+
+/* the last thing that was told of the tab */
+.cardNotice {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: var(--ui-space-2) var(--ui-space-8);
+	margin: 0;
+	padding-block-start: var(--ui-space-8);
+	border-block-start: 1px solid var(--ui-color-line-soft);
+
+	& > :is(span:first-child, time) {
+		color: var(--ui-color-muted-foreground);
+	}
+
+	& > :is(strong, [data-body]) {
+		display: -webkit-box;
+		grid-column: 1 / -1;
+		overflow: hidden;
+		font-weight: 500;
+		overflow-wrap: anywhere;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+	}
+
+	&[data-tone='danger'] > strong {
+		color: var(--ui-color-danger-text);
+	}
+}
+
+.cardActions {
+	display: flex;
+	gap: var(--ui-space-6);
+	justify-content: flex-end;
+}
+
+/* what the terminals of the tab take: two charts, each with its figure */
+.meters {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--ui-space-8) var(--ui-space-16);
+	padding-block-start: var(--ui-space-8);
+	border-block-start: 1px solid var(--ui-color-line-soft);
+}
+
+.meter {
+	--meter: var(--ui-chart-1);
+
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: var(--ui-space-4);
+	align-items: baseline;
+
+	&[data-kind='ram'] {
+		--meter: var(--ui-chart-2);
+	}
+
+	& > span {
+		color: var(--ui-color-muted-foreground);
+	}
+
+	& > strong {
+		font-size: var(--ui-font-size-14);
+		font-variant-numeric: tabular-nums;
+	}
+
+	& > svg {
+		grid-column: 1 / -1;
+		inline-size: 100%;
+		block-size: 2rem;
+		border-block-end: 1px solid var(--ui-color-line-soft);
+	}
+
+	& path {
+		fill: none;
+		stroke: var(--meter);
+		stroke-width: 1.5;
+		stroke-linejoin: round;
+
+		&[data-area] {
+			fill: color-mix(in srgb, var(--meter) 16%, transparent);
+			stroke: none;
+		}
+	}
+}
+
+.metersNote {
+	grid-column: 1 / -1;
+	color: var(--ui-color-muted-foreground);
+}
+
+.cardPane {
+	font-weight: 600;
+}
+
+.cardPath {
+	font-family: var(--ui-font-mono, monospace);
+}
+
+.cardBranch {
+	display: flex;
+	gap: var(--ui-space-6);
+	align-items: center;
+	color: var(--ui-color-muted-foreground);
+
+	& svg {
+		inline-size: var(--ui-size-icon-xs);
+		block-size: var(--ui-size-icon-xs);
+	}
+}
+
+/* where any colour is chosen */
+.colorPick {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-16);
+}
+
+.colorRow {
+	display: flex;
+	gap: var(--ui-space-12);
+	align-items: flex-end;
+}
+
+/* how a tab of the colour would look on each theme, whichever is in use */
+.colorSample {
+	--sample-ground: #ffffff;
+	--sample-ink: #1c1d22;
+
+	flex: 1;
+	padding: var(--ui-space-8) var(--ui-space-12);
+	color: color-mix(in srgb, var(--tab-color) 45%, var(--sample-ink));
+	background: color-mix(in srgb, var(--tab-color) 22%, var(--sample-ground));
+	border: 1px solid color-mix(in srgb, var(--tab-color) 60%, transparent);
+	border-radius: var(--ui-radius-base);
+
+	&[data-theme='dark'] {
+		--sample-ground: #1b1c20;
+		--sample-ink: #f3f4f7;
+	}
+}
+
+.cardLink {
+	padding: 0;
+	color: var(--ui-color-link);
+	font: inherit;
+	background: none;
+	border: 0;
+	border-radius: var(--ui-radius-4);
+	cursor: pointer;
+
+	&:hover {
+		text-decoration: underline;
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}

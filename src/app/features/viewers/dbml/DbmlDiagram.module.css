@@ -1,0 +1,565 @@
+.viewer {
+	position: relative;
+	min-inline-size: 0;
+	min-block-size: 0;
+	overflow: hidden;
+	container-type: inline-size;
+	background: radial-gradient(
+			circle,
+			color-mix(in srgb, var(--ui-color-foreground) 13%, transparent) 1px,
+			transparent 1px
+		)
+		0 0 / 20px 20px var(--app-desk);
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+.loading {
+	display: grid;
+	place-items: center;
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+.pane {
+	inline-size: 100%;
+	block-size: 100%;
+
+	&:focus-visible {
+		outline: 2px solid var(--ui-color-control-checked);
+		outline-offset: -2px;
+	}
+}
+
+.canvas {
+	display: block;
+	cursor: grab;
+	user-select: none;
+	inline-size: 100%;
+	block-size: 100%;
+
+	/* the wheel and the drag are the diagram's: the touch does not scroll the page */
+	touch-action: none;
+
+	&:active {
+		cursor: grabbing;
+	}
+
+	& text {
+		dominant-baseline: central;
+	}
+}
+
+.box {
+	fill: var(--ui-color-card);
+	filter: drop-shadow(0 2px 6px rgb(0 0 0 / 8%));
+}
+
+.head {
+	fill: color-mix(in srgb, var(--kind-color) 16%, var(--ui-color-card));
+}
+
+/* its colour, whole, over its head */
+.band {
+	fill: var(--kind-color);
+}
+
+.icon {
+	color: color-mix(
+		in srgb,
+		var(--kind-color) 72%,
+		var(--ui-color-foreground)
+	);
+}
+
+.space {
+	font-weight: 400;
+	fill: var(--ui-color-foreground-soft);
+}
+
+.way {
+	font-size: 9.5px;
+	font-family: var(--ui-font-body);
+	fill: var(--ui-color-muted-foreground);
+}
+
+/* drawn over the rows, so the border of a table is whole */
+.outline {
+	transition: stroke var(--ui-duration-fast);
+	fill: none;
+	stroke: var(--ui-color-line);
+	stroke-width: 1;
+
+	.table[data-active] & {
+		stroke: var(--ui-color-control-checked);
+		stroke-width: 1.5;
+	}
+}
+
+.name {
+	font-weight: 600;
+	font-size: var(--ui-font-size-13);
+	font-family: var(--ui-font-body);
+	fill: var(--ui-color-foreground);
+}
+
+.rule {
+	stroke: var(--ui-color-line-soft);
+	stroke-width: 1;
+}
+
+.column {
+	font-size: var(--ui-font-size-12);
+	font-family: var(
+		--ui-font-mono,
+		ui-monospace,
+		'Cascadia Mono',
+		consolas,
+		monospace
+	);
+	fill: var(--ui-color-foreground);
+
+	&[data-primary] {
+		font-weight: 600;
+	}
+}
+
+.type {
+	font-size: var(--ui-font-size-12);
+	font-family: var(
+		--ui-font-mono,
+		ui-monospace,
+		'Cascadia Mono',
+		consolas,
+		monospace
+	);
+	text-anchor: end;
+	fill: var(--ui-color-muted-foreground);
+}
+
+.key {
+	fill: none;
+	stroke: var(--ui-color-control-checked);
+	stroke-width: 1.5;
+	stroke-linecap: round;
+}
+
+.relation {
+	transition: opacity var(--ui-duration-fast);
+
+	/* a relation drawn over a table does not take the pointer from it */
+	pointer-events: none;
+
+	&[data-state='dim'] {
+		opacity: 0.25;
+	}
+}
+
+.curve {
+	transition: stroke var(--ui-duration-fast);
+	fill: none;
+	stroke: var(--ref-color, var(--ui-color-muted-foreground));
+	stroke-width: 1.25;
+
+	.relation[data-state='active'] & {
+		stroke: var(--ui-color-control-checked);
+		stroke-width: 2;
+	}
+}
+
+.marker {
+	font-weight: 600;
+	font-size: var(--ui-font-size-12);
+	font-family: var(
+		--ui-font-mono,
+		ui-monospace,
+		'Cascadia Mono',
+		consolas,
+		monospace
+	);
+	text-anchor: middle;
+	fill: var(--ui-color-muted-foreground);
+
+	.relation[data-state='active'] & {
+		fill: var(--ui-color-control-checked);
+	}
+}
+
+.empty {
+	position: absolute;
+	display: flex;
+	pointer-events: none;
+	inset: 0;
+}
+
+.problem {
+	position: absolute;
+	margin: 0;
+	padding: var(--ui-space-8) var(--ui-space-12);
+	color: var(--ui-color-danger-text);
+	font-size: var(--ui-font-size-12);
+	background: var(--ui-color-danger-subtle);
+	border: 1px solid var(--ui-color-danger-line);
+	border-radius: var(--ui-radius-base);
+	/* over the drawing it is about, away from its zoom */
+	inset-block-start: var(--ui-space-8);
+	inset-inline: var(--ui-space-8);
+}
+
+/* the tools of the diagram, in the bar of its document */
+.find {
+	display: flex;
+	flex: 0 1 auto;
+	gap: var(--ui-space-2);
+	align-items: center;
+	min-inline-size: 0;
+}
+
+.sought {
+	flex: 0 1 12rem;
+	min-inline-size: 6rem;
+}
+
+.count {
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	padding-inline: var(--ui-space-6);
+}
+
+.table {
+	cursor: grab;
+	transition: opacity var(--ui-duration-fast);
+
+	&[data-dim] {
+		opacity: 0.25;
+	}
+
+	&[data-found] .outline {
+		stroke: var(--ui-color-control-checked);
+		stroke-width: 2;
+	}
+
+	&[data-kind='note'] .box,
+	&[data-kind='note'] .head {
+		fill: color-mix(
+			in srgb,
+			var(--ui-color-warning, #d9a400) 16%,
+			var(--ui-color-card)
+		);
+	}
+}
+
+.canvas[data-carrying] .table {
+	cursor: grabbing;
+}
+
+.alias {
+	font-weight: 400;
+	font-size: var(--ui-font-size-11);
+	fill: var(--ui-color-muted-foreground);
+}
+
+.fold {
+	cursor: pointer;
+	outline: none;
+
+	& rect {
+		transition: fill var(--ui-duration-fast);
+		fill: transparent;
+	}
+
+	& path {
+		fill: none;
+		stroke: var(--ui-color-muted-foreground);
+		stroke-width: 1.5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	&:hover rect,
+	&:focus-visible rect {
+		fill: color-mix(in srgb, var(--ui-color-foreground) 12%, transparent);
+	}
+
+	&:focus-visible rect {
+		stroke: var(--ui-color-control-checked);
+		stroke-width: 1.5;
+	}
+}
+
+.rowBack {
+	transition: fill var(--ui-duration-fast);
+	fill: transparent;
+
+	.row:hover & {
+		fill: color-mix(in srgb, var(--ui-color-foreground) 5%, transparent);
+	}
+
+	.row[data-found] & {
+		fill: color-mix(
+			in srgb,
+			var(--ui-color-control-checked) 18%,
+			transparent
+		);
+	}
+}
+
+.flags {
+	font-weight: 600;
+	font-size: 9.5px;
+	letter-spacing: 0.03em;
+	fill: color-mix(
+		in srgb,
+		var(--ui-color-control-checked) 70%,
+		var(--ui-color-muted-foreground)
+	);
+}
+
+.link {
+	fill: none;
+	stroke: var(--ui-color-muted-foreground);
+	stroke-width: 1.25;
+}
+
+.noteLine {
+	font-size: var(--ui-font-size-12);
+	font-family: var(--ui-font-body);
+	fill: var(--ui-color-foreground);
+}
+
+.foot {
+	transition: stroke var(--ui-duration-fast);
+	fill: none;
+	stroke: var(--ref-color, var(--ui-color-muted-foreground));
+	stroke-width: 1.25;
+	stroke-linecap: round;
+
+	.relation[data-state='active'] & {
+		stroke: var(--ui-color-control-checked);
+		stroke-width: 2;
+	}
+}
+
+.ring {
+	fill: var(--app-desk);
+	stroke: var(--ref-color, var(--ui-color-muted-foreground));
+	stroke-width: 1.25;
+
+	.relation[data-state='active'] & {
+		stroke: var(--ui-color-control-checked);
+	}
+}
+
+/* what ties a column to its enum is no relation of the database: a quieter, broken line */
+.relation[data-soft] .curve {
+	stroke-dasharray: 3 4;
+	opacity: 0.7;
+}
+
+/* a relation the text turns off: told, and not one that holds */
+.relation[data-inactive] .curve {
+	stroke-dasharray: 8 5;
+	opacity: 0.75;
+}
+
+/* where the cursor of the text is: a quiet halo, so it is not taken for a choice */
+.table[data-written] .outline {
+	stroke: var(--ui-color-control-checked);
+	stroke-width: 1.5;
+}
+
+.row[data-written] .rowBack {
+	fill: color-mix(in srgb, var(--ui-color-control-checked) 12%, transparent);
+}
+
+.zone {
+	pointer-events: none;
+}
+
+.zoneBox {
+	fill: color-mix(
+		in srgb,
+		var(--zone-color, var(--ui-color-primary)) 7%,
+		transparent
+	);
+	stroke: color-mix(
+		in srgb,
+		var(--zone-color, var(--ui-color-primary)) 45%,
+		transparent
+	);
+	stroke-width: 1;
+	stroke-dasharray: 5 4;
+}
+
+.zoneName {
+	font-weight: 600;
+	font-size: var(--ui-font-size-11);
+	font-family: var(--ui-font-body);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	fill: color-mix(
+		in srgb,
+		var(--zone-color, var(--ui-color-primary)) 70%,
+		var(--ui-color-foreground)
+	);
+}
+
+/* what the pointer is on, said whole: away from the drawing and from its zoom */
+.card {
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-2);
+	max-inline-size: min(22rem, calc(100% - var(--ui-space-16)));
+	padding: var(--ui-space-8) var(--ui-space-12);
+	color: var(--ui-color-foreground);
+	font-size: var(--ui-font-size-12);
+	background: var(--ui-color-card);
+	border: 1px solid var(--ui-color-line);
+	border-radius: var(--ui-radius-base);
+	box-shadow: 0 4px 16px rgb(0 0 0 / 10%);
+	pointer-events: none;
+	inset-block-start: var(--ui-space-8);
+	inset-inline-start: var(--ui-space-8);
+}
+
+.cardName {
+	font-family: var(
+		--ui-font-mono,
+		ui-monospace,
+		'Cascadia Mono',
+		consolas,
+		monospace
+	);
+}
+
+.cardMarks,
+.cardNote {
+	color: var(--ui-color-muted-foreground);
+}
+
+.cardNote {
+	white-space: pre-wrap;
+}
+
+/* what is made with the pointer: only where the text can be changed */
+.canvas[data-design] {
+	& .relation[data-state='chosen'] .curve,
+	& .relation[data-state='chosen'] .foot {
+		stroke: var(--ui-color-control-checked);
+		stroke-width: 2.5;
+	}
+
+	& .relation[data-state='chosen'] .ring {
+		stroke: var(--ui-color-control-checked);
+	}
+}
+
+.canvas[data-wiring] {
+	cursor: crosshair;
+}
+
+.hit {
+	cursor: pointer;
+	fill: none;
+	stroke: transparent;
+	stroke-width: 14;
+	pointer-events: stroke;
+}
+
+.port {
+	cursor: crosshair;
+	fill: var(--ui-color-card);
+	stroke: var(--ui-color-control-checked);
+	stroke-width: 2;
+
+	&:hover {
+		fill: var(--ui-color-control-checked);
+	}
+}
+
+.wire,
+.guide {
+	pointer-events: none;
+	fill: none;
+	stroke: var(--ui-color-control-checked);
+	stroke-width: 2;
+}
+
+.guide {
+	stroke-width: 1;
+}
+
+.area {
+	pointer-events: none;
+	fill: color-mix(in srgb, var(--ui-color-control-checked) 10%, transparent);
+	stroke: var(--ui-color-control-checked);
+	stroke-width: 1;
+}
+
+.table[data-chosen] .outline,
+.table[data-aimed] .outline {
+	stroke: var(--ui-color-control-checked);
+	stroke-width: 2.5;
+}
+
+.row[data-chosen] .rowBack,
+.row[data-aimed] .rowBack {
+	fill: color-mix(in srgb, var(--ui-color-control-checked) 20%, transparent);
+}
+
+.zone[data-editable] .zoneName {
+	cursor: grab;
+	pointer-events: auto;
+}
+
+.tag {
+	cursor: pointer;
+
+	& rect {
+		fill: color-mix(
+			in srgb,
+			var(--tag-color, var(--ui-color-control-checked)) 16%,
+			var(--ui-color-card)
+		);
+	}
+
+	& text {
+		font-size: var(--ui-font-size-11);
+		font-family: var(--ui-font-body);
+		text-anchor: middle;
+		fill: var(--ui-color-foreground);
+	}
+
+	&[data-on] rect {
+		fill: var(--ui-color-control-checked);
+	}
+
+	&[data-on] text {
+		fill: var(--ui-color-on-fill);
+	}
+}
+
+/* what goes through a relation, seen to go: from where it is written to what it is of */
+.relation[data-flow] .curve {
+	stroke-dasharray: 9 7;
+	opacity: 1;
+}
+
+.relation[data-flow='moving'] .curve {
+	animation: flow 0.7s linear infinite;
+}
+
+@keyframes flow {
+	to {
+		stroke-dashoffset: -16;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.relation[data-flow='moving'] .curve {
+		animation: none;
+	}
+}

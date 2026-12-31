@@ -1,0 +1,391 @@
+.diff {
+	/* a dark theme has a brighter step of them; what is drawn is thin, or see-through */
+	--diff-added: var(--ui-color-success-strong, var(--ui-color-success-base));
+	--diff-moved: var(--ui-color-warning-base);
+	--diff-removed: var(--ui-color-danger-strong, var(--ui-color-danger-base));
+
+	/* a line that changed is one that goes, and one that comes: as it is in each side */
+	--diff-changed: var(--diff-added);
+
+	/* how strong a line is, and the letters of it that changed */
+	--diff-line: 11%;
+	--diff-letters: 27%;
+
+	position: relative;
+	display: flex;
+	block-size: 100%;
+	inline-size: 100%;
+	min-block-size: 0;
+	overflow: hidden;
+	background: var(--ui-color-background);
+
+	& :global(.cm-scroller) {
+		overflow: auto;
+		overscroll-behavior: contain;
+	}
+
+	& :global(.cm-content) {
+		padding-block: 0;
+	}
+}
+
+.before,
+.gone {
+	--diff-changed: var(--diff-removed);
+}
+
+.before,
+.after {
+	position: relative;
+	flex: 1 1 0;
+	min-inline-size: 0;
+	min-block-size: 0;
+}
+
+/* one bar for both: that of the text after */
+.before :global(.cm-scroller) {
+	scrollbar-width: none;
+}
+
+.host {
+	block-size: 100%;
+}
+
+.middle {
+	position: relative;
+	flex: none;
+	inline-size: 44px;
+	overflow: hidden;
+	background: var(--app-pane-ground);
+	border-inline: 1px solid var(--app-edge, var(--ui-color-line-soft));
+
+	&[data-mode='unified'] {
+		inline-size: auto;
+		min-inline-size: 2rem;
+		border-inline-start: 0;
+	}
+
+	&[data-mode='unified']:not(:has(button)) {
+		display: none;
+	}
+}
+
+.layer {
+	position: absolute;
+	inset: 0;
+	will-change: translate;
+}
+
+.middle[data-mode='unified'] .layer {
+	position: relative;
+	inline-size: 2rem;
+}
+
+.bands {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	overflow: visible;
+
+	/* what joins both sides is quiet: the colour is of the lines */
+	& path {
+		fill: var(--ui-color-foreground);
+		opacity: 0.07;
+		transition: opacity var(--ui-duration-fast);
+	}
+
+	& path[data-current] {
+		fill: var(--ui-color-primary);
+		opacity: 0.26;
+	}
+}
+
+.block {
+	position: absolute;
+	inset-inline: 0;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	opacity: 0.6;
+	transition: opacity var(--ui-duration-fast);
+
+	&:hover,
+	&:focus-within,
+	&[data-current] {
+		opacity: 1;
+	}
+}
+
+.added {
+	background: color-mix(
+		in srgb,
+		var(--diff-added) var(--diff-line),
+		transparent
+	);
+
+	& .letters {
+		background: color-mix(
+			in srgb,
+			var(--diff-added) var(--diff-letters),
+			transparent
+		);
+	}
+}
+
+.changed {
+	background: color-mix(
+		in srgb,
+		var(--diff-changed) var(--diff-line),
+		transparent
+	);
+}
+
+.moved {
+	background: repeating-linear-gradient(
+		-45deg,
+		color-mix(in srgb, var(--diff-moved) 14%, transparent) 0 6px,
+		color-mix(in srgb, var(--diff-moved) 7%, transparent) 6px 12px
+	);
+}
+
+.removed {
+	background: color-mix(
+		in srgb,
+		var(--diff-removed) var(--diff-line),
+		transparent
+	);
+
+	& .letters {
+		background: color-mix(
+			in srgb,
+			var(--diff-removed) var(--diff-letters),
+			transparent
+		);
+	}
+}
+
+.letters {
+	background: color-mix(
+		in srgb,
+		var(--diff-changed) var(--diff-letters),
+		transparent
+	);
+	border-radius: 2px;
+}
+
+/* room for lines that are only on the other side */
+.gap {
+	background: color-mix(
+		in srgb,
+		var(--ui-color-foreground) 3.5%,
+		transparent
+	);
+}
+
+.gone {
+	overflow: hidden;
+}
+
+.number {
+	user-select: none;
+}
+
+.fold {
+	position: sticky;
+	inset-inline-start: var(--sight-start, 0);
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	box-sizing: border-box;
+	inline-size: var(--sight, 100%);
+	padding-inline: var(--ui-space-16);
+	overflow: hidden;
+	color: var(--ui-color-muted-foreground);
+	font: inherit;
+	font-size: var(--ui-font-size-12);
+	font-family: var(--ui-font-body);
+	line-height: 1;
+	white-space: nowrap;
+	text-align: start;
+	background: var(--app-pane-ground);
+	border: 0;
+	border-block: 1px solid var(--app-edge);
+	cursor: pointer;
+
+	/* it opens to both sides */
+	&::before {
+		flex: none;
+		background: currentcolor;
+		content: '';
+		inline-size: 14px;
+		block-size: 14px;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5M7 9l5-5 5 5'/%3E%3C/svg%3E")
+			center / contain no-repeat;
+	}
+
+	&:hover {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: calc(var(--ui-ring-width) * -1);
+	}
+}
+
+/* lines that were taken away: they open below, and fold again from here */
+.foldRemoved {
+	color: var(--ui-color-danger-text);
+	background: color-mix(
+		in srgb,
+		var(--ui-color-danger-base) 9%,
+		var(--app-pane-ground)
+	);
+	border-block-color: transparent;
+	box-shadow: inset 3px 0 var(--ui-color-danger-base);
+
+	&::before {
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");
+	}
+
+	&[aria-expanded='true']::before {
+		rotate: 90deg;
+	}
+}
+
+/* what the person wrote: beside a mark of its own, and not as one more line of code */
+.note {
+	/* it does not go away with the end of a long line */
+	position: sticky;
+	inset-inline-start: var(--sight-start, 0);
+	display: flex;
+	gap: var(--ui-space-2);
+	align-items: center;
+	box-sizing: border-box;
+	inline-size: var(--sight, 100%);
+	padding: var(--ui-space-4) var(--ui-space-8) var(--ui-space-4)
+		var(--ui-space-20);
+	color: var(--ui-color-foreground);
+	font-size: var(--ui-font-size-13);
+	font-family: var(--ui-font-body);
+	line-height: 1.45;
+	white-space: normal;
+	background: color-mix(
+		in srgb,
+		var(--ui-color-primary) 6%,
+		var(--ui-color-card)
+	);
+	border-block: 1px solid
+		color-mix(in srgb, var(--ui-color-primary) 18%, transparent);
+
+	&::before {
+		position: absolute;
+		inset-block: 6px;
+		inset-inline-start: var(--ui-space-8);
+		background: var(--ui-color-control-checked);
+		border-radius: var(--ui-radius-full);
+		content: '';
+		inline-size: 3px;
+	}
+}
+
+.noteText {
+	flex: 1;
+	max-block-size: 100%;
+	margin: 0;
+	overflow: auto;
+	white-space: pre-wrap;
+}
+
+.noteButton {
+	flex: none;
+	padding: var(--ui-space-4) var(--ui-space-8);
+	color: var(--ui-color-muted-foreground);
+	font: inherit;
+	font-size: var(--ui-font-size-12);
+	background: transparent;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	cursor: pointer;
+
+	&:hover {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}
+
+/* over the text, and out of the way of the mouse but for what can be pressed */
+.over {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.chosen {
+	position: absolute;
+	inset-inline-end: calc(12px + var(--ui-space-12));
+	max-inline-size: calc(100% - 3rem);
+	padding-block-start: var(--ui-space-4);
+	pointer-events: auto;
+}
+
+.map {
+	position: relative;
+	flex: none;
+	inline-size: 12px;
+	border-inline-start: 1px solid var(--app-edge, var(--ui-color-line-soft));
+	cursor: pointer;
+}
+
+.sight {
+	position: absolute;
+	inset-inline: 0;
+	min-block-size: 8px;
+	background: color-mix(in srgb, var(--ui-color-foreground) 9%, transparent);
+}
+
+.mark {
+	position: absolute;
+	inset-inline: 2px;
+	min-block-size: 3px;
+	background: linear-gradient(
+		90deg,
+		var(--diff-removed) 50%,
+		var(--diff-added) 50%
+	);
+	border-radius: 1px;
+
+	&[data-kind='added'] {
+		background: var(--diff-added);
+	}
+
+	&[data-kind='removed'] {
+		background: var(--diff-removed);
+	}
+}
+
+@media (prefers-contrast: more) {
+	.diff {
+		--diff-line: 22%;
+		--diff-letters: 48%;
+	}
+}
+
+@media (forced-colors: active) {
+	.letters {
+		text-decoration: underline;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bands path,
+	.block {
+		transition: none;
+	}
+}

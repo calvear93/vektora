@@ -1,0 +1,331 @@
+/*
+ * The questions of Claude: a card for each option, as the radios of the kit draw them,
+ * with the number that chooses it.
+ */
+
+.question {
+	container-type: inline-size;
+	margin: 0;
+	padding: 2px 2px var(--ui-space-4);
+	border: 0;
+	min-inline-size: 0;
+
+	& > legend {
+		padding: 0;
+		font-weight: 600;
+		font-size: calc(var(--app-ask-font-size, 0.8125rem) + 1px);
+		line-height: 1.4;
+		text-wrap: pretty;
+		overflow-wrap: anywhere;
+
+		&[data-hidden] {
+			position: absolute;
+			inline-size: 1px;
+			block-size: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+	}
+}
+
+/* its lines as they were written; a long one is gone through, with the answers in sight */
+.detail {
+	/* it follows its terminal, and not the zoom of documents */
+	--content-zoom: 1;
+
+	display: grid;
+	gap: var(--ui-space-10);
+	margin-block: var(--ui-space-6) var(--ui-space-12);
+	overflow: hidden auto;
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--app-ask-font-size, 0.8125rem);
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+	max-block-size: max(8rem, 40cqb);
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: 2px;
+	}
+}
+
+/* a page in it reads as the lines around it */
+.piece {
+	& article {
+		max-inline-size: none;
+		color: inherit;
+		font-size: inherit;
+		line-height: inherit;
+
+		& > :last-child {
+			margin-block-end: 0;
+		}
+
+		& li {
+			margin-block: var(--ui-space-2);
+		}
+	}
+}
+
+.lines {
+	display: grid;
+	gap: var(--ui-space-2);
+
+	& > p {
+		display: flex;
+		gap: var(--ui-space-8);
+		margin: 0;
+
+		/* what a line starts with, in a column of its own */
+		& > span:first-child:not(:last-child) {
+			flex: none;
+			min-inline-size: 1.35em;
+		}
+
+		& > span:last-child {
+			min-inline-size: 0;
+		}
+	}
+}
+
+.hint {
+	margin: var(--ui-space-2) 0 var(--ui-space-12);
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+}
+
+/* side by side where they fit, and none left alone in a row: three go together or one
+   under the other. The ones of a row are as tall */
+.options {
+	display: grid;
+	gap: var(--ui-space-8);
+
+	@container (inline-size >= 34rem) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+
+		&:is([data-count='1'], [data-count='3']) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@container (inline-size >= 40rem) {
+		&[data-count='3'] {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+}
+
+.option {
+	position: relative;
+	display: flex;
+	gap: var(--ui-space-10);
+	align-items: flex-start;
+	padding: var(--ui-space-10) var(--ui-space-12) var(--ui-space-10)
+		var(--ui-space-10);
+	background: var(--ui-color-card);
+	border: 1px solid var(--ui-color-line);
+	border-radius: var(--ui-radius-control);
+	cursor: pointer;
+	transition:
+		border-color var(--ui-duration-fast) var(--ui-easing-default),
+		background-color var(--ui-duration-fast) var(--ui-easing-default);
+
+	&:hover {
+		border-color: var(--ui-color-input-hover);
+	}
+
+	/* the whole card is what is pressed: its radio is there for the keyboard and for
+	   assistive technology */
+	& > input {
+		position: absolute;
+		inset: 0;
+		margin: 0;
+		opacity: 0;
+		pointer-events: none;
+		inline-size: 100%;
+		block-size: 100%;
+	}
+
+	&:has(input:focus-visible) {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: 2px;
+	}
+
+	&[data-chosen] {
+		background: color-mix(
+			in srgb,
+			var(--ui-color-secondary) 40%,
+			var(--ui-color-card)
+		);
+		border-color: var(--ui-color-control-checked);
+		box-shadow: inset 0 0 0 1px var(--ui-color-control-checked);
+	}
+}
+
+/* words of the person: a field as wide as them all, with its number */
+.own {
+	display: flex;
+	gap: var(--ui-space-10);
+	align-items: flex-start;
+	margin-block-start: var(--ui-space-8);
+	padding: var(--ui-space-8) var(--ui-space-12) var(--ui-space-8)
+		var(--ui-space-10);
+	background: var(--ui-color-hover);
+	border: 1px solid var(--ui-color-input);
+	border-radius: var(--ui-radius-control);
+	cursor: text;
+
+	&:hover {
+		border-color: var(--ui-color-input-hover);
+	}
+
+	&:focus-within {
+		border-color: var(--ui-color-ring);
+	}
+
+	&[data-chosen] {
+		border-color: var(--ui-color-control-checked);
+		box-shadow: inset 0 0 0 1px var(--ui-color-control-checked);
+	}
+
+	/* a line, that grows with what is written */
+	& > textarea {
+		flex: 1;
+		min-inline-size: 0;
+		max-block-size: 9rem;
+		padding: 0;
+		color: inherit;
+		font: inherit;
+		font-size: var(--app-ask-font-size, 0.875rem);
+		line-height: 1.5rem;
+		background: none;
+		border: 0;
+		outline: none;
+		resize: none;
+		field-sizing: content;
+
+		&::placeholder {
+			color: var(--ui-color-muted-foreground);
+			opacity: 1;
+		}
+	}
+
+	&[data-kept] > textarea:not(:focus) {
+		color: var(--ui-color-muted-foreground);
+	}
+}
+
+.number {
+	display: grid;
+	flex: none;
+	place-items: center;
+	color: var(--ui-color-foreground-soft);
+	font-weight: 600;
+	font-size: var(--ui-font-size-13);
+	font-variant-numeric: tabular-nums;
+	background: var(--ui-color-hover);
+	border: 1px solid var(--ui-color-line);
+	border-radius: var(--ui-radius-full);
+	transition:
+		color var(--ui-duration-fast) var(--ui-easing-default),
+		background-color var(--ui-duration-fast) var(--ui-easing-default);
+	inline-size: 1.5rem;
+	block-size: 1.5rem;
+
+	/* several can be chosen: square, as a checkbox is */
+	&[data-multiple] {
+		border-radius: var(--ui-radius-sm, 6px);
+	}
+
+	[data-chosen] > & {
+		color: var(--ui-color-control-checked-foreground);
+		background: var(--ui-color-control-checked);
+		border-color: transparent;
+	}
+}
+
+.text {
+	flex: 1;
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+	min-inline-size: 0;
+
+	& b {
+		display: block;
+		font-weight: 600;
+		font-size: var(--app-ask-font-size, 0.8125rem);
+		line-height: 1.4;
+		padding-block-start: 0.15rem;
+	}
+
+	& small {
+		display: block;
+		margin-block-start: var(--ui-space-2);
+		color: var(--ui-color-foreground-soft);
+		font-size: calc(var(--app-ask-font-size, 0.8125rem) - 1px);
+		line-height: 1.45;
+	}
+}
+
+.mark {
+	flex: none;
+	margin-block-start: 0.3rem;
+	color: var(--ui-color-control-checked);
+	visibility: hidden;
+
+	[data-chosen] > & {
+		visibility: visible;
+	}
+}
+
+.recap {
+	padding-block-end: var(--ui-space-8);
+
+	& > h3 {
+		margin: 0 0 var(--ui-space-12);
+		font-weight: 600;
+		font-size: calc(var(--app-ask-font-size, 0.8125rem) + 1px);
+	}
+
+	& > ol {
+		display: grid;
+		gap: var(--ui-space-8);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	& button {
+		display: flex;
+		gap: var(--ui-space-12);
+		align-items: flex-start;
+		inline-size: 100%;
+		padding: var(--ui-space-12);
+		color: inherit;
+		font: inherit;
+		text-align: start;
+		background: var(--ui-color-card);
+		border: 1px solid var(--ui-color-line);
+		border-radius: var(--ui-radius-control);
+		cursor: pointer;
+
+		&:hover {
+			border-color: var(--ui-color-input-hover);
+		}
+
+		&:focus-visible {
+			outline: var(--ui-ring-width) solid var(--ui-color-ring);
+			outline-offset: 2px;
+		}
+
+		& > svg {
+			flex: none;
+			color: var(--ui-color-muted-foreground);
+		}
+	}
+
+	& b[data-missing] {
+		color: var(--ui-color-warning-text);
+		font-weight: 500;
+	}
+}

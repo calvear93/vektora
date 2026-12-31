@@ -1,0 +1,64 @@
+### Say hello
+# @name hello
+# @proto protos/greeter v1.proto
+//@proto protos/other.proto
+# @proto-path ../shared
+# @timeout 5000
+GRPC localhost:50051/greet.v1.Greeter/SayHello
+Authorization: Bearer {{secret:API_TOKEN}}
+
+{
+  "name": "Ana"
+}
+
+### Many
+# @proto
+grpc https://api.example.com/greet.v1.Greeter/Chat
+
+{"name": "Ana"}
+===
+{"name": "Luis"}
+===   end
+
+### Socket
+WEBSOCKET wss://api.example.com/ws
+Sec-WebSocket-Protocol: json
+
+=== wait-for-server
+{"type": "first"}
+
+===
+==== not a separator
+=== nor this
+=== wait-for-server
+{"type": "second"}
+
+> {%
+after();
+%}
+
+###
+SSE https://api.example.com/events
+
+### Room
+SOCKETIO https://api.example.com/admin
+Socket-IO-Auth: {"token": "{{secret:API_TOKEN}}"}
+
+ack ["join", {"room": 1}]
+
+### Sensors
+MQTT mqtts://broker.example.com
+Version: 5
+Subscribe: sensors/+/temperature qos=1
+
+sensors/kitchen qos=1 retain
+{"t": 21}
+===
+sensors/hall
+
+### Not live
+POST https://api.example.com/x
+
+one
+===
+two

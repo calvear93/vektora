@@ -1,0 +1,163 @@
+/*
+ * Glass: what floats over the page (the bar and the side bar of the app, a menu, a toast, a
+ * dialog) lets a little of what is under it through, blurred, and catches the light on its
+ * edge. A material, used sparingly: a surface that holds text keeps most of its color, and a
+ * card, a field or a table is never glass.
+ *
+ * A component mixes its own surface with these: `color-mix(in srgb, <surface>
+ * var(--ui-material-popup), transparent)`, `backdrop-filter: var(--ui-material-filter)` and
+ * `box-shadow: var(--ui-material-edge), <its shadow>`. Where glass must not be (more contrast
+ * asked for, less transparency asked for, forced colors, a browser without backdrop-filter)
+ * these tokens make every one of them opaque again: no component has a rule of its own for it.
+ *
+ * Glass needs something to show: `--ui-material-glow` is how much of the color of the app the
+ * shell breathes into the page behind it, in two wide stains. None on a pure black page, whose
+ * pixels are meant to be off.
+ */
+
+@layer ui.tokens {
+	:root {
+		/* how much of its own color a surface keeps: a bar over the page, what pops up, and
+		   a panel that holds a whole task (a dialog, a drawer). That one is solid: it is
+		   large and scrolls, and blurring what is under it made its slow frames two to four
+		   times as long; clear with no blur, the words of the page were read through it */
+		--ui-material-bar: 62%;
+		--ui-material-popup: 72%;
+
+		/* what floats over the page (a menu, a card, a tooltip, a question) has its own, which
+		   an app may let the person choose (`--ui-menu-opacity`). The clearer it is, the
+		   more its text is over what is behind: that is brought towards its own surface
+		   by as much (`--ui-menu-clear`, the same from 0 to 1), so the text is read over
+		   anything, and a little of what is behind is still seen when it hardly shows */
+		--ui-material-menu: var(--ui-menu-opacity, 72%);
+		--ui-material-clear: var(--ui-menu-clear, 0.28);
+		--ui-material-menu-tone: contrast(
+				max(0.35, 1 - 1.5 * var(--ui-material-clear))
+			)
+			brightness(calc(1 + 2.5 * var(--ui-material-clear)));
+		--ui-material-menu-filter: blur(36px) saturate(2.2)
+			var(--ui-material-menu-tone);
+		--ui-material-panel: 100%;
+
+		/* what makes it a material and not a clear pane: the light of the app on two of its
+		   corners, and a grain so fine that it is only felt. It is seen over a plain page
+		   too, where there is nothing behind to blur */
+		--ui-material-sheen: 9%;
+		--ui-material-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E");
+		--ui-material-face:
+			var(--ui-material-grain),
+			radial-gradient(
+				120% 90% at 0% 0%,
+				color-mix(
+					in srgb,
+					var(--ui-color-primary) var(--ui-material-sheen),
+					transparent
+				),
+				transparent 65%
+			),
+			radial-gradient(
+				90% 80% at 100% 100%,
+				color-mix(
+					in srgb,
+					var(--ui-accent-purple, var(--ui-color-primary))
+						var(--ui-material-sheen),
+					transparent
+				),
+				transparent 60%
+			);
+
+		/* how long it takes to be there. While it fades in, what is behind is read through it
+		   with no blur: that is over at once, and the rest of its way in is a slide */
+		--ui-material-appear: min(0.06s, var(--ui-material-motion));
+
+		/* the most that glass takes to come and go. None where it needs a ground of the page
+		   to blur (`glass-backing.ts`): that one is only there while the surface rests, and
+		   until then all that is under it was read through it */
+		--ui-material-motion: 1s;
+
+		/* a question is glass as a menu is, unless there is nothing under it to blur */
+		--ui-material-ask: var(--ui-material-menu);
+		--ui-material-filter: blur(28px) saturate(1.8);
+
+		/* the light it catches: on its top edge, and a hairline all around */
+		--ui-material-edge:
+			inset 0 1px 0 rgb(255, 255, 255, 0.65),
+			inset 0 0 0 0.5px rgb(255, 255, 255, 0.4);
+		--ui-material-glow: 10%;
+
+		@supports not (backdrop-filter: blur(1px)) {
+			--ui-material-bar: 100%;
+			--ui-material-popup: 100%;
+			--ui-material-menu: 100%;
+			--ui-material-panel: 100%;
+			--ui-material-filter: none;
+			--ui-material-menu-filter: none;
+			--ui-material-face: none;
+		}
+
+		@media (prefers-reduced-transparency: reduce) {
+			--ui-material-bar: 100%;
+			--ui-material-popup: 100%;
+			--ui-material-menu: 100%;
+			--ui-material-panel: 100%;
+			--ui-material-filter: none;
+			--ui-material-menu-filter: none;
+			--ui-material-face: none;
+			--ui-material-glow: 0%;
+		}
+
+		@media (forced-colors: active) {
+			--ui-material-bar: 100%;
+			--ui-material-popup: 100%;
+			--ui-material-menu: 100%;
+			--ui-material-panel: 100%;
+			--ui-material-filter: none;
+			--ui-material-menu-filter: none;
+			--ui-material-face: none;
+			--ui-material-edge: 0 0 0 0 transparent;
+			--ui-material-glow: 0%;
+		}
+
+		/* the person turned it off (the theme store): the same as the system asking */
+		&[data-material='reduced'] {
+			--ui-material-bar: 100%;
+			--ui-material-popup: 100%;
+			--ui-material-menu: 100%;
+			--ui-material-panel: 100%;
+			--ui-material-filter: none;
+			--ui-material-menu-filter: none;
+			--ui-material-face: none;
+			--ui-material-glow: 0%;
+		}
+
+		/* on the dark the light that catches the edge is faint. Only the edge: how much
+		   shows through is said above, where asking for less transparency undoes it */
+		&[data-theme='dark'] {
+			--ui-material-menu-tone: contrast(
+					calc(1 - 0.75 * var(--ui-material-clear))
+				)
+				brightness(max(0.35, 1 - 1.4 * var(--ui-material-clear)));
+			--ui-material-sheen: 12%;
+			--ui-material-edge:
+				inset 0 1px 0 rgb(255, 255, 255, 0.1),
+				inset 0 0 0 0.5px rgb(255, 255, 255, 0.06);
+		}
+
+		/* a black page stays black: no glow behind it */
+		&[data-dark='black'] {
+			--ui-material-glow: 0%;
+		}
+
+		&[data-contrast='more'] {
+			--ui-material-bar: 100%;
+			--ui-material-popup: 100%;
+			--ui-material-menu: 100%;
+			--ui-material-panel: 100%;
+			--ui-material-filter: none;
+			--ui-material-menu-filter: none;
+			--ui-material-face: none;
+			--ui-material-edge: 0 0 0 0 transparent;
+			--ui-material-glow: 0%;
+		}
+	}
+}

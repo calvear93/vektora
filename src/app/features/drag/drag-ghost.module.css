@@ -1,0 +1,56 @@
+/* what is dragged, following the pointer: a copy of the element itself, lifted off the
+   page. It is over everything and takes no pointer */
+.ghost {
+	position: fixed;
+	z-index: 1000;
+	inset: 0 auto auto 0;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	overflow: visible;
+	border: 0;
+	background: var(--ui-color-card);
+	box-shadow: var(--ui-shadow-lg);
+	pointer-events: none;
+	user-select: none;
+	will-change: transform;
+
+	/* a copy does not come in, blink or fade: it is the element as it was */
+	& * {
+		transition: none !important;
+		animation: none !important;
+	}
+}
+
+/* the card of what was let go, on its way to where it lands */
+.flying {
+	position: fixed !important;
+	z-index: 1000;
+	margin: 0;
+	transform: none;
+	pointer-events: none;
+}
+
+.copy {
+	/* where it was among others is of the page, not of the copy */
+	margin: 0 !important;
+	inline-size: 100% !important;
+	block-size: 100% !important;
+}
+
+/* what just left a list, in its place until the others close it. It is as it was: it
+   does not come in again to leave */
+.leaving {
+	overflow: hidden;
+	pointer-events: none;
+
+	&,
+	&::before,
+	&::after,
+	& *,
+	& *::before,
+	& *::after {
+		transition: none !important;
+		animation: none !important;
+	}
+}

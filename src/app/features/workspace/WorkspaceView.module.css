@@ -1,0 +1,144 @@
+.workspace {
+	min-inline-size: 0;
+	min-block-size: 0;
+	block-size: 100%;
+	background: var(--app-content-ground, var(--ui-color-background));
+	animation: workspace-in var(--ui-duration-normal) var(--ui-easing-default);
+}
+
+/* the panes of a tab stay where they were put, however narrow the tab gets: the kit
+   stacks the two sides of a narrow split, which is right for a page and wrong for a
+   pane that was dropped "at the right" */
+.split {
+	block-size: 100%;
+	container-type: normal;
+}
+
+.pane {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-inline-size: 0;
+	block-size: 100%;
+
+	/* beside another pane, a line says which one takes the keyboard */
+	&:after {
+		position: absolute;
+		inset: 0 0 auto;
+		block-size: 2px;
+		background: var(--ui-color-control-checked);
+		opacity: 0;
+		transition: opacity var(--ui-duration-fast);
+		content: '';
+		pointer-events: none;
+	}
+
+	&[data-current]:after {
+		opacity: 1;
+	}
+
+	/* it is being dragged: what follows the pointer is a card with its name */
+	&[data-lifted] {
+		opacity: 0.45;
+	}
+}
+
+/* the bar of a pane that has another beside it: its name, and what closes it */
+.paneHead {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-6);
+	align-items: center;
+	padding: 0 var(--ui-space-4) 0 var(--ui-space-12);
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	background: var(--ui-color-page);
+	border-block-end: 1px solid var(--ui-color-line-soft);
+	cursor: grab;
+	user-select: none;
+	block-size: var(--app-size-pane-head);
+	touch-action: none;
+
+	[data-current] > & {
+		color: var(--ui-color-foreground);
+	}
+}
+
+.paneTitle {
+	flex: 1;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.paneBody {
+	position: relative;
+	flex: 1;
+	min-block-size: 0;
+}
+
+/* what sits on the corner of a terminal: that its process ended, the avatar of its
+   agent. It lets the pointer through, but for its buttons */
+.corner {
+	position: absolute;
+	inset-block-start: var(--ui-space-12);
+	inset-inline-end: var(--ui-space-16);
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	pointer-events: none;
+
+	& button {
+		pointer-events: auto;
+	}
+}
+
+.avatar {
+	position: relative;
+	display: block;
+	opacity: 0.92;
+	filter: drop-shadow(0 2px 6px rgb(0, 0, 0, 0.25));
+	transition: opacity var(--ui-duration-normal);
+
+	/* at rest it steps back: the text under it is what matters */
+	&[data-status='idle'],
+	&[data-status='ended'],
+	&[data-status='running'] {
+		opacity: 0.55;
+	}
+
+	/* the pointer is over it: what is under it shows */
+	&[data-aside] {
+		opacity: 0.08;
+	}
+}
+
+.bubble {
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-end: calc(100% + var(--ui-space-8));
+	padding: var(--ui-space-2) var(--ui-space-8);
+	color: var(--ui-color-foreground);
+	font-weight: 500;
+	font-size: var(--ui-font-size-12);
+	white-space: nowrap;
+	background: var(--ui-color-card);
+	border: 1px solid var(--ui-color-line);
+	border-radius: var(--ui-radius-full);
+	box-shadow: var(--ui-shadow-sm);
+	transform: translateY(-50%);
+	animation: bubble-in var(--ui-duration-spring) var(--ui-easing-spring);
+}
+
+@keyframes workspace-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes bubble-in {
+	from {
+		transform: translateY(-50%) scale(0.9);
+		opacity: 0;
+	}
+}

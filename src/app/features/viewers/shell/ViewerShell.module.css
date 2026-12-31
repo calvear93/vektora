@@ -1,0 +1,132 @@
+/* its bar is laid out by its own width: a pane may be a third of the window */
+.head {
+	flex: none;
+	background: var(--ui-color-background);
+	border-block-end: 1px solid var(--app-edge);
+	container-type: inline-size;
+}
+
+.bar {
+	display: flex;
+	gap: 0 var(--ui-space-12);
+	align-items: center;
+	padding-inline: var(--ui-space-12) var(--ui-space-6);
+	min-block-size: var(--app-size-viewer-bar);
+}
+
+.name {
+	display: flex;
+	flex: 0 1 auto;
+	gap: var(--ui-space-8);
+	align-items: center;
+	min-inline-size: 0;
+	font-size: var(--ui-font-size-13);
+	white-space: nowrap;
+
+	& > svg {
+		flex: none;
+	}
+
+	& > strong {
+		flex: 0 1 auto;
+		overflow: hidden;
+		font-weight: 600;
+		text-overflow: ellipsis;
+	}
+}
+
+/* the folder gives way before the name does, from its start: its end says more */
+.folder {
+	overflow: hidden;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	/* the name is cut only once there is nothing left of the folder */
+	flex-shrink: 1000;
+	direction: rtl;
+	text-overflow: ellipsis;
+}
+
+.marks {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-8);
+	align-items: center;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	white-space: nowrap;
+}
+
+/* what the viewer brings: at the end, beside what every file has */
+.tools {
+	display: flex;
+	flex: 1 1 auto;
+	gap: var(--ui-space-4);
+	align-items: center;
+	justify-content: flex-end;
+	/* the name gives way before they do: nothing is drawn over it */
+	min-inline-size: min-content;
+	min-block-size: var(--app-size-viewer-bar);
+}
+
+.end {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-2);
+	align-items: center;
+	margin-inline-start: auto;
+	min-block-size: var(--app-size-viewer-bar);
+}
+
+/* with less room, how it is looked at is said by its icons alone */
+@container (inline-size < 60rem) {
+	.end fieldset label > span {
+		font-size: 0;
+	}
+}
+
+/* a row of tools takes more room than a search does */
+@container (inline-size < 72rem) {
+	.tools:has([role='toolbar']) ~ .end fieldset label > span {
+		font-size: 0;
+	}
+}
+
+/* and then the tools go to a line of their own */
+@container (inline-size < 46rem) {
+	.bar {
+		flex-wrap: wrap;
+	}
+
+	.name {
+		flex: 1 1 0;
+	}
+
+	.tools {
+		flex: 1 0 100%;
+		order: 1;
+		min-inline-size: 0;
+		justify-content: flex-start;
+		margin-inline: calc(var(--ui-space-12) * -1)
+			calc(var(--ui-space-6) * -1);
+		padding-inline: var(--ui-space-8) var(--ui-space-6);
+		overflow: auto hidden;
+		border-block-start: 1px solid var(--app-edge);
+		scrollbar-width: none;
+
+		&:empty {
+			display: none;
+		}
+	}
+}
+
+/* in a pane as narrow as a bar, what is at the end takes less, and nothing goes out */
+@container (inline-size < 20rem) {
+	.end fieldset label > span {
+		padding-inline: var(--ui-space-8);
+	}
+
+	.end {
+		flex: 0 1 auto;
+		flex-wrap: wrap;
+	}
+}

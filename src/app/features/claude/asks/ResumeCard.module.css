@@ -1,0 +1,89 @@
+.search {
+	flex: none;
+	padding: 0 var(--ui-space-12) var(--ui-space-8);
+}
+
+/* the list moves, and what is searched and done stays in sight */
+.rows {
+	flex: 0 1 auto;
+	min-block-size: 4rem;
+	max-block-size: 24rem;
+	padding-inline: var(--ui-space-12);
+	overflow: auto;
+}
+
+.row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 2px var(--ui-space-12);
+	align-items: center;
+	padding: var(--ui-space-8) var(--ui-space-10);
+	border-radius: var(--ui-radius-control);
+	cursor: default;
+
+	& > b {
+		overflow: hidden;
+		font-weight: 500;
+		font-size: var(--ui-font-size-14);
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+
+	& > small {
+		display: flex;
+		flex-wrap: wrap;
+		grid-column: 1;
+		gap: 0 var(--ui-space-12);
+		color: var(--ui-color-muted-foreground);
+		font-size: var(--ui-font-size-12);
+		overflow-wrap: anywhere;
+	}
+
+	& > svg {
+		grid-row: 1 / span 2;
+		grid-column: 2;
+		color: var(--ui-color-link);
+		opacity: 0;
+	}
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+
+	&[aria-selected='true'] {
+		background: color-mix(
+			in srgb,
+			var(--ui-color-control-checked) 18%,
+			transparent
+		);
+
+		& > svg {
+			opacity: 1;
+		}
+	}
+}
+
+.more {
+	display: flex;
+	gap: var(--ui-space-6);
+	align-items: center;
+	inline-size: 100%;
+	padding: var(--ui-space-6) var(--ui-space-10);
+	color: var(--ui-color-link);
+	font: inherit;
+	font-size: var(--ui-font-size-12);
+	background: none;
+	border: 0;
+	border-radius: var(--ui-radius-control);
+	cursor: default;
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+}
+
+.none {
+	margin: 0;
+	padding: var(--ui-space-12) var(--ui-space-10);
+	color: var(--ui-color-muted-foreground);
+}

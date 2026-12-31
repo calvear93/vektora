@@ -1,0 +1,35 @@
+.offer {
+	position: absolute;
+	inset-block-start: var(--ui-space-12);
+	inset-inline-start: calc(var(--app-size-rail) + var(--ui-space-12));
+	z-index: 6;
+	display: grid;
+	gap: var(--ui-space-8);
+	padding: var(--ui-space-16);
+	font-size: var(--ui-font-size-13);
+	background: var(--ui-color-popover);
+	border: 1px solid var(--app-edge);
+	border-radius: var(--app-radius-block);
+	box-shadow: var(--ui-shadow-lg);
+	inline-size: 21rem;
+	animation: offer-in var(--ui-duration-slow) var(--ui-easing-default);
+
+	& p {
+		margin: 0;
+		color: var(--ui-color-foreground-soft);
+	}
+}
+
+.actions {
+	display: flex;
+	gap: var(--ui-space-8);
+	justify-content: flex-end;
+	margin-block-start: var(--ui-space-4);
+}
+
+@keyframes offer-in {
+	from {
+		transform: translateX(-0.5rem);
+		opacity: 0;
+	}
+}

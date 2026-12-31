@@ -1,0 +1,6 @@
+.lighthouse
+.reports
+build
+dist
+package-lock.json
+pnpm-lock.yaml

@@ -1,0 +1,86 @@
+/* EditableGrid imports `.option` too: the suggestions of its cells are drawn as these. */
+@layer ui.components {
+	@keyframes spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	.root {
+		display: block;
+	}
+
+	.field {
+		position: relative;
+		display: block;
+	}
+
+	.input {
+		padding-inline-end: var(--ui-space-40);
+
+		/* room for the cross beside the magnifier, as a select leaves beside its arrow */
+		.field > &[data-clearable] {
+			/* the room of the indicator and of the cross (26px, see .clear) with its gap */
+			padding-inline-end: calc(
+				var(--ui-space-40) + var(--ui-space-24) + var(--ui-space-4)
+			);
+		}
+	}
+
+	.indicator {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-end: var(--ui-space-12);
+		display: inline-flex;
+		align-items: center;
+		color: var(--ui-color-foreground-soft);
+		pointer-events: none;
+
+		&[data-searching] {
+			animation: spin 0.9s linear infinite;
+
+			:root[data-motion='reduce'] & {
+				animation-duration: 3s;
+			}
+		}
+	}
+
+	.note:empty {
+		margin: 0;
+	}
+
+	.list {
+		min-inline-size: 14rem;
+		container-type: inline-size;
+	}
+
+	.option {
+		padding: var(--ui-space-8) var(--ui-space-10);
+		color: var(--ui-color-foreground);
+		font-size: var(--ui-font-size-14);
+		line-height: 1.4;
+		border-radius: var(--ui-radius-base);
+		cursor: pointer;
+
+		/* the marked result: the focus stays in the box, so this is its ring when the arrows
+		   are on it, and a tint alone when the pointer is */
+		&[aria-selected='true'] {
+			color: var(--ui-color-secondary-foreground);
+			background-color: var(--ui-color-secondary);
+			outline: var(--ui-ring-width) solid var(--ui-color-ring);
+			outline-offset: -2px;
+
+			/* under the pointer, the tint alone; forced colors do not paint it, so there it stays */
+			@media not (forced-colors: active) {
+				[data-pointed] & {
+					outline: none;
+				}
+			}
+
+			@media (forced-colors: active) {
+				outline: 2px solid Highlight;
+				outline-offset: -2px;
+			}
+		}
+	}
+}

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<meta charset="utf-8" />
+<title>Autocompletado en la terminal: opciones</title>
+<style>
+	:root {
+		--page: #e6e9ee; --card: #fbfcfe; --float: #fff; --ink: #1c1f26; --soft: #565b66; --line: #d5d8df;
+		--accent: #2e62c9; --tint: 14%; --ghost: #9097a5; --prompt: #4f6fae; --warn: #8a5a00; --warn-bg: #fdf0cf;
+		color-scheme: light; font: 14px/1.45 Inter, 'Segoe UI', sans-serif; color: var(--ink); background: var(--page);
+	}
+	:root[data-theme='dark'] {
+		--page: #0b0d11; --card: #12151b; --float: #1b1f27; --ink: #edeef1; --soft: #b3b8c2; --line: #2b2f38;
+		--accent: #6f9bff; --tint: 22%; --ghost: #6d7481; --prompt: #8fb0f5; --warn: #f3c969; --warn-bg: #2f2717;
+		color-scheme: dark;
+	}
+	* { box-sizing: border-box; }
+	body { max-inline-size: 1240px; margin: 0 auto; padding: 28px 28px 72px; }
+	h1 { margin: 0; font-size: 24px; } h2 { margin: 44px 0 4px; font-size: 19px; } h3 { margin: 0; font-size: 15px; }
+	p { margin: 4px 0 0; color: var(--soft); max-inline-size: 78ch; }
+	header { display: flex; gap: 16px; align-items: start; justify-content: space-between; }
+	button { font: inherit; color: inherit; }
+	kbd { display: inline-block; padding: 0 6px; font: 600 12px/20px Inter, 'Segoe UI', sans-serif; background: var(--float); border: 1px solid var(--line); border-radius: 5px; }
+	.plain { padding: 6px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; white-space: nowrap; }
+	.plain:hover { border-color: var(--accent); }
+	:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+	.samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-block: 14px 18px; }
+	.samples code { font-size: 13px; }
+
+	/* the four terminals */
+	.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 22px; }
+	@media (width < 960px) { .grid { grid-template-columns: 1fr; } }
+	.option > p { min-block-size: 42px; margin-block-end: 10px; }
+	.term { position: relative; overflow: hidden; block-size: 340px; padding: 12px 14px; font: 14px/22px 'Cascadia Code', Consolas, monospace; background: var(--card); border: 1px solid var(--line); border-radius: 10px; cursor: text; }
+	.term:focus { border-color: var(--accent); outline: none; }
+	.out { color: var(--soft); white-space: pre; }
+	.row { white-space: pre; } .row b { font-weight: 400; color: var(--prompt); }
+	.caret { display: inline-block; inline-size: 8px; block-size: 17px; margin-inline-end: -8px; vertical-align: -3px; border: 1px solid var(--accent); }
+	.term:focus .caret { background: color-mix(in srgb, var(--accent) 60%, transparent); }
+	.ghost { color: var(--ghost); }
+	.menu { position: absolute; z-index: 2; display: flex; align-items: start; font: 13px/1.4 Inter, 'Segoe UI', sans-serif; }
+	.list, .detail { background: var(--float); border: 1px solid var(--line); border-radius: 10px; }
+	.list { inline-size: 330px; padding: 4px; }
+	.item { display: flex; gap: 8px; align-items: center; block-size: 28px; padding-inline: 8px; border-radius: 6px; cursor: pointer; }
+	.item .name { flex: none; max-inline-size: 62%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .item .name u { text-decoration: none; font-weight: 700; color: var(--accent); }
+	.item small { flex: 1; overflow: hidden; color: var(--soft); text-overflow: ellipsis; text-align: end; white-space: nowrap; }
+	.item:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+	.item.on { background: color-mix(in srgb, var(--accent) var(--tint), transparent); }
+	.item.on.in { box-shadow: inset 0 0 0 1.5px var(--accent); }
+	.kind { display: grid; flex: none; place-items: center; inline-size: 18px; block-size: 18px; font-size: 10px; font-weight: 700; color: #fff; background: var(--k, #5f6168); border-radius: 5px; }
+	.foot { display: flex; gap: 12px; padding: 5px 8px 3px; margin-block-start: 3px; font-size: 12px; color: var(--soft); border-block-start: 1px solid var(--line); }
+	.foot kbd { padding: 0 4px; font-size: 11px; line-height: 16px; }
+	.detail { inline-size: 210px; margin-inline-start: 6px; padding: 10px 12px; } .detail p { font-size: 13px; } .detail code { display: block; margin-block-start: 8px; padding: 5px 8px; font-size: 12px; background: var(--card); border-radius: 6px; overflow-wrap: anywhere; }
+	.strip { position: absolute; inset: auto 0 0; padding: 7px 10px; font: 13px/1.4 Inter, 'Segoe UI', sans-serif; background: var(--float); border-block-start: 1px solid var(--line); }
+	.strip .chips { display: flex; gap: 6px; overflow: hidden; } .strip .item { flex: none; block-size: 26px; border: 1px solid var(--line); } .strip .item .name { max-inline-size: 190px; }
+	.strip p { font-size: 12px; }
+
+	/* the page of the settings */
+	.settings { padding: 22px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+	.set { display: flex; gap: 24px; align-items: center; justify-content: space-between; padding-block: 13px; border-block-end: 1px solid var(--line); }
+	.set p { font-size: 13px; }
+	.switch { position: relative; flex: none; inline-size: 38px; block-size: 22px; padding: 0; background: color-mix(in srgb, var(--ink) 22%, transparent); border: 0; border-radius: 99px; cursor: pointer; }
+	.switch::after { position: absolute; inset: 3px auto auto 3px; inline-size: 16px; block-size: 16px; content: ''; background: #fff; border-radius: 99px; transition: translate .15s; }
+	.switch[aria-checked='true'] { background: #2e62c9; } .switch[aria-checked='true']::after { translate: 16px 0; }
+	.seg { display: flex; flex: none; padding: 3px; background: var(--page); border-radius: 9px; } .seg button { padding: 5px 12px; background: none; border: 0; border-radius: 7px; cursor: pointer; } .seg [aria-pressed='true'] { font-weight: 600; background: var(--float); box-shadow: 0 0 0 1px var(--line); }
+	.key { flex: none; min-inline-size: 132px; padding: 7px 12px; font-weight: 600; background: var(--float); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+	.warn { padding: 6px 10px; margin-block-start: 7px; font-size: 13px; color: var(--warn); background: var(--warn-bg); border-radius: 7px; }
+	.tools { display: flex; gap: 10px; align-items: center; margin-block: 20px 12px; } .tools h3 { flex: 1; } .tools input { inline-size: 230px; padding: 7px 11px; font: inherit; color: inherit; background: var(--float); border: 1px solid var(--line); border-radius: 8px; }
+	.modules { display: grid; grid-template-columns: repeat(auto-fill, minmax(335px, 1fr)); gap: 10px; }
+	.module { display: grid; grid-template-columns: 34px 1fr auto; gap: 2px 12px; align-items: start; padding: 13px 14px; background: var(--float); border: 1px solid var(--line); border-radius: 11px; }
+	.module .kind { grid-row: span 2; inline-size: 34px; block-size: 34px; font-size: 13px; border-radius: 9px; }
+	.module p { grid-column: 2 / -1; font-size: 13px; } .module small { display: block; margin-block-start: 7px; color: var(--soft); } .module small.care { color: var(--warn); }
+	.off { opacity: .5; pointer-events: none; }
+	ul.rules { padding-inline-start: 20px; margin-block: 8px 0; } ul.rules li { margin-block: 5px; }
+</style>
+
+<header>
+	<div>
+		<h1>Autocompletado en la terminal</h1>
+		<p>Haz clic en una terminal y escribe, o elige un ejemplo. Las cuatro ofrecen lo mismo: solo cambia cómo lo muestran.</p>
+	</div>
+	<button class="plain" id="theme">Ver en oscuro</button>
+</header>
+<div class="samples" id="samples"><span>Ejemplos:</span></div>
+<main class="grid" id="options"></main>
+
+<h2>Las teclas, en todas las opciones</h2>
+<ul class="rules">
+	<li><kbd>Enter</kbd> siempre ejecuta lo que está escrito. Nunca acepta una sugerencia.</li>
+	<li><kbd>Tab</kbd> o <kbd>→</kbd> acepta. Sin sugerencias a la vista, <kbd>Tab</kbd> sigue siendo el de la consola.</li>
+	<li><kbd>↓</kbd> entra a la lista. Mientras no entres, <kbd>↑</kbd> sigue siendo el historial.</li>
+	<li><kbd>Esc</kbd> la cierra hasta la línea siguiente. <kbd>Ctrl</kbd> <kbd>Espacio</kbd> la abre cuando quieras.</li>
+</ul>
+
+<h2>Configuración › Terminal › Autocompletado</h2>
+<p>Viene apagado. Los programas marcados como instalados son un ejemplo: la app buscaría los de tu equipo.</p>
+<section class="settings" id="settings" style="margin-top:14px"></section>
+
+<script>
+	/* ---------- what is offered, made up for the page ---------- */
+	const K = { git: ['G', '#c2410c'], branch: ['R', '#b9560a'], script: ['▶', '#1e8449'], file: ['F', '#5f6168'], folder: ['▤', '#2e62c9'], option: ['–', '#7a56c8'], program: ['›', '#374151'], recent: ['↺', '#0e7490'], module: ['M', '#1d6fa5'] };
+	const T = (name, hint, kind, more = '') => ({ name, hint, kind, more });
+	const PROGRAMS = [T('git', 'Control de versiones', 'program'), T('pnpm', 'Paquetes de Node', 'program'), T('npm', 'Paquetes de Node', 'program'), T('python', 'Python 3.12', 'program'), T('pip', 'Paquetes de Python', 'program'), T('cd', 'Ir a una carpeta', 'program'), T('pnpm run dev', 'Usado aquí hace 5 min', 'recent'), T('git pull', 'Usado aquí ayer', 'recent')];
+	const FOLDERS = [T('src/', 'Carpeta', 'folder', '42 archivos'), T('docs/', 'Carpeta', 'folder', '6 archivos'), T('scripts/', 'Carpeta', 'folder', '9 archivos'), T('tests/', 'Carpeta', 'folder', '18 archivos')];
+	const BRANCHES = [T('main', 'Principal, hace 2 h', 'branch', 'feat(api): lista las sesiones'), T('feature/usuarios', 'Local, hace 1 día', 'branch', 'feat(users): lee un usuario'), T('fix/sesiones', 'Local, hace 3 días', 'branch', 'fix(sessions): cierra la que venció'), T('origin/release-1.4', 'Remota, hace 6 días', 'branch', 'chore: versión 1.4')];
+	const SCRIPTS = [T('dev', 'vite --port 1420', 'script', 'Script de package.json'), T('build', 'tsc && vite build', 'script', 'Script de package.json'), T('test', 'vitest run', 'script', 'Script de package.json'), T('test:watch', 'vitest', 'script', 'Script de package.json'), T('lint', 'eslint src', 'script', 'Script de package.json')];
+	const TREE = {
+		git: { '': [T('switch', 'Cambiar de rama', 'git', 'Pasa a otra rama. Con -c, la crea.'), T('status', 'Ver qué cambió', 'git', 'Archivos cambiados y preparados.'), T('stash', 'Guardar cambios aparte', 'git', 'Los deja a un lado para retomarlos después.'), T('add', 'Preparar archivos', 'git', 'Lo que irá en el próximo commit.'), T('commit', 'Guardar lo preparado', 'git', 'Crea un commit con su mensaje.'), T('pull', 'Traer y unir', 'git', 'Trae lo del remoto a esta rama.'), T('push', 'Enviar los commits', 'git', 'Sube esta rama al remoto.')],
+			switch: [...BRANCHES, T('-c', 'Crear una rama nueva', 'option', 'git switch -c nombre')], add: [T('src/api/routes.ts', 'Modificado', 'file', '+4 −2'), T('src/api/users.ts', 'Nuevo', 'file', '+10'), T('--patch', 'Elegir por partes', 'option')], commit: [T('-m', 'Mensaje', 'option'), T('--amend', 'Rehacer el último', 'option', 'Cambia el último commit. Evítalo si ya lo enviaste.')] },
+		pnpm: { '': [T('run', 'Ejecutar un script', 'program'), T('install', 'Instalar lo del proyecto', 'program'), T('add', 'Agregar un paquete', 'program'), T('update', 'Actualizar paquetes', 'program'), T('remove', 'Quitar un paquete', 'program')], run: SCRIPTS, remove: [T('jotai', '2.12.1', 'module', 'Dependencia instalada'), T('react', '19.0.0', 'module', 'Dependencia instalada')] },
+		pip: { '': [T('install', 'Instalar paquetes', 'program'), T('list', 'Ver los instalados', 'program'), T('freeze', 'Listar con versión fija', 'program'), T('uninstall', 'Quitar un paquete', 'program')], install: [T('-r', 'Desde un archivo', 'option', 'pip install -r requirements.txt'), T('-e', 'En modo editable', 'option'), T('--upgrade', 'A la última versión', 'option')], '-r': [T('requirements.txt', '14 paquetes', 'file'), T('requirements-dev.txt', '6 paquetes', 'file')] },
+		python: { '': [T('main.py', 'Archivo', 'file'), T('manage.py', 'Archivo', 'file'), T('-m', 'Ejecutar un módulo', 'option'), T('-V', 'Ver la versión', 'option')], '-m': [T('venv', 'Crear un entorno virtual', 'module'), T('pytest', 'Correr las pruebas', 'module'), T('http.server', 'Servir esta carpeta', 'module')] },
+		cd: { '': FOLDERS },
+	};
+	TREE.npm = TREE.pnpm;
+	const offersOf = (text) => {
+		const words = text.split(' '), word = words.at(-1), before = words.slice(0, -1).filter(Boolean);
+		if (!text) return { word, offers: [] };
+		let from = PROGRAMS;
+		if (before.length) { const tool = TREE[before[0]]; from = !tool ? FOLDERS : tool[before.at(-1)] ?? (before.length === 1 ? tool[''] : []); }
+		const low = word.toLowerCase();
+		const starts = from.filter(({ name }) => name.toLowerCase().startsWith(low) && name !== word), has = from.filter(({ name }) => low && !name.toLowerCase().startsWith(low) && name.toLowerCase().includes(low));
+		return { word, offers: [...starts, ...has].slice(0, 6) };
+	};
+	const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+	const badge = ([text, color]) => `<span class="kind" style="--k:${color}">${text}</span>`;
+
+	/* ---------- a terminal of each option ---------- */
+	const OPTIONS = [
+		['a', 'A. Lista junto al cursor', 'Recomendada. Se entiende sin aprender nada, y al bajar un detalle dice qué hace cada cosa.'],
+		['b', 'B. Solo texto gris', 'La más discreta: continúa la línea con lo más probable. La lista se abre con Ctrl + Espacio.'],
+		['c', 'C. Texto gris y lista', 'Las dos juntas. La más rápida cuando te acostumbras, y la que más se mueve en pantalla.'],
+		['d', 'D. Franja al pie', 'Nunca tapa lo que lees, pero obliga a mirar lejos del cursor y caben menos opciones.'],
+	];
+	const FIRST = 'git sw', terms = [];
+	const makeTerm = (id, title, says) => {
+		const box = document.createElement('section'); box.className = 'option';
+		box.innerHTML = `<h3>${title}</h3><p>${says}</p><div class="term" tabindex="0" role="textbox" aria-label="Terminal de ejemplo, opción ${id.toUpperCase()}"></div>`;
+		const node = box.querySelector('.term'); const lines = ['<div class="out">PowerShell 7.5</div>'];
+		const s = { text: FIRST, at: 0, isIn: false, isClosed: false, isAsked: false };
+		const list = () => (s.isClosed ? { word: '', offers: [] } : offersOf(s.text));
+		const isListShown = () => list().offers.length > 0 && (id !== 'b' || s.isAsked);
+		const ghost = () => { const { offers, word } = list(); const one = offers[s.isIn ? s.at : 0]; return id === 'a' || id === 'd' || !one || !one.name.startsWith(word) ? '' : one.name.slice(word.length); };
+		const row = (offer, k, word) => {
+			const cut = word ? offer.name.toLowerCase().indexOf(word.toLowerCase()) : -1;
+			const name = cut < 0 ? esc(offer.name) : `${esc(offer.name.slice(0, cut))}<u>${esc(offer.name.slice(cut, cut + word.length))}</u>${esc(offer.name.slice(cut + word.length))}`;
+			return `<div class="item ${k === s.at ? 'on' : ''} ${s.isIn ? 'in' : ''}" data-k="${k}">${badge(K[offer.kind])}<span class="name">${name}</span>${id === 'd' ? '' : `<small>${esc(offer.hint)}</small>`}</div>`;
+		};
+		const draw = () => {
+			const { offers, word } = list(), typed = esc(s.text);
+			node.innerHTML = `${lines.slice(id === 'd' ? -5 : -4).join('')}<div class="row"><b>~/proyectos/api ❯</b> <span>${typed}</span><i class="caret"></i><span class="ghost">${esc(ghost())}</span></div>`;
+			if (!isListShown()) return;
+			const caret = node.querySelector('.caret'), one = offers[s.at];
+			if (id === 'd') {
+				node.insertAdjacentHTML('beforeend', `<div class="strip"><div class="chips">${offers.map((o, k) => row(o, k, word)).join('')}</div><p>${esc(one.hint)}${one.more ? `. ${esc(one.more)}` : ''}</p></div>`);
+				return;
+			}
+			const left = Math.max(8, Math.min(caret.offsetLeft - word.length * 8.2 - 12, node.clientWidth - (s.isIn ? 556 : 340)));
+			node.insertAdjacentHTML('beforeend', `<div class="menu" style="left:${left}px;top:${caret.offsetTop + 24}px"><div class="list">${offers.map((o, k) => row(o, k, word)).join('')}<div class="foot"><span><kbd>Tab</kbd> aceptar</span><span><kbd>↓</kbd> elegir</span><span><kbd>Esc</kbd> cerrar</span></div></div>${s.isIn ? `<div class="detail"><b>${esc(one.name)}</b><p>${esc(one.hint)}</p>${one.more ? `<code>${esc(one.more)}</code>` : ''}</div>` : ''}</div>`);
+		};
+		const write = (text) => { Object.assign(s, { text, at: 0, isIn: false, isClosed: false, isAsked: false }); draw(); };
+		const accept = (k = s.at) => { const { offers, word } = list(), one = offers[k]; if (!one) return false; write(s.text.slice(0, s.text.length - word.length) + one.name + (one.name.endsWith('/') ? '' : ' ')); return true; };
+		node.addEventListener('keydown', (event) => {
+			const { key, ctrlKey, altKey, metaKey } = event, { offers } = list(), shown = isListShown();
+			if (ctrlKey && key === ' ') { s.isClosed = false; s.isAsked = true; }
+			else if (ctrlKey || altKey || metaKey) return;
+			else if ((key === 'Tab' && !event.shiftKey) || key === 'ArrowRight') { if (!(shown || ghost()) || !accept()) return; event.preventDefault(); return; }
+			else if (key === 'ArrowDown' && shown) { s.at = s.isIn ? (s.at + 1) % offers.length : 0; s.isIn = true; }
+			else if (key === 'ArrowUp' && shown && s.isIn) { if (s.at === 0) s.isIn = false; else s.at--; }
+			else if (key === 'Escape') s.isClosed = true;
+			else if (key === 'Enter') { lines.push(`<div class="row"><b>~/proyectos/api ❯</b> ${esc(s.text)}</div>`, s.text ? '<div class="out">(se ejecuta tal como está escrito)</div>' : ''); write(''); event.preventDefault(); return; }
+			else if (key === 'Backspace') { event.preventDefault(); write(s.text.slice(0, -1)); return; }
+			else if (key.length === 1) { event.preventDefault(); write(s.text + key); return; }
+			else return;
+			event.preventDefault(); draw();
+		});
+		node.addEventListener('mousedown', (event) => { const item = event.target.closest('[data-k]'); if (item) { event.preventDefault(); accept(+item.dataset.k); node.focus(); } });
+		document.querySelector('#options').append(box); draw();
+		return { write };
+	};
+	for (const option of OPTIONS) terms.push(makeTerm(...option));
+	for (const text of ['git sw', 'git switch f', 'pnpm run ', 'pip install -r ', 'cd ', 'p']) {
+		const button = document.createElement('button'); button.className = 'plain'; button.innerHTML = `<code>${text}</code>`;
+		button.onclick = () => terms.forEach((term) => term.write(text)); document.querySelector('#samples').append(button);
+	}
+
+	/* ---------- the settings ---------- */
+	const MODULES = [
+		['Básico', '›_', '#374151', 'Carpetas, archivos, programas, variables de entorno y lo que ya usaste en esa carpeta.', 'Siempre disponible', 1],
+		['Git', 'G', '#c2410c', 'Subcomandos, ramas, etiquetas, remotos, commits, archivos cambiados y stashes.', 'Instalado', 1],
+		['npm, pnpm, yarn, bun, npx', 'JS', '#1e8449', 'Scripts del package.json, dependencias y paquetes del workspace.', 'Instalados: npm, pnpm, bun', 1],
+		['Node y Deno', 'N', '#3f7d3a', 'Archivos que se pueden ejecutar, opciones y tareas de deno.json.', 'Instalado: Node', 1],
+		['Python, pip, uv, poetry', 'Py', '#1d6fa5', 'Archivos .py, módulos, requirements, paquetes y entornos virtuales.', 'Instalados: Python, pip', 1],
+		['Rust y .NET', 'Rs', '#8c4a2f', 'Paquetes y features de cargo; proyectos y soluciones de dotnet.', 'Instalado: cargo', 1],
+		['Claude Code', 'C', '#b4552d', 'Opciones, modelos, --resume y subcomandos.', 'Instalado', 1],
+		['Tareas', '✓', '#5f6168', 'Objetivos de make y just, y servicios del archivo de docker compose.', 'No instalado: make, just', 0],
+		['SSH', '⇄', '#0e7490', 'Equipos de tu ~/.ssh/config. Nunca lee llaves.', 'Instalado', 1],
+		['Docker, kubectl y helm', 'D', '#1d63ed', 'Contenedores, imágenes, contextos, namespaces y pods.', 'Consulta al servicio cada vez que sugiere', 0, 1],
+		['Azure y GitHub', 'Az', '#0f6cbd', 'Comandos de az y gh; suscripciones, pull requests e issues.', 'Usa la red con tu sesión de az y gh', 0, 1],
+		['Equipo', '⚙', '#475569', 'winget, scoop, versiones de fnm y nvm, y distribuciones de WSL.', 'Instalados: winget, fnm', 0],
+		['Propios', '+', '#7a56c8', 'Un archivo JSON tuyo por programa, para tus scripts.', 'Ninguno todavía', 0],
+	].map(([name, icon, color, says, state, isOn, care]) => ({ name, icon, color, says, state, isOn: Boolean(isOn), care }));
+	const conf = { isOn: true, when: 'type', open: 'Ctrl + Espacio', accept: 'both', folder: true, find: '', isTaking: false };
+	const WARNS = { 'Ctrl + Espacio': 'PowerShell usa Ctrl + Espacio para su propio menú. Con el autocompletado encendido, abre el de Vektora.', 'Ctrl + R': 'Ctrl + R ya abre las carpetas recientes. Elige otra o cámbiala en Teclado.', 'Ctrl + P': 'Ctrl + P ya busca archivos. Elige otra o cámbiala en Teclado.' };
+	const sw = (id, isOn, label) => `<button class="switch" role="switch" aria-checked="${isOn}" aria-label="${label}" data-sw="${id}"></button>`;
+	const seg = (id, now, all) => `<div class="seg">${all.map(([value, text]) => `<button aria-pressed="${value === now}" data-seg="${id}" data-value="${value}">${text}</button>`).join('')}</div>`;
+	const cards = () => MODULES.map((m, k) => [m, k]).filter(([m]) => `${m.name} ${m.says}`.toLowerCase().includes(conf.find.toLowerCase())).map(([m, k]) => `<article class="module">${badge([m.icon, m.color])}<h3>${m.name}</h3>${sw(`m${k}`, m.isOn, m.name)}<p>${m.says}<small class="${m.care ? 'care' : ''}">${m.state}</small></p></article>`).join('') || '<p>Ningún módulo coincide.</p>';
+	const root = document.querySelector('#settings');
+	const drawSettings = () => {
+		root.innerHTML = `
+		<div class="set"><div><h3>Sugerir mientras escribo en la terminal</h3><p>En PowerShell, Símbolo del sistema y Git Bash. Todavía no en WSL ni por SSH.</p></div>${sw('isOn', conf.isOn, 'Autocompletado')}</div>
+		<div class="${conf.isOn ? '' : 'off'}">
+			<div class="set"><div><h3>Cuándo aparece</h3><p>Con la tecla se puede abrir siempre.</p></div>${seg('when', conf.when, [['type', 'Al escribir'], ['key', 'Solo con la tecla']])}</div>
+			<div class="set"><div><h3>Tecla para abrir</h3>${WARNS[conf.open] ? `<div class="warn">${WARNS[conf.open]}</div>` : '<p>Haz clic y presiona la combinación que quieras.</p>'}</div><button class="key" id="key">${conf.isTaking ? 'Presiona las teclas…' : conf.open}</button></div>
+			<div class="set"><div><h3>Tecla para aceptar</h3><p>Enter no se ofrece: siempre ejecuta lo escrito.</p></div>${seg('accept', conf.accept, [['tab', 'Tab'], ['right', '→'], ['both', 'Las dos']])}</div>
+			<div class="set"><div><h3>Recordar los comandos de cada carpeta</h3><p>Se guardan solo en este equipo, y se omiten los que parezcan llevar una clave.</p></div><button class="plain" style="margin-inline-start:auto">Borrar lo guardado</button>${sw('folder', conf.folder, 'Recordar comandos')}</div>
+			<div class="tools"><h3>Qué se completa <span style="font-weight:400;color:var(--soft)">${MODULES.filter((m) => m.isOn).length} de ${MODULES.length}</span></h3><input id="find" type="search" placeholder="Buscar un programa" aria-label="Buscar un programa" value="${conf.find}" /><button class="plain" id="found">Activar los instalados</button></div>
+			<div class="modules">${cards()}</div>
+		</div>`;
+	};
+	root.addEventListener('click', ({ target }) => {
+		const { seg: id, sw: name, value } = target.closest('button')?.dataset ?? {};
+		if (id) conf[id] = value;
+		else if (name?.startsWith('m')) { const m = MODULES[+name.slice(1)]; m.isOn = !m.isOn; }
+		else if (name) conf[name] = !conf[name];
+		else if (target.id === 'found') MODULES.forEach((m) => { if (!m.care && m.state.startsWith('Instalado')) m.isOn = true; });
+		else if (target.id === 'key') { conf.isTaking = true; drawSettings(); root.querySelector('#key').focus(); return; }
+		else return;
+		drawSettings();
+		(name && root.querySelector(`[data-sw="${name}"]`))?.focus();
+	});
+	root.addEventListener('keydown', (event) => {
+		if (!conf.isTaking || ['Control', 'Alt', 'Shift', 'Meta'].includes(event.key)) return;
+		event.preventDefault(); conf.isTaking = false;
+		if (event.key !== 'Escape') conf.open = [event.ctrlKey && 'Ctrl', event.altKey && 'Alt', event.shiftKey && 'Mayús', event.key === ' ' ? 'Espacio' : event.key.length === 1 ? event.key.toUpperCase() : event.key].filter(Boolean).join(' + ');
+		drawSettings(); root.querySelector('#key').focus();
+	});
+	root.addEventListener('input', ({ target }) => { if (target.id === 'find') { conf.find = target.value; root.querySelector('.modules').innerHTML = cards(); } });
+	drawSettings();
+	const themeButton = document.querySelector('#theme');
+	const setTheme = (theme) => { document.documentElement.dataset.theme = theme; themeButton.textContent = theme === 'dark' ? 'Ver en claro' : 'Ver en oscuro'; };
+	themeButton.onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+	if (location.hash === '#oscuro') setTheme('dark');
+</script>
+</html>

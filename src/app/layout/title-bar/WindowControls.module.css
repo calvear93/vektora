@@ -1,0 +1,76 @@
+.controls {
+	display: flex;
+	flex: none;
+	align-self: stretch;
+
+	&[data-variant='lights'] {
+		gap: var(--ui-space-8);
+		align-items: center;
+		padding-inline: var(--ui-space-12) var(--ui-space-4);
+	}
+}
+
+.control {
+	display: grid;
+	padding: 0;
+	color: var(--ui-color-foreground-soft);
+	background: transparent;
+	border: 0;
+	cursor: default;
+	transition: background-color var(--ui-duration-fast);
+	place-items: center;
+	inline-size: var(--app-size-window-button);
+
+	& svg {
+		inline-size: var(--ui-size-icon-sm);
+		block-size: var(--ui-size-icon-sm);
+	}
+
+	&:hover {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-hover);
+	}
+
+	&[data-control='close']:hover {
+		color: var(--ui-color-primary-foreground);
+		background: var(--ui-color-destructive-fill);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: calc(var(--ui-ring-width) * -1);
+	}
+
+	/* a Mac draws them as three dots that show their sign under the pointer */
+	[data-variant='lights'] & {
+		color: transparent;
+		border-radius: var(--ui-radius-full);
+		inline-size: 0.75rem;
+		block-size: 0.75rem;
+
+		& svg {
+			inline-size: 0.5rem;
+			block-size: 0.5rem;
+		}
+
+		&[data-control='close'],
+		&[data-control='close']:hover {
+			background: var(--ui-color-danger-base);
+		}
+
+		&[data-control='minimize'],
+		&[data-control='minimize']:hover {
+			background: var(--ui-color-warning-base);
+		}
+
+		&[data-control='maximize'],
+		&[data-control='maximize']:hover {
+			background: var(--ui-color-success-base);
+		}
+	}
+
+	[data-variant='lights']:hover &,
+	[data-variant='lights'] &:focus-visible {
+		color: var(--ui-color-neutral-900);
+	}
+}

@@ -1,0 +1,293 @@
+/*
+ * The rows of what completes, the same in a terminal, an editor and a field. The style that
+ * is chosen says the sizes; the list of an editor, which draws its own rows, reads them too.
+ */
+.look {
+	--app-suggest-drawing: 14px;
+	--app-suggest-fill: 15%;
+	--app-suggest-glyph: 22px;
+	--app-suggest-row: 32px;
+	--app-suggest-wide: 27rem;
+}
+
+.card {
+	--app-suggest-drawing: 18px;
+	--app-suggest-glyph: 32px;
+	--app-suggest-row: 48px;
+}
+
+.compact {
+	--app-suggest-fill: 0%;
+	--app-suggest-glyph: 18px;
+	--app-suggest-row: 26px;
+	--app-suggest-wide: 22rem;
+}
+
+.panel {
+	--app-suggest-wide: 21rem;
+}
+
+/* the list and its panel */
+.menu {
+	display: flex;
+	gap: var(--ui-space-6);
+	align-items: start;
+	pointer-events: none;
+
+	&[data-over] {
+		align-items: end;
+	}
+}
+
+.list,
+.detail {
+	color: var(--ui-color-popover-foreground);
+	font-family: var(--ui-font-body);
+	background: var(--ui-color-popover);
+	border: 1px solid var(--ui-color-border);
+	border-radius: var(--ui-radius-surface);
+	box-shadow: var(--ui-shadow-lg);
+	pointer-events: auto;
+}
+
+.list {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	overflow: hidden;
+	inline-size: min(var(--app-suggest-wide), 100cqi - var(--ui-space-16));
+	max-block-size: var(--room, none);
+}
+
+.crumb {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-6);
+	align-items: center;
+	padding: var(--ui-space-6) var(--ui-space-12);
+	overflow: hidden;
+	color: var(--ui-color-muted-foreground);
+	font-family: var(--ui-font-mono);
+	font-size: var(--ui-font-size-12);
+	white-space: nowrap;
+	border-block-end: 1px solid var(--ui-color-line-soft);
+}
+
+.items {
+	padding: var(--ui-space-4);
+	overflow-y: auto;
+	min-block-size: 0;
+	max-block-size: 17rem;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+}
+
+.group {
+	padding: var(--ui-space-6) var(--ui-space-8) var(--ui-space-2);
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	font-weight: 600;
+}
+
+.item {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	gap: 0 var(--ui-space-10);
+	align-items: center;
+	padding: 0 var(--ui-space-8);
+	color: var(--ui-color-foreground);
+	font: inherit;
+	font-size: var(--ui-font-size-13);
+	text-align: start;
+	background: none;
+	border: 0;
+	border-radius: var(--ui-radius-control);
+	cursor: pointer;
+	inline-size: 100%;
+	min-block-size: var(--app-suggest-row);
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+
+	&[aria-selected='true'] {
+		background: color-mix(
+			in srgb,
+			var(--ui-color-control-checked) 18%,
+			transparent
+		);
+	}
+
+	&[data-in] {
+		box-shadow: inset 0 0 0 1px var(--ui-color-control-checked);
+	}
+}
+
+.kind {
+	--tone: var(--ui-tone-settings);
+
+	display: inline-grid;
+	flex: none;
+	color: var(--tone);
+	background: color-mix(
+		in srgb,
+		var(--tone) var(--app-suggest-fill),
+		transparent
+	);
+	border-radius: 6px;
+	inline-size: var(--app-suggest-glyph);
+	block-size: var(--app-suggest-glyph);
+	place-items: center;
+
+	& > svg {
+		inline-size: var(--app-suggest-drawing);
+		block-size: var(--app-suggest-drawing);
+	}
+
+	&[data-tone='agent'] {
+		--tone: var(--ui-tone-agent);
+	}
+
+	&[data-tone='create'] {
+		--tone: var(--ui-tone-create);
+	}
+
+	&[data-tone='edit'] {
+		--tone: var(--ui-tone-edit);
+	}
+
+	&[data-tone='git'] {
+		--tone: var(--ui-tone-git);
+	}
+
+	&[data-tone='open'] {
+		--tone: var(--ui-tone-open);
+	}
+
+	&[data-tone='run'] {
+		--tone: var(--ui-tone-run);
+	}
+
+	&[data-tone='star'] {
+		--tone: var(--ui-tone-star);
+	}
+
+	&[data-tone='terminal'] {
+		--tone: var(--ui-tone-terminal);
+	}
+
+	/* a file has the colours of its own icon */
+	&[data-own] {
+		background: none;
+	}
+}
+
+.plain .kind {
+	color: var(--ui-color-muted-foreground);
+	background: none;
+}
+
+.name {
+	overflow: hidden;
+	font-family: var(--ui-font-mono);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+
+	& b {
+		color: var(--ui-color-link);
+		font-weight: 650;
+	}
+}
+
+.sign {
+	color: var(--ui-color-muted-foreground);
+}
+
+.origin {
+	overflow: hidden;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	max-inline-size: 13rem;
+}
+
+.compact .origin {
+	max-inline-size: 9rem;
+}
+
+.alone .origin {
+	display: none;
+}
+
+/* under its name, only where there are two lines */
+.about {
+	display: none;
+	grid-column: 2;
+	overflow: hidden;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.card {
+	& .kind {
+		grid-row: span 2;
+		border-radius: 8px;
+	}
+
+	& .about {
+		display: block;
+	}
+
+	& .item {
+		align-content: center;
+	}
+
+	& .items {
+		max-block-size: 21rem;
+	}
+}
+
+.keys {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	gap: var(--ui-space-2) var(--ui-space-12);
+	padding: var(--ui-space-4) var(--ui-space-12);
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	border-block-start: 1px solid var(--ui-color-line-soft);
+
+	& kbd {
+		padding-inline: var(--ui-space-4);
+		font: inherit;
+		border: 1px solid var(--ui-color-line);
+		border-radius: var(--ui-radius-control);
+	}
+}
+
+.detail {
+	padding: var(--ui-space-10) var(--ui-space-12);
+	overflow: auto;
+	font-size: var(--ui-font-size-13);
+	overflow-wrap: anywhere;
+	inline-size: 15rem;
+	max-block-size: var(--room, 17rem);
+
+	& > p {
+		margin: var(--ui-space-4) 0 0;
+		color: var(--ui-color-muted-foreground);
+	}
+
+	& > code {
+		display: block;
+		padding: var(--ui-space-4) var(--ui-space-8);
+		margin-block-start: var(--ui-space-8);
+		font-family: var(--ui-font-mono);
+		font-size: var(--ui-font-size-12);
+		background: var(--ui-color-hover);
+		border-radius: var(--ui-radius-control);
+	}
+}

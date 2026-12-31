@@ -1,0 +1,470 @@
+/* its measures: a finger needs what it is given, so with the touch density they are the ones
+   of the app, and the person's otherwise */
+.panel {
+	--files-row: var(--app-size-row);
+	--files-row-button: var(--app-size-row-button);
+	--files-icon: 1.125rem;
+	--files-text: 0.84375rem;
+	--files-step: 1.0625rem;
+	--files-start: var(--ui-space-8);
+
+	display: flex;
+	flex-direction: column;
+	min-block-size: 0;
+	block-size: 100%;
+
+	:root:not([data-density='touch']) & {
+		--files-button: 1.5rem;
+		--files-row: 1.8125rem;
+		--files-row-button: 1.25rem;
+
+		&[data-rows='normal'] {
+			--files-icon: 1rem;
+			--files-row: 1.5rem;
+			--files-step: 0.875rem;
+			--files-text: var(--ui-font-size-13);
+		}
+
+		&[data-rows='compact'] {
+			--files-button: 1.375rem;
+			--files-icon: 1rem;
+			--files-row: 1.375rem;
+			--files-row-button: 1.125rem;
+			--files-step: 0.875rem;
+			--files-text: var(--ui-font-size-13);
+		}
+	}
+
+	/* what is not in use stays out of the way, and in its place */
+	&[data-tools='hover']:not(:hover, :focus-within, [data-editing])
+		:is(.head button, .nav) {
+		opacity: var(--app-quiet);
+	}
+
+	&[data-tools='hover'] :is(.head button, .nav) {
+		transition: opacity var(--ui-duration-fast);
+	}
+
+	/* and leaves no hole before the path */
+	&[data-tools='hover'] .nav {
+		order: 1;
+		margin-inline: var(--ui-space-4) 0;
+	}
+}
+
+/* the buttons at the head and before the path, small and with no ground of their own */
+:root:not([data-density='touch'])
+	.panel
+	:is(.head, .nav)
+	button {
+	padding: 0;
+	border-radius: 0.3125rem;
+	inline-size: var(--files-button);
+	min-inline-size: 0;
+	block-size: var(--files-button);
+	min-block-size: 0;
+
+	&:not(:hover, [aria-pressed='true'], [data-tool-over]) {
+		background: none;
+	}
+
+	& svg {
+		inline-size: 0.875rem;
+		block-size: 0.875rem;
+	}
+}
+
+/* a button let go here goes into the menu */
+.head [data-tool-over] {
+	background: color-mix(
+		in srgb,
+		var(--ui-color-control-checked) 22%,
+		transparent
+	);
+	outline: 1px solid var(--ui-color-control-checked);
+}
+
+.head {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-4);
+	align-items: center;
+	padding: var(--ui-space-8) var(--ui-space-8) 0 var(--ui-space-12);
+}
+
+.title {
+	flex: 1;
+	min-inline-size: 0;
+	margin: 0;
+	overflow: hidden;
+	color: var(--ui-color-foreground);
+	font-weight: 600;
+	font-size: var(--ui-font-size-13);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+/* the way through the folders, before the path itself */
+.nav {
+	display: flex;
+	flex: none;
+	margin-inline-end: var(--ui-space-4);
+}
+
+/* where it is: each step goes up to it */
+.path {
+	display: flex;
+	flex: none;
+	align-items: center;
+	padding: 0 var(--ui-space-8) var(--ui-space-6) var(--ui-space-8);
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-12);
+}
+
+.steps {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	overflow: hidden;
+	min-inline-size: 0;
+	white-space: nowrap;
+}
+
+.step {
+	flex: none;
+	padding: var(--ui-space-2);
+	color: inherit;
+	font: inherit;
+	background: none;
+	border: 0;
+	border-radius: var(--ui-radius-4);
+	cursor: pointer;
+
+	&:hover {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-hover);
+	}
+
+	/* the nearest one: told whole, or as much as there is room for */
+	&:last-of-type {
+		flex: 0 1 auto;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: calc(var(--ui-ring-width) * -1);
+	}
+}
+
+.stepMark {
+	flex: none;
+	color: var(--ui-color-foreground-faint);
+}
+
+/* it does not follow the tab, and says so */
+.pinned {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-6);
+	align-items: center;
+	margin: 0 var(--ui-space-8) var(--ui-space-6);
+	padding-inline-start: var(--ui-space-8);
+	font-size: var(--ui-font-size-12);
+	background: color-mix(
+		in srgb,
+		var(--ui-color-control-checked) 12%,
+		transparent
+	);
+	border-radius: var(--ui-radius-base);
+
+	& > span {
+		flex: 1;
+		min-inline-size: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}
+
+.note {
+	margin: 0;
+	padding: var(--ui-space-8) var(--ui-space-12);
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-13);
+	overflow-wrap: anywhere;
+}
+
+.tree {
+	flex: 1;
+	min-block-size: 0;
+	padding-block-end: var(--ui-space-16);
+	overflow: hidden auto;
+
+	[data-selection='card'] & {
+		padding-inline: var(--ui-space-6);
+	}
+}
+
+.row {
+	position: relative;
+	display: flex;
+	gap: var(--ui-space-6);
+	align-items: center;
+	padding-inline: calc(
+			var(--files-start) + var(--depth) * var(--files-step)
+		)
+		var(--ui-space-8);
+	color: var(--ui-color-foreground);
+	font-size: var(--files-text);
+	cursor: default;
+	block-size: var(--files-row);
+	user-select: none;
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+
+	[data-selection='card'] & {
+		border-radius: var(--ui-radius-control);
+	}
+
+	&:is([aria-selected='true'], [data-chosen]) {
+		background: color-mix(
+			in srgb,
+			var(--ui-color-control-checked) 20%,
+			transparent
+		);
+
+		[data-selection='full'] & {
+			box-shadow: inset 2px 0 0 var(--ui-color-control-checked);
+		}
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: calc(var(--ui-ring-width) * -1);
+	}
+
+	&[data-kind='dir'] .name {
+		font-weight: 500;
+	}
+
+	&[data-hidden] {
+		opacity: 0.6;
+	}
+
+	/* what git says of it: its name and its letter take the tone */
+	&[data-mark='modified'] {
+		--mark: var(--ui-color-warning-text);
+	}
+
+	&[data-mark='added'],
+	&[data-mark='untracked'] {
+		--mark: var(--ui-color-success-text);
+	}
+
+	&[data-mark='renamed'] {
+		--mark: var(--ui-color-info-text);
+	}
+
+	&[data-mark='deleted'],
+	&[data-mark='conflict'] {
+		--mark: var(--ui-color-danger-text);
+	}
+
+	[data-tint] &[data-mark] .name {
+		color: var(--mark);
+	}
+
+	&[data-mark='deleted'] .name {
+		text-decoration: line-through;
+	}
+}
+
+/* what holds the name and the card of the file: it takes the room the name had */
+.row > .nameHover {
+	display: flex;
+	flex: 1;
+	min-inline-size: 0;
+}
+
+.name {
+	flex: 1;
+	min-inline-size: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+/* the icon is of the size of the row, whatever draws it */
+.row > .icon {
+	flex: none;
+	inline-size: var(--files-icon);
+	block-size: var(--files-icon);
+}
+
+svg.icon:not([data-file-icon]),
+.arrow,
+.row > svg:first-of-type:not(.icon) {
+	color: var(--ui-color-foreground-soft);
+}
+
+.arrow {
+	flex: none;
+	inline-size: var(--ui-size-icon-xs);
+	block-size: var(--ui-size-icon-xs);
+}
+
+/* the line of each level, under the arrow of the folder it is of */
+.guides,
+.branch {
+	--line: color-mix(in srgb, var(--ui-color-foreground) 18%, transparent);
+
+	position: absolute;
+	inset-block: 0;
+	pointer-events: none;
+}
+
+.guides {
+	inset-inline-start: calc(
+		var(--files-start) + var(--ui-size-icon-xs) / 2
+	);
+	background: repeating-linear-gradient(
+		to right,
+		var(--line) 0 1px,
+		transparent 1px var(--files-step)
+	);
+	inline-size: calc(var(--depth) * var(--files-step));
+
+	[data-guides='none'] & {
+		display: none;
+	}
+
+	[data-guides='hover'] & {
+		opacity: 0;
+		transition: opacity var(--ui-duration-fast);
+	}
+
+	[data-guides='hover']:is(:hover, :focus-within) & {
+		opacity: 1;
+	}
+}
+
+.branch {
+	inset-inline-start: calc(
+		var(--files-start) + var(--ui-size-icon-xs) / 2 + var(--level) *
+			var(--files-step)
+	);
+	border-inline-start: 1px solid var(--line);
+	inline-size: 0.5rem;
+
+	&[data-ends] {
+		inset-block-end: 50%;
+	}
+
+	&[data-last]::after {
+		position: absolute;
+		inset: 50% 0 auto;
+		border-block-start: 1px solid var(--line);
+		content: '';
+	}
+
+	/* ends at its half: the half of what is left is its end */
+	&[data-last][data-ends]::after {
+		inset-block-start: 100%;
+	}
+}
+
+/* the place a folder has its arrow in */
+.twist {
+	flex: none;
+	inline-size: var(--ui-size-icon-xs);
+}
+
+/* the arrow of a file others are nested in: pressed by itself, apart from its row */
+.nest {
+	display: grid;
+	flex: none;
+	place-items: center;
+	border-radius: var(--ui-radius-base);
+	cursor: pointer;
+	inline-size: var(--ui-size-icon-xs);
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+}
+
+/* an open file is told by its button, which only comes forward when it is pointed at */
+.close {
+	display: grid;
+	flex: none;
+	padding: 0;
+	color: var(--ui-color-muted-foreground);
+	background: none;
+	border: 0;
+	border-radius: var(--ui-radius-4);
+	cursor: pointer;
+	opacity: 0.55;
+	place-items: center;
+	inline-size: var(--files-row-button);
+	block-size: var(--files-row-button);
+
+	.row:hover &,
+	.row[aria-selected='true'] & {
+		opacity: 1;
+	}
+
+	&:hover {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-hover);
+	}
+}
+
+.mark {
+	display: grid;
+	flex: none;
+	place-items: center;
+	color: var(--mark);
+	font-weight: 650;
+	font-size: 0.78125rem;
+	inline-size: 1.1875rem;
+	block-size: 1.125rem;
+
+	&[data-as='badge'] {
+		font-size: 0.71875rem;
+		background: color-mix(in srgb, var(--mark) 20%, transparent);
+		border-radius: 0.3125rem;
+	}
+
+	&[data-as='icon'] svg {
+		stroke-width: 2.4;
+	}
+
+	&[data-as='dot']::before {
+		background: currentcolor;
+		border-radius: 50%;
+		inline-size: 0.5rem;
+		block-size: 0.5rem;
+		content: '';
+	}
+}
+
+/* the explorer in small, in the settings */
+.sample {
+	overflow: hidden;
+	margin: var(--ui-space-16);
+	padding-block: var(--ui-space-8);
+	background: var(--app-pane-ground);
+	border: 1px solid var(--ui-color-line);
+	border-radius: var(--ui-radius-surface);
+	pointer-events: none;
+	inline-size: min(100% - 2 * var(--ui-space-16), 22rem);
+	block-size: auto;
+
+	& .tree {
+		padding-block-end: 0;
+	}
+}

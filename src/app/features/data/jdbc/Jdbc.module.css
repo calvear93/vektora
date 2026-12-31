@@ -1,0 +1,95 @@
+.plain {
+	margin: 0;
+}
+
+.note {
+	margin: var(--ui-space-12) var(--ui-space-16) var(--ui-space-4);
+}
+
+.wide {
+	column-span: all;
+}
+
+.scroll {
+	overflow-x: auto;
+}
+
+.table {
+	font-size: var(--ui-font-size-13);
+	border-collapse: collapse;
+	inline-size: 100%;
+
+	& th,
+	& td {
+		padding: var(--ui-space-8);
+		text-align: start;
+		border-block-end: 1px solid var(--ui-color-line-soft);
+	}
+
+	& :is(th, td):first-child {
+		padding-inline-start: var(--ui-space-16);
+	}
+
+	& :is(th, td):last-child {
+		padding-inline-end: var(--ui-space-16);
+	}
+
+	& thead th {
+		color: var(--ui-color-muted-foreground);
+		font-weight: 500;
+		font-size: var(--ui-font-size-12);
+	}
+
+	& tbody th {
+		font-weight: 500;
+	}
+}
+
+.engine,
+.actions {
+	display: flex;
+	gap: var(--ui-space-6);
+	align-items: center;
+}
+
+.engine {
+	white-space: nowrap;
+}
+
+.actions {
+	justify-content: flex-end;
+}
+
+.jar {
+	min-inline-size: 11rem;
+
+	& code {
+		display: block;
+		font-size: var(--ui-font-size-12);
+		font-family: var(--ui-font-mono);
+		overflow-wrap: anywhere;
+	}
+}
+
+.mute,
+.standing {
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+}
+
+.standing[data-standing='ready'] {
+	color: var(--ui-color-success-text);
+}
+
+.standing:is([data-standing='missing'], [data-standing='unknown']) {
+	color: var(--ui-color-warning-text);
+}
+
+.standing[data-standing='lost'] {
+	color: var(--ui-color-danger-text);
+}
+
+.add {
+	place-self: flex-start start;
+	margin: var(--ui-space-8) var(--ui-space-12);
+}

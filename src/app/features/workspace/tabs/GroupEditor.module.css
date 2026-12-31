@@ -1,0 +1,78 @@
+/* where it hangs from: the name of the group, with no room of its own */
+.under,
+.beside {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: 0;
+	inline-size: 0;
+}
+
+/* down a side it opens next to the tabs, not over them */
+.beside {
+	inset-block: 0 auto;
+	inset-inline-start: calc(100% + var(--ui-space-8));
+	block-size: 0;
+}
+
+.under > [role='dialog'],
+.beside > [role='dialog'] {
+	gap: var(--ui-space-8);
+	padding: var(--ui-space-10);
+	inline-size: 15rem;
+}
+
+.colors {
+	display: flex;
+	justify-content: space-between;
+	padding: var(--ui-space-4) var(--ui-space-2);
+
+	& button {
+		padding: 0;
+		background: var(--tab-color);
+		border: 0;
+		border-radius: var(--ui-radius-full);
+		cursor: pointer;
+		inline-size: 1.25rem;
+		block-size: 1.25rem;
+
+		&:hover {
+			box-shadow: 0 0 0 3px
+				color-mix(in srgb, var(--ui-color-foreground) 14%, transparent);
+		}
+
+		&[aria-pressed='true'] {
+			outline: 2px solid var(--tab-color);
+			outline-offset: 2px;
+		}
+
+		&:focus-visible {
+			outline: var(--ui-ring-width) solid var(--ui-color-ring);
+			outline-offset: 2px;
+		}
+
+		/* any colour: the wheel of them */
+		&[data-any] {
+			background: conic-gradient(
+				#ef4444,
+				#eab308,
+				#22c55e,
+				#06b6d4,
+				#6366f1,
+				#d946ef,
+				#ef4444
+			);
+		}
+	}
+}
+
+.actions {
+	display: flex;
+	flex-direction: column;
+	padding-block-start: var(--ui-space-6);
+	border-block-start: 1px solid var(--ui-color-line-soft);
+
+	& > button {
+		justify-content: flex-start;
+		inline-size: 100%;
+	}
+}

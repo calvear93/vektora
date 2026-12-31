@@ -1,0 +1,52 @@
+{
+	"id": "ayu-dark",
+	"ansi": {
+		"black": "#1b1f29",
+		"red": "#f06b73",
+		"green": "#70bf56",
+		"yellow": "#fdb04c",
+		"blue": "#4fbfff",
+		"magenta": "#d0a1ff",
+		"cyan": "#93e2c8",
+		"white": "#c7c7c7",
+		"brightBlack": "#686868",
+		"brightRed": "#f07178",
+		"brightGreen": "#aad94c",
+		"brightYellow": "#ffb454",
+		"brightBlue": "#59c2ff",
+		"brightMagenta": "#d2a6ff",
+		"brightCyan": "#95e6cb",
+		"brightWhite": "#ffffff"
+	},
+	"colors": {
+		"background": "#10141c",
+		"page": "#0d1017",
+		"surface": "#141821",
+		"foreground": "#bfbdb6",
+		"border": "#1b1f29",
+		"accent": "#e6b450",
+		"success": "#70bf56",
+		"warning": "#fdb04c",
+		"danger": "#f06b73",
+		"info": "#93e2c8"
+	},
+	"name": "Ayu Dark",
+	"syntax": {
+		"comment": "#5a6673",
+		"keyword": "#ff8f40",
+		"string": "#aad94c",
+		"number": "#d2a6ff",
+		"type": "#59c2ff",
+		"function": "#ffb454",
+		"name": "#bfbdb6",
+		"meta": "#8a8a88",
+		"invalid": "#d95757",
+		"variable": "#39bae6",
+		"decorator": "#e6c08a",
+		"tag": "#39bae6",
+		"attribute": "#ffb454",
+		"operator": "#f29668",
+		"regexp": "#95e6cb"
+	},
+	"type": "dark"
+}

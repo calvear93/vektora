@@ -1,0 +1,161 @@
+.root {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-8);
+	min-block-size: 0;
+}
+
+.groups {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-8);
+	min-block-size: 0;
+	overflow: hidden auto;
+}
+
+.heading {
+	margin: 0;
+	padding: var(--ui-space-2) var(--ui-space-8);
+	color: var(--ui-color-foreground-soft);
+	font-weight: 600;
+	font-size: var(--ui-font-size-11);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.count {
+	font-weight: normal;
+	margin-inline-start: var(--ui-space-6);
+}
+
+.list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.row {
+	--branch-row: 2.875rem;
+
+	position: relative;
+	display: flex;
+	align-items: center;
+	border-radius: var(--ui-radius-base);
+
+	/* a long list is drawn by parts, and counts on it */
+	block-size: var(--branch-row);
+
+	&:hover,
+	&:focus-within {
+		background: var(--ui-color-hover);
+	}
+
+	&[data-current] {
+		background: color-mix(
+			in srgb,
+			var(--ui-color-primary) 12%,
+			transparent
+		);
+	}
+}
+
+.branch {
+	display: flex;
+	flex: 1;
+	gap: var(--ui-space-8);
+	align-items: center;
+	inline-size: 100%;
+	min-inline-size: 0;
+	min-block-size: var(--app-size-list-row);
+	padding: var(--ui-space-4) var(--ui-space-8);
+	color: var(--ui-color-foreground);
+	font: inherit;
+	font-size: var(--ui-font-size-13);
+	text-align: start;
+	background: transparent;
+	border: 0;
+	border-radius: inherit;
+	cursor: default;
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: calc(var(--ui-ring-width) * -1);
+	}
+
+	& > :first-child {
+		flex: none;
+		color: var(--ui-color-foreground-soft);
+
+		[data-current] > & {
+			color: var(--ui-color-primary-text, var(--ui-color-primary));
+		}
+	}
+}
+
+.text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-inline-size: 0;
+}
+
+.name,
+.detail {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.name {
+	[data-current] & {
+		font-weight: 600;
+	}
+}
+
+.detail {
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-11);
+}
+
+.track {
+	flex: none;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	font-variant-numeric: tabular-nums;
+}
+
+/* one the person wants to be told about */
+.sensitive {
+	display: inline-flex;
+	flex: none;
+	gap: var(--ui-space-4);
+	align-items: center;
+	color: var(--ui-color-warning-text);
+	font-size: var(--ui-font-size-12);
+}
+
+.gone {
+	flex: none;
+	padding: 0 var(--ui-space-6);
+	color: var(--ui-color-warning-text);
+	font-size: var(--ui-font-size-11);
+	border: 1px solid currentcolor;
+	border-radius: var(--ui-radius-full, 999px);
+}
+
+.more {
+	flex: none;
+	opacity: var(--app-quiet);
+
+	.row:hover &,
+	.row:focus-within & {
+		opacity: 1;
+	}
+}
+
+.note {
+	margin: 0;
+	padding: var(--ui-space-8);
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-13);
+}

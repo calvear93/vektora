@@ -1,0 +1,252 @@
+/* drawn over the window while a pane or a tab is dragged: it takes no pointer */
+.overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 40;
+	pointer-events: none;
+}
+
+/* where a bar is, or would open: quiet until the pointer gets there */
+.band {
+	position: fixed;
+	display: grid;
+	place-items: center;
+	overflow: hidden;
+	color: var(--ui-color-foreground);
+	font-weight: 600;
+	font-size: var(--ui-font-size-12);
+	white-space: nowrap;
+	background: color-mix(
+		in srgb,
+		var(--ui-color-control-checked) 10%,
+		var(--ui-color-card)
+	);
+	border: 1px dashed var(--ui-color-control-checked);
+	border-radius: var(--ui-radius-control);
+	opacity: 0.85;
+	transition: opacity var(--ui-duration-fast);
+	animation: dock-in var(--ui-duration-normal) var(--ui-easing-default);
+
+	/* along the edge it is at, its name reads along it too */
+	&[data-side='left'] > span {
+		writing-mode: vertical-rl;
+		transform: rotate(180deg);
+	}
+
+	&[data-side='right'] > span {
+		writing-mode: vertical-rl;
+	}
+
+	&[data-open] {
+		background: transparent;
+		opacity: 0.55;
+	}
+
+	/* what it would take is shown in its place */
+	&[data-over] {
+		opacity: 0;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+		animation: none;
+	}
+}
+
+/* between two names of a bar: the place it would take */
+.insert {
+	position: fixed;
+	background: var(--ui-color-control-checked);
+	border-radius: 1px;
+}
+
+/* where what is dragged would land: it slides from one place to the next */
+.preview {
+	position: fixed;
+	background: color-mix(
+		in srgb,
+		var(--ui-color-control-checked) 18%,
+		transparent
+	);
+	border: 2px solid var(--ui-color-control-checked);
+	border-radius: var(--ui-radius-control);
+	box-shadow: inset 0 0 0 1px
+		color-mix(in srgb, var(--ui-color-background) 60%, transparent);
+	transition:
+		left var(--ui-duration-fast) var(--ui-easing-default),
+		top var(--ui-duration-fast) var(--ui-easing-default),
+		width var(--ui-duration-fast) var(--ui-easing-default),
+		height var(--ui-duration-fast) var(--ui-easing-default);
+	animation: dock-in var(--ui-duration-fast) var(--ui-easing-default);
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+		animation: none;
+	}
+}
+
+/* over a pane it is drawn as the pane there would be: a ground of its own, and its
+   name where the panes have theirs. What it leaves of the other is what is not covered */
+.preview[data-pane] {
+	background: color-mix(
+		in srgb,
+		var(--ui-color-control-checked) 12%,
+		var(--ui-color-card)
+	);
+	opacity: 0.88;
+}
+
+.previewName {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	overflow: hidden;
+	padding: var(--ui-space-8) var(--ui-space-12);
+	color: var(--ui-color-foreground);
+	font-size: var(--ui-font-size-12);
+	white-space: nowrap;
+	border-block-end: 1px solid var(--ui-color-line);
+}
+
+/* the places a pane can go to on the one under the pointer */
+.compass {
+	position: fixed;
+	display: grid;
+	grid-template-areas:
+		'. top .'
+		'left center right'
+		'. bottom .';
+	gap: var(--ui-space-4);
+	padding: var(--ui-space-6);
+	background: var(--ui-color-card);
+	border: 1px solid var(--ui-color-line);
+	border-radius: var(--ui-radius-control);
+	box-shadow: var(--ui-shadow-md);
+	transform: translate(-50%, -50%);
+}
+
+.mark {
+	position: relative;
+	background: var(--ui-color-muted);
+	border: 1px solid var(--ui-color-line);
+	border-radius: 3px;
+	transition:
+		background-color var(--ui-duration-fast),
+		border-color var(--ui-duration-fast);
+	inline-size: 1.5rem;
+	block-size: 1.25rem;
+
+	/* the half of the mark that says which half of the pane it is */
+	&:after {
+		position: absolute;
+		background: var(--ui-color-foreground-faint);
+		border-radius: 1px;
+		content: '';
+	}
+
+	&[data-zone='top'] {
+		grid-area: top;
+
+		&:after {
+			inset: 2px 2px 50%;
+		}
+	}
+
+	&[data-zone='bottom'] {
+		grid-area: bottom;
+
+		&:after {
+			inset: 50% 2px 2px;
+		}
+	}
+
+	&[data-zone='left'] {
+		grid-area: left;
+
+		&:after {
+			inset: 2px 50% 2px 2px;
+		}
+	}
+
+	&[data-zone='right'] {
+		grid-area: right;
+
+		&:after {
+			inset: 2px 2px 2px 50%;
+		}
+	}
+
+	&[data-zone='center'] {
+		grid-area: center;
+
+		&:after {
+			inset: 2px;
+		}
+	}
+
+	&[data-current] {
+		background: color-mix(
+			in srgb,
+			var(--ui-color-control-checked) 20%,
+			var(--ui-color-card)
+		);
+		border-color: var(--ui-color-control-checked);
+
+		&:after {
+			background: var(--ui-color-control-checked);
+		}
+	}
+}
+
+/* the tabs, when what is dragged would become one of them */
+.tabs {
+	position: fixed;
+	border: 2px dashed var(--ui-color-control-checked);
+	border-radius: var(--ui-radius-control);
+}
+
+/* what is carried: its name, a little off the pointer */
+.ghost {
+	position: fixed;
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	max-inline-size: 20rem;
+	padding: var(--ui-space-6) var(--ui-space-10);
+	color: var(--ui-color-foreground);
+	font-size: var(--ui-font-size-12);
+	white-space: nowrap;
+	background: var(--ui-color-card);
+	border: 1px solid var(--ui-color-line);
+	border-radius: var(--ui-radius-control);
+	box-shadow: var(--ui-shadow-lg);
+	transform: translate(0.75rem, 0.75rem);
+	opacity: 0.92;
+
+	/* only where it would land: what is dragged is under the pointer as itself */
+	&[data-hint] {
+		padding-block: var(--ui-space-4);
+		transform: translate(0.75rem, 1.75rem);
+	}
+
+	&[data-landing] {
+		border-color: var(--ui-color-control-checked);
+		opacity: 1;
+	}
+}
+
+.ghostText {
+	overflow: hidden;
+	font-weight: 500;
+	text-overflow: ellipsis;
+}
+
+.ghostHint {
+	color: var(--ui-color-control-checked);
+}
+
+@keyframes dock-in {
+	from {
+		opacity: 0;
+	}
+}

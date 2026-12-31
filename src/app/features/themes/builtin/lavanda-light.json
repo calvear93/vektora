@@ -1,0 +1,51 @@
+{
+	"id": "lavanda-light",
+	"name": "Lavanda",
+	"type": "light",
+	"colors": {
+		"background": "#fdfdff",
+		"page": "#f2eefe",
+		"surface": "#faf8fe",
+		"foreground": "#241d32",
+		"border": "#dbd5ed",
+		"accent": "#744dae",
+		"success": "#036a34",
+		"warning": "#815709",
+		"danger": "#af2934",
+		"info": "#126686",
+		"fill": "#7750b1"
+	},
+	"syntax": {
+		"comment": "#656073",
+		"keyword": "#68449c",
+		"string": "#016c46",
+		"number": "#864900",
+		"type": "#8e336c",
+		"function": "#155aa7",
+		"name": "#241d32",
+		"meta": "#524b63",
+		"invalid": "#af2934",
+		"property": "#274367",
+		"decorator": "#864900",
+		"tag": "#155aa7",
+		"attribute": "#864900"
+	},
+	"ansi": {
+		"black": "#241d32",
+		"red": "#a03e43",
+		"green": "#1a763f",
+		"yellow": "#7e5e01",
+		"blue": "#2f62ac",
+		"magenta": "#834791",
+		"cyan": "#06717a",
+		"white": "#524b63",
+		"brightBlack": "#6b657b",
+		"brightRed": "#873237",
+		"brightGreen": "#106333",
+		"brightYellow": "#694e03",
+		"brightBlue": "#255192",
+		"brightMagenta": "#6e3a7a",
+		"brightCyan": "#045e66",
+		"brightWhite": "#241d32"
+	}
+}

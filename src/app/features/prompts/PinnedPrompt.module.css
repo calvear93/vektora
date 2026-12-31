@@ -1,0 +1,78 @@
+/* over the terminal, in the flow: it covers nothing of it. Whole, it goes over the first
+   rows, so the terminal does not change its size to read a long one */
+.strip {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-8);
+	align-items: center;
+	padding: 0 var(--ui-space-6) 0 var(--ui-space-12);
+	font-size: var(--ui-font-size-13);
+	background: var(--ui-color-card);
+	border-block-end: 1px solid var(--ui-color-line-soft);
+	block-size: calc(var(--app-size-list-row) + var(--ui-space-6));
+	animation: arrive var(--ui-duration-normal) var(--ui-easing-default);
+
+	&[data-whole] {
+		align-items: flex-start;
+	}
+}
+
+.said {
+	display: flex;
+	flex: 1;
+	padding: 0;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	background: none;
+	border: 0;
+	cursor: pointer;
+	min-inline-size: 0;
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: 2px;
+	}
+}
+
+.text {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+
+	[data-whole] & {
+		position: absolute;
+		padding: var(--ui-space-6) 10rem var(--ui-space-10) var(--ui-space-12);
+		overflow-y: auto;
+		line-height: 1.5;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		background: var(--ui-color-card);
+		box-shadow: var(--ui-shadow-md);
+		animation: arrive var(--ui-duration-fast) var(--ui-easing-default);
+		inset-block-start: 0;
+		inset-inline: 0;
+		border-block-end: 1px solid var(--ui-color-line-soft);
+		max-block-size: 40vh;
+	}
+}
+
+.actions {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex: none;
+	color: var(--ui-color-muted-foreground);
+
+	[data-whole] & {
+		padding-block-start: var(--ui-space-2);
+	}
+}
+
+@keyframes arrive {
+	from {
+		opacity: 0;
+	}
+}

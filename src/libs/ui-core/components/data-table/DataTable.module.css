@@ -1,0 +1,560 @@
+/* The surface of a list and what DataTable adds to a Table: sortable headers, a row that
+   opens, the attention guide, the checkboxes and the bar of a selection, the column menu, the
+   veil of a reload, and the card view below 640px of its own width (a container query: the
+   table follows its place, not the window). Each container query is nested in the rule it
+   changes, so it always comes after it. */
+@layer ui.components {
+	.root {
+		inline-size: 100%;
+		min-inline-size: 0;
+		overflow: hidden;
+		font-family: var(--ui-font-body);
+		background-color: var(--ui-color-card);
+		border: 1px solid var(--ui-color-line-soft);
+		border-radius: var(--ui-radius-surface);
+		corner-shape: var(--ui-corner-shape);
+		box-shadow: var(--ui-shadow-sm);
+
+		@media (forced-colors: active) {
+			border-color: CanvasText;
+		}
+	}
+
+	.embedded {
+		overflow: visible;
+		background-color: transparent;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	.toolbar,
+	.footer,
+	.empty {
+		padding: var(--ui-space-14) var(--ui-space-16);
+	}
+
+	.toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--ui-space-8) var(--ui-space-12);
+		align-items: center;
+		border-block-end: 1px solid var(--ui-color-line-soft);
+	}
+
+	/* the column menu, at the end of the toolbar whatever is before it */
+	.tools {
+		margin-inline-start: auto;
+	}
+
+	.menu {
+		display: grid;
+		gap: var(--ui-space-12);
+		min-inline-size: 13rem;
+	}
+
+	.choices {
+		display: grid;
+		min-inline-size: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.legend {
+		padding: 0;
+		color: var(--ui-color-foreground-soft);
+		font-weight: bold;
+		font-size: var(--ui-font-size-11);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	.choices > .choice {
+		min-block-size: var(--ui-size-control-xs);
+		padding-block: var(--ui-space-4);
+	}
+
+	/* the bar of a selection: how many, and what to do with them. Not told by its tint alone:
+	   it says the count */
+	.bulk {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--ui-space-8) var(--ui-space-12);
+		align-items: center;
+		padding: var(--ui-space-8) var(--ui-space-16);
+		background-color: color-mix(
+			in srgb,
+			var(--ui-color-control-checked) 8%,
+			var(--ui-color-card)
+		);
+		border-block-end: 1px solid var(--ui-color-line-soft);
+	}
+
+	.count {
+		font-weight: 600;
+		font-size: var(--ui-font-size-14);
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--ui-space-8);
+		margin-inline-start: auto;
+	}
+
+	/* what the veil of a reload covers: the table, not the toolbar nor the foot */
+	.body {
+		position: relative;
+
+		& tbody {
+			transition: opacity var(--ui-duration-fast) var(--ui-easing-default);
+		}
+
+		& tbody[inert] {
+			opacity: var(--ui-opacity-disabled);
+		}
+	}
+
+	/* the rows stay in place and out of reach; the head above them is still in use, so the
+	   veil takes no press. Its spinner sits near the top: a long table is taller than the
+	   window, and its middle would be out of sight */
+	.veil {
+		position: absolute;
+		z-index: var(--ui-z-raised);
+		display: grid;
+		place-items: start center;
+		padding-block-start: var(--ui-space-80);
+		color: var(--ui-color-control-checked);
+		pointer-events: none;
+		inset: 0;
+	}
+
+	.footer {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--ui-space-12);
+		align-items: center;
+		justify-content: space-between;
+		border-block-start: 1px solid var(--ui-color-line-soft);
+	}
+
+	.scroller {
+		container-type: inline-size;
+
+		/* a chosen row is a shape of its own: it does not touch the edge of the card */
+		.root:not(.embedded) > .body > & {
+			padding-inline: var(--ui-space-6);
+		}
+
+		& :is(table, tbody) {
+			@container (width < 640px) {
+				display: block;
+			}
+		}
+	}
+
+	/* in the card view the titles stay for assistive technology only; with sortable columns
+	   the head is the bar that sorts the cards (its other titles hidden the same way) */
+	.head {
+		@container (width < 640px) {
+			position: absolute;
+			inline-size: 1px;
+			block-size: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+	}
+
+	.sorts {
+		@container (width < 640px) {
+			position: static;
+			display: block;
+			inline-size: auto;
+			block-size: auto;
+			padding: var(--ui-space-12) var(--ui-space-12) 0;
+			overflow: visible;
+			clip-path: none;
+		}
+
+		& > tr {
+			@container (width < 640px) {
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--ui-space-8);
+				align-items: center;
+			}
+
+			&:before {
+				@container (width < 640px) {
+					color: var(--ui-color-foreground-soft);
+					font-size: var(--ui-font-size-12);
+					content: attr(data-label);
+				}
+			}
+		}
+
+		& th {
+			@container (width < 640px) {
+				/* as wide as its button: the width an app gives to a column is of the table */
+				flex-basis: content;
+				padding: 0;
+				background: none;
+				border: 0;
+			}
+
+			&:not(.sortable, .filterable, .all) {
+				@container (width < 640px) {
+					position: absolute;
+					inline-size: 1px;
+					block-size: 1px;
+					overflow: hidden;
+					clip-path: inset(50%);
+				}
+			}
+		}
+	}
+
+	/* the cell of a checkbox: as narrow as it, the checkbox a target of 24px without making its
+	   row taller */
+	.select {
+		inline-size: 1%;
+		padding-inline-end: 0;
+
+		@container (width < 640px) {
+			inline-size: auto;
+			padding-block-end: 0;
+		}
+
+		& > .check {
+			gap: 0;
+			align-items: center;
+			justify-content: center;
+			min-block-size: 24px;
+			min-inline-size: 24px;
+			margin-block: calc(-1 * var(--ui-space-4));
+			padding: 0;
+		}
+	}
+
+	/* «Select all»: its text is for assistive technology in the table, and in sight in
+	   the bar of the cards, where it takes the first line */
+	.head .all {
+		@container (width < 640px) {
+			flex-basis: 100%;
+			order: -1;
+			inline-size: auto;
+			color: var(--ui-color-foreground);
+			font-weight: normal;
+			letter-spacing: 0;
+			text-transform: none;
+		}
+
+		& > .check {
+			@container (width < 640px) {
+				gap: var(--ui-space-8);
+				justify-content: flex-start;
+				margin-block: 0;
+			}
+		}
+	}
+
+	.allText {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		white-space: nowrap;
+		clip-path: inset(50%);
+
+		@container (width < 640px) {
+			position: static;
+			inline-size: auto;
+			block-size: auto;
+			overflow: visible;
+			font-size: var(--ui-font-size-14);
+			clip-path: none;
+		}
+	}
+
+	/* the button of a sortable title fills its cell: the whole cell sorts */
+	.sortable {
+		padding: 0;
+	}
+
+	.numeric {
+		white-space: nowrap;
+		text-align: end;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.sort {
+		display: flex;
+		gap: var(--ui-space-4);
+		align-items: center;
+		inline-size: 100%;
+		padding: var(--ui-table-header-padding);
+		color: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+		text-transform: inherit;
+		text-decoration: none;
+		background: none;
+		border: 0;
+		border-radius: var(--ui-space-4);
+		cursor: pointer;
+
+		@container (width < 640px) {
+			inline-size: auto;
+			min-block-size: var(--ui-size-control-sm);
+			padding: var(--ui-space-4) var(--ui-space-12);
+			border: 1px solid var(--ui-color-input);
+			border-radius: var(--ui-radius-full);
+		}
+
+		.numeric > & {
+			justify-content: flex-end;
+		}
+
+		& svg {
+			color: var(--ui-color-foreground-faint);
+		}
+
+		&:hover svg {
+			color: inherit;
+		}
+
+		&:focus-visible {
+			outline: var(--ui-ring-width) solid var(--ui-color-ring);
+			outline-offset: -2px;
+		}
+
+		[aria-sort] > & {
+			text-decoration: underline 2px var(--ui-color-control-checked);
+			text-underline-offset: 5px;
+
+			@container (width < 640px) {
+				text-decoration: none;
+				border-color: var(--ui-color-control-checked);
+				box-shadow: inset 0 0 0 1px var(--ui-color-control-checked);
+			}
+
+			& svg {
+				color: inherit;
+			}
+		}
+
+		[aria-sort='descending'] > & svg {
+			rotate: 180deg;
+		}
+	}
+
+	/* a title with its filter (a ColumnFilter): the title takes the room, the filter's button
+	   sits at its end; in the card view the pair is a chip of the bar */
+	.titled {
+		display: flex;
+		gap: var(--ui-space-4);
+		align-items: center;
+		justify-content: space-between;
+
+		@container (width < 640px) {
+			padding-inline-start: var(--ui-space-12);
+			border: 1px solid var(--ui-color-input);
+			border-radius: var(--ui-radius-full);
+		}
+
+		& > .sort {
+			flex: 1;
+
+			@container (width < 640px) {
+				border: 0;
+			}
+		}
+
+		.sortable > & {
+			padding-inline-end: var(--ui-space-4);
+
+			@container (width < 640px) {
+				padding-inline-start: 0;
+			}
+		}
+	}
+
+	.label {
+		display: none;
+
+		@container (width < 640px) {
+			display: block;
+			flex: none;
+			color: var(--ui-color-foreground-soft);
+			font-weight: bold;
+			font-size: var(--ui-font-size-11);
+			letter-spacing: 0.04em;
+			text-align: start;
+			text-transform: uppercase;
+		}
+	}
+
+	.content {
+		min-inline-size: 0;
+	}
+
+	/* a row that needs work is not told by its tint alone */
+	.attention {
+		color: var(--ui-color-warning-text);
+		vertical-align: -1px;
+		margin-inline-end: var(--ui-space-4);
+	}
+
+	/* a target of 24px at least, without making its row taller */
+	.open {
+		margin-block: calc(-1 * var(--ui-space-2));
+		padding: var(--ui-space-2) 0;
+		color: var(--ui-color-link);
+		font: inherit;
+		font-weight: 600;
+		text-align: inherit;
+		background: none;
+		border: 0;
+		border-radius: var(--ui-space-4);
+		cursor: pointer;
+
+		&:hover {
+			text-decoration: underline;
+			text-underline-offset: 2px;
+		}
+
+		&:focus-visible {
+			outline: var(--ui-ring-width) solid var(--ui-color-ring);
+			outline-offset: 2px;
+		}
+	}
+
+	.opens {
+		cursor: pointer;
+	}
+
+	.cell {
+		@container (width < 640px) {
+			display: flex;
+			gap: var(--ui-space-16);
+			align-items: baseline;
+			justify-content: space-between;
+			padding-block: var(--ui-space-8);
+			text-align: end;
+			border-block-end: 0;
+
+			/* the whole card, whatever the width of its column in the table */
+			min-inline-size: 100%;
+		}
+
+		&[data-kind='state'] {
+			--ui-badge-min-inline-size: var(--ui-table-state-badge-min, auto);
+		}
+
+		&:where(.select) {
+			@container (width < 640px) {
+				justify-content: flex-start;
+			}
+		}
+
+		&[data-kind='actions'] {
+			@container (width < 640px) {
+				flex-direction: column;
+				align-items: stretch;
+				text-align: start;
+			}
+
+			& > .label {
+				@container (width < 640px) {
+					display: none;
+				}
+			}
+		}
+	}
+
+	.row {
+		@container (width < 640px) {
+			display: block;
+			margin: var(--ui-space-12);
+			padding-block: var(--ui-space-4);
+			border: 1px solid var(--ui-color-line);
+			border-radius: var(--ui-radius-control);
+			corner-shape: var(--ui-corner-shape);
+		}
+
+		/* a selected row: its checkbox says it, the tint finds it */
+		&[data-selected]:not([data-attention]) {
+			--ui-table-row-chosen: color-mix(
+				in srgb,
+				var(--ui-color-primary) 14%,
+				var(--ui-color-card)
+			);
+
+			@container (width < 640px) {
+				background-color: var(--ui-table-row-chosen);
+			}
+
+			& > .cell {
+				@container (width >= 640px) {
+					background-color: var(--ui-table-row-chosen);
+					border-block-end-color: transparent;
+				}
+
+				/* over the seam a fraction of a pixel leaves between two cells */
+				&:not(:first-child) {
+					@container (width >= 640px) {
+						box-shadow: -1px 0 0 var(--ui-table-row-chosen);
+					}
+
+					&:dir(rtl) {
+						@container (width >= 640px) {
+							box-shadow: 1px 0 0 var(--ui-table-row-chosen);
+						}
+					}
+				}
+
+				&:first-child {
+					@container (width >= 640px) {
+						border-start-start-radius: var(--ui-radius-base);
+						border-end-start-radius: var(--ui-radius-base);
+					}
+				}
+
+				&:last-child {
+					@container (width >= 640px) {
+						border-start-end-radius: var(--ui-radius-base);
+						border-end-end-radius: var(--ui-radius-base);
+					}
+				}
+			}
+		}
+
+		&[data-attention] {
+			background-color: color-mix(
+				in srgb,
+				var(--ui-color-warning-subtle) 45%,
+				var(--ui-color-card)
+			);
+
+			& > .cell:first-child {
+				box-shadow: inset 3px 0 0 var(--ui-color-warning-text);
+
+				/* the bar is at the edge the row starts at */
+				&:dir(rtl) {
+					box-shadow: inset -3px 0 0 var(--ui-color-warning-text);
+				}
+			}
+		}
+	}
+}
+
+/* on paper (styles/print.css has the rules of the whole page) */
+@layer ui.components {
+	@media print {
+		.root {
+			overflow: visible;
+			break-inside: auto;
+		}
+	}
+}

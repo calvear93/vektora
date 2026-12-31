@@ -1,0 +1,22 @@
+.root {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+/* the list of Claude is under the menu: it is not seen twice */
+.cover {
+	position: absolute;
+	background: var(--app-content-ground, var(--ui-color-background));
+}
+
+.menu {
+	/* where what is named starts, as far as the menu fits */
+	position: absolute;
+	inset-inline-start: max(
+		var(--ui-space-8),
+		min(var(--at), 100% - var(--app-suggest-wide) - var(--ui-space-8))
+	);
+}

@@ -1,0 +1,4 @@
+# The linker signs what it makes for Apple Silicon and not for Intel, and an app whose
+# `vektora-cli` has no signature at all cannot be signed.
+[target.x86_64-apple-darwin]
+rustflags = ["-C", "link-arg=-Wl,-adhoc_codesign"]

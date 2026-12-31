@@ -1,0 +1,107 @@
+.hint {
+	margin: 0;
+	padding: var(--ui-space-12) var(--ui-space-16) 0;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-13);
+	line-height: 1.45;
+}
+
+/* the padding is of each row of it */
+.folders.folders {
+	padding: 0;
+}
+
+.pager {
+	padding: var(--ui-space-8) var(--ui-space-16) var(--ui-space-8)
+		var(--ui-space-40);
+}
+
+.root {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	padding: var(--ui-space-8) var(--ui-space-16);
+
+	/* a harness of the folder over it */
+	&[data-inside] {
+		padding-block: var(--ui-space-2);
+		padding-inline-start: var(--ui-space-40);
+	}
+}
+
+.add {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	padding: var(--ui-space-8) var(--ui-space-16) var(--ui-space-16);
+
+	& > :first-child {
+		flex: 1;
+		min-inline-size: 0;
+	}
+}
+
+.text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--ui-space-2);
+	min-inline-size: 0;
+}
+
+.name {
+	display: flex;
+	gap: var(--ui-space-6);
+	align-items: center;
+	font-weight: 500;
+	font-size: var(--ui-font-size-14);
+}
+
+.dot {
+	flex: none;
+	background: var(--tab-color);
+	border-radius: var(--ui-radius-full);
+	inline-size: 0.5rem;
+	block-size: 0.5rem;
+}
+
+.count {
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+}
+
+.nothing {
+	display: flex;
+	gap: var(--ui-space-4);
+	align-items: center;
+	color: var(--ui-color-warning-text);
+	font-size: var(--ui-font-size-12);
+}
+
+.pin[aria-pressed='true'] {
+	color: var(--ui-color-control-checked);
+}
+
+.path {
+	font-size: var(--ui-font-size-12);
+	overflow-wrap: anywhere;
+}
+
+/* a pinned harness, and its place while it is dragged: a gap of its size */
+.sorted[data-lifted] {
+	background: color-mix(in srgb, var(--ui-color-foreground) 8%, transparent);
+	border-radius: var(--ui-radius-base);
+
+	& > * {
+		opacity: 0;
+	}
+}
+
+/* where a harness is taken from to move it */
+.grip {
+	flex: none;
+	margin-inline: calc(-1 * var(--ui-space-8)) 0;
+	color: var(--ui-color-foreground-soft);
+	cursor: grab;
+	touch-action: none;
+}

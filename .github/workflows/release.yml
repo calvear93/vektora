@@ -1,0 +1,141 @@
+name: release
+
+# Builds the app for Windows, Linux and macOS. With a tag (`v0.3.0`) it is published, once
+# every one of them is built; run by hand it only leaves the files in the run.
+# docs/development.md tells how a version is released.
+on:
+    workflow_dispatch:
+    push:
+        tags: ['v*']
+
+permissions:
+    contents: read
+
+concurrency:
+    group: release-${{ github.ref }}
+    cancel-in-progress: false
+
+jobs:
+    version:
+        runs-on: ubuntu-22.04
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - name: The tag and the files say the same version
+              env:
+                  TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+              run: python3 scripts/version.py ${TAG:+--tag "$TAG"}
+
+    checks:
+        needs: version
+        uses: ./.github/workflows/checks.yml
+
+    build:
+        needs: version
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - name: windows-x64
+                      os: windows-latest
+                      bundles: nsis
+                    - name: linux-x64
+                      os: ubuntu-22.04
+                      bundles: deb,appimage
+                    - name: macos-arm64
+                      os: macos-15
+                      bundles: dmg
+                    # on the same machine as the other, which takes a quarter of the time
+                    - name: macos-x64
+                      os: macos-15
+                      bundles: dmg
+                      target: x86_64-apple-darwin
+        name: build (${{ matrix.name }})
+        runs-on: ${{ matrix.os }}
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+              with:
+                  bun-version: 1.3.14
+            - uses: ./.github/actions/system
+            - run: bun install --frozen-lockfile
+            # nothing is taken from a cache: what is published comes only from the code
+            - name: Build
+              shell: bash
+              env:
+                  TARGET: ${{ matrix.target }}
+              run: |
+                  if [ -n "$TARGET" ]; then rustup target add "$TARGET"; fi
+                  bun tauri build --bundles ${{ matrix.bundles }} ${TARGET:+--target "$TARGET"} -- --locked
+
+            # the program alone, with the mark that keeps its settings beside it
+            - name: Portable zip
+              if: runner.os == 'Windows'
+              run: python scripts/portable.py
+
+            - name: Files of the version
+              shell: bash
+              run: |
+                  mkdir out
+                  # by its name: the tools that make the packages leave files there too
+                  find src-tauri/target -path '*/release/bundle/*' -type f \
+                    \( -name 'Vektora_*-setup.exe' -o -name 'Vektora_*-portable.zip' \
+                    -o -name 'Vektora_*.deb' -o -name 'Vektora_*.AppImage' \
+                    -o -name 'Vektora_*.dmg' \) -exec cp {} out/ \;
+                  ls -l out
+
+            - name: The app of the .dmg is signed whole, and stays open
+              if: runner.os == 'macOS'
+              run: |
+                  hdiutil attach out/*.dmg -nobrowse -mountpoint /tmp/dmg
+                  cp -R /tmp/dmg/Vektora.app /tmp/Vektora.app
+                  codesign --verify --deep --strict --verbose=2 /tmp/Vektora.app
+                  file /tmp/Vektora.app/Contents/MacOS/*
+                  /tmp/Vektora.app/Contents/MacOS/vektora > /tmp/vektora.log 2>&1 &
+                  sleep 20
+                  cat /tmp/vektora.log
+                  kill -0 $!
+                  kill $!
+
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: vektora-${{ matrix.name }}
+                  path: out/*
+                  if-no-files-found: error
+
+    publish:
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        needs: [version, checks, build]
+        runs-on: ubuntu-22.04
+        permissions:
+            attestations: write
+            contents: write
+            id-token: write
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  merge-multiple: true
+                  path: out
+            - name: Every file is here, with its hash
+              working-directory: out
+              run: |
+                  ls -l
+                  test "$(ls | wc -l)" -eq 6
+                  sha256sum * > SHA256SUMS
+                  cat SHA256SUMS
+            - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+              with:
+                  subject-path: out/*
+            - name: Publish
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  TAG: ${{ github.ref_name }}
+              run: |
+                  gh release create "$TAG" out/* --verify-tag \
+                    --title "Vektora ${TAG#v}" --notes-file "docs/releases/${TAG#v}.md"

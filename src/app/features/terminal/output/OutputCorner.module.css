@@ -1,0 +1,52 @@
+/* over the row of the command: solid, since there may be text under it */
+.corner {
+	position: absolute;
+	inset-inline-end: var(--ui-space-20);
+	z-index: 1;
+	display: flex;
+	gap: 1px;
+	align-items: center;
+	padding: 1px;
+	background: var(--ui-color-popover);
+	border: 1px solid var(--ui-color-border);
+	border-radius: var(--ui-radius-control);
+	box-shadow: var(--ui-shadow-sm);
+	animation: appear var(--ui-duration-fast) ease-out;
+}
+
+/* which rows it is about */
+.bar {
+	position: absolute;
+	background: var(--ui-color-primary);
+	border-radius: var(--ui-radius-full);
+	opacity: 0.7;
+	animation: appear var(--ui-duration-fast) ease-out;
+	pointer-events: none;
+	inset-inline-start: 2px;
+	inline-size: 2px;
+
+	&[data-failed] {
+		background: var(--ui-color-danger-base);
+	}
+}
+
+.how {
+	display: inline-flex;
+	gap: var(--ui-space-4);
+	align-items: center;
+	padding-inline: var(--ui-space-8) var(--ui-space-6);
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+
+	&[data-failed] {
+		color: var(--ui-color-danger-text);
+	}
+}
+
+@keyframes appear {
+	from {
+		opacity: 0;
+	}
+}

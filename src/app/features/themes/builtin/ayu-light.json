@@ -1,0 +1,52 @@
+{
+	"id": "ayu-light",
+	"ansi": {
+		"black": "#000000",
+		"red": "#f06b6c",
+		"green": "#6cbf43",
+		"yellow": "#e7a100",
+		"blue": "#21a1e2",
+		"magenta": "#a176cb",
+		"cyan": "#4abc96",
+		"white": "#c7c7c7",
+		"brightBlack": "#686868",
+		"brightRed": "#f07171",
+		"brightGreen": "#86b300",
+		"brightYellow": "#eba400",
+		"brightBlue": "#22a4e6",
+		"brightMagenta": "#a37acc",
+		"brightCyan": "#4cbf99",
+		"brightWhite": "#d1d1d1"
+	},
+	"colors": {
+		"background": "#fcfcfc",
+		"page": "#f8f9fa",
+		"surface": "#fafafa",
+		"foreground": "#5c6166",
+		"border": "#eaedef",
+		"accent": "#f29718",
+		"success": "#6cbf43",
+		"warning": "#e7a100",
+		"danger": "#f06b6c",
+		"info": "#4abc96"
+	},
+	"name": "Ayu Light",
+	"syntax": {
+		"comment": "#adaeb1",
+		"keyword": "#fa8532",
+		"string": "#86b300",
+		"number": "#a37acc",
+		"type": "#22a4e6",
+		"function": "#eba400",
+		"name": "#5c6166",
+		"meta": "#8c9093",
+		"invalid": "#e65050",
+		"variable": "#55b4d4",
+		"decorator": "#e59645",
+		"tag": "#55b4d4",
+		"attribute": "#eba400",
+		"operator": "#f2a191",
+		"regexp": "#4cbf99"
+	},
+	"type": "light"
+}

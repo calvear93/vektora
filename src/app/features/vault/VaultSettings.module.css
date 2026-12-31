@@ -1,0 +1,58 @@
+.lead {
+	margin: 0 0 var(--ui-space-8);
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-13);
+}
+
+.folder {
+	display: grid;
+	gap: var(--ui-space-8);
+	min-inline-size: 0;
+
+	& > code {
+		font-size: var(--ui-font-size-12);
+		overflow-wrap: anywhere;
+	}
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-8);
+	align-items: center;
+}
+
+.commit {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	inline-size: min(100%, 26rem);
+
+	& > :first-child {
+		flex: 1;
+		min-inline-size: 0;
+	}
+}
+
+.words {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-8);
+	align-items: center;
+
+	& > :not(button) {
+		inline-size: 13rem;
+	}
+}
+
+.seal {
+	display: grid;
+	gap: var(--ui-space-12);
+	justify-items: start;
+}
+
+.note {
+	display: block;
+	margin-block-start: var(--ui-space-4);
+	color: var(--ui-color-danger-text);
+}

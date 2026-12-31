@@ -1,0 +1,127 @@
+/* The fields are drawn in a host element that changes place (the bar, or the drawer where the
+   bar is narrow). In the bar neither the host nor its place is a box, so the fields are laid
+   out by the form as if they were its children. */
+@layer ui.components {
+	.root {
+		gap: var(--ui-space-12) var(--ui-space-16);
+		font-family: var(--ui-font-body);
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr));
+		align-items: end;
+
+		/* with groups (FilterGroup): columns that every group shares */
+		&[data-columns='1'] {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		&[data-columns='3'] {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		&[data-columns='6'] {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+		}
+	}
+
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+
+		& > .fields > .host > * {
+			flex: 0 1 auto;
+			min-inline-size: 0;
+		}
+
+		& > .fields > .host > :first-child {
+			flex: 1 1 260px;
+		}
+	}
+
+	/* folded: only the button that opens the fields (and the end, at its right) */
+	.folded {
+		display: flex;
+		align-items: center;
+	}
+
+	/* after the fields: the rest of their last row (placed by filter-bar.hook.ts; the last column
+	   until it is measured), what it holds at the right, on the height of a control */
+	.end {
+		display: flex;
+		grid-column-end: -1;
+		align-items: center;
+		justify-content: flex-end;
+		min-inline-size: 0;
+		min-block-size: var(--ui-size-control-md);
+	}
+
+	/* what the end holds, on one line: its width is what the place it takes must have */
+	.endContent {
+		display: flex;
+		flex: none;
+		gap: var(--ui-space-8) var(--ui-space-12);
+		align-items: center;
+		white-space: nowrap;
+	}
+
+	/* in a row, or next to the button of the folded bar: at the right of the line */
+	.row > .end,
+	.folded > .end {
+		margin-inline-start: auto;
+	}
+
+	/* folded on a phone the line is short: what the end holds may wrap */
+	.folded > .end {
+		flex: 0 1 auto;
+
+		& > .endContent {
+			flex: 0 1 auto;
+			min-inline-size: 0;
+			white-space: normal;
+		}
+	}
+
+	/* over the room the last group leaves at the end of its row */
+	.root:has(> .end[data-over]) {
+		position: relative;
+	}
+
+	.end[data-over] {
+		position: absolute;
+		inset-block-end: 0;
+		inset-inline-end: 0;
+	}
+
+	/* beside a group in a box, on the line of its fields */
+	.root[data-columns][data-groups='box']:has([data-filter-group]:last-child)
+		> .end {
+		margin-block-end: calc(var(--ui-space-16) + 1px);
+	}
+
+	.fields {
+		display: contents;
+
+		/* out of sight while folded, whatever its display says */
+		&[hidden] {
+			display: none;
+		}
+
+		& > .host {
+			display: contents;
+		}
+	}
+
+	/* in the drawer the fields go one under the other; the submit and reset buttons that came
+	   among them are left out: the drawer has its own */
+	.sheet > .host {
+		display: grid;
+		gap: var(--ui-space-16);
+
+		& > :is(button[type='submit'], button[type='reset']) {
+			display: none;
+		}
+	}
+}

@@ -1,0 +1,4 @@
+.sample {
+	padding: var(--ui-space-16);
+	container-type: inline-size;
+}

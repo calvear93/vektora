@@ -1,0 +1,288 @@
+/*
+ * The page of a desktop app: it fills its window and never scrolls as a whole, and
+ * its chrome is not text to select. Inter is bundled: the app works with no network.
+ */
+
+@import url('./reset.css');
+@import url('@fontsource-variable/inter/index.css');
+
+:root {
+	--ui-font-body:
+		-apple-system, blinkmacsystemfont, 'Inter Variable', 'Segoe UI',
+		sans-serif;
+}
+
+html,
+body,
+#app {
+	block-size: 100%;
+	margin: 0;
+
+	/* not `hidden`: that can still be scrolled by what takes the focus */
+	overflow: clip;
+}
+
+body {
+	overscroll-behavior: none;
+}
+
+/* the toasts are over the status bar, not on it */
+:root {
+	--ui-toast-inset-block: 2.5rem;
+	--app-content-ground: var(--ui-color-background);
+
+	/* the bars, when what is worked on is set into them: a step under the page */
+	--app-frame: color-mix(
+		in srgb,
+		var(--ui-color-page) 96%,
+		var(--ui-color-foreground)
+	);
+
+	/* the line between the parts of the window: seen when looked for */
+	--app-edge: color-mix(in srgb, var(--ui-color-foreground) 11%, transparent);
+
+	/* the ground of the panes beside what is worked on: between it and the bars */
+	--app-pane-ground: color-mix(
+		in srgb,
+		var(--ui-color-page) 55%,
+		var(--ui-color-background)
+	);
+
+	/* what a picture, a diagram or a page lies on */
+	--app-desk: color-mix(
+		in srgb,
+		var(--ui-color-page) 92%,
+		var(--ui-color-foreground) 2%
+	);
+
+	/* the ground of a piece of code in a page */
+	--app-code-ground: color-mix(
+		in srgb,
+		var(--ui-color-foreground) 3.5%,
+		var(--ui-color-background)
+	);
+
+	/* what a request is asked with: each its own colour, and always with its name */
+	--app-method-get: var(--ui-color-success-text);
+	--app-method-post: var(--ui-color-warning-text);
+	--app-method-put: var(--ui-color-info-text);
+	--app-method-patch: color-mix(
+		in srgb,
+		var(--ui-accent-purple) 82%,
+		#000000
+	);
+	--app-method-delete: var(--ui-color-danger-text);
+	--app-method-other: var(--ui-color-foreground-soft);
+	--app-method-live: color-mix(in srgb, var(--ui-accent-pink) 88%, #000000);
+	--app-radius-block: 0.75rem;
+	--app-radius-tile: 0.625rem;
+	/* the tabs and their groups, rounder than the controls in either style */
+	--app-radius-tab: 9px;
+	--app-radius-tab-tile: 13px;
+	--app-radius-island: 13px;
+	--app-gap: 0;
+	--app-duration-rail: 0.22s;
+	--app-easing-out: cubic-bezier(0.22, 0.8, 0.3, 1);
+
+	&[data-theme='dark'] {
+		--app-method-patch: color-mix(
+			in srgb,
+			var(--ui-accent-purple) 52%,
+			#ffffff
+		);
+		--app-method-live: color-mix(
+			in srgb,
+			var(--ui-accent-pink) 52%,
+			#ffffff
+		);
+		--app-desk: color-mix(in srgb, var(--ui-color-page) 80%, #000000);
+		--app-frame: color-mix(in srgb, var(--ui-color-page) 62%, #000000);
+		--app-pane-ground: color-mix(
+			in srgb,
+			var(--ui-color-page) 82%,
+			var(--ui-color-card)
+		);
+	}
+
+	&[data-contrast='more'] {
+		--app-edge: var(--ui-color-line);
+	}
+
+	&[data-motion='reduce'] {
+		--app-duration-rail: 0s;
+	}
+}
+
+/* the code in the app's own colours (own-looks.ts); a theme brings its own, and with more
+   contrast asked for it is of the inks of the kit */
+@layer ui.tokens {
+	:root:not([data-contrast]) {
+		--app-syntax-comment: #60636a;
+		--app-syntax-function: #155aa7;
+		--app-syntax-invalid: #af2934;
+		--app-syntax-keyword: #5e47a1;
+		--app-syntax-meta: #4b5058;
+		--app-syntax-name: #1e2229;
+		--app-syntax-number: #854a00;
+		--app-syntax-string: #016d3c;
+		--app-syntax-type: #016869;
+	}
+
+	:root[data-theme='dark']:not([data-contrast]) {
+		--app-syntax-comment: #9ca0a7;
+		--app-syntax-function: #91c1fe;
+		--app-syntax-invalid: #fa9296;
+		--app-syntax-keyword: #bfb1fe;
+		--app-syntax-meta: #bbbec4;
+		--app-syntax-name: #edeef1;
+		--app-syntax-number: #f3ad6d;
+		--app-syntax-string: #7ed49d;
+		--app-syntax-type: #4ed5d5;
+	}
+}
+
+/* the flat style: tighter corners, as the ones of its controls */
+:root[data-style='flat'] {
+	--app-radius-block: 0.5rem;
+	--app-radius-tile: 0.5rem;
+	--app-radius-island: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root:not([data-motion]) {
+		--app-duration-rail: 0s;
+	}
+}
+
+/*
+ * How tall the parts of the window are. They are of the app, so the densities of the
+ * kit do not reach them: the normal and the compact ones share these, and the touch one
+ * has its own. `--app-quiet` is how much is seen of what waits for the pointer: a finger
+ * never rests on anything, so with that density it is always there.
+ */
+:root {
+	--app-size-bar: 3rem;
+	--app-size-bar-tabs: 3rem;
+
+	/* the buttons at the end of the title bar, twice: what is in its middle leaves
+	   as much on each side */
+	--app-size-bar-ends: 39rem;
+	--app-size-button: 1.75rem;
+	--app-size-chip: 1.5rem;
+	--app-size-group: 2rem;
+	--app-size-list-row: 1.75rem;
+	--app-size-pane-head: 1.875rem;
+	--app-size-rail: 4rem;
+	--app-size-row: 1.625rem;
+	--app-size-row-button: 1.25rem;
+	--app-size-search: 2.25rem;
+	--app-size-search-field: 2.25rem;
+	--app-size-search-row: 2rem;
+	--app-size-status: 2.125rem;
+	--app-size-status-item: 1.75rem;
+	--app-size-tab: 2.5rem;
+	--app-size-tab-min: 6.5rem;
+	--app-size-tab-side: 3.25rem;
+	--app-size-tab-nested: 2.125rem;
+	--app-size-tile: 2.75rem;
+	--app-size-tile-avatar: 2.25rem;
+	--app-size-tile-icon: 1.375rem;
+	--app-size-viewer-bar: 2.75rem;
+	--app-size-window-button: 2.875rem;
+	--app-quiet: 0;
+
+	&[data-density='compact'] {
+		--app-size-bar: 2.5rem;
+		--app-size-search: 1.875rem;
+		--app-size-rail: 3.375rem;
+		--app-size-tile: 2.375rem;
+		--app-size-tile-avatar: 1.875rem;
+		--app-size-tile-icon: 1.25rem;
+	}
+
+	&[data-density='touch'] {
+		--app-size-rail: 4.25rem;
+		--app-size-tile: 3rem;
+		--app-size-bar: 3.5rem;
+		--app-size-bar-tabs: 3.75rem;
+		--app-size-bar-ends: 48.5rem;
+		--app-size-button: 2.5rem;
+		--app-size-chip: 2.5rem;
+		--app-size-group: 2.5rem;
+		--app-size-list-row: 2.5rem;
+		--app-size-pane-head: 2.75rem;
+		--app-size-row: 2.5rem;
+		--app-size-row-button: 2.25rem;
+		--app-size-search: 2.75rem;
+		--app-size-search-field: 3rem;
+		--app-size-search-row: 2.75rem;
+		--app-size-status: 2.75rem;
+		--app-size-status-item: 2.5rem;
+		--app-size-tab: 3rem;
+		--app-size-tab-min: 7rem;
+		--app-size-tab-side: 4rem;
+		--app-size-tab-nested: 3rem;
+		--app-size-viewer-bar: 3.25rem;
+		--app-size-window-button: 3.5rem;
+		--app-quiet: 1;
+	}
+}
+
+/*
+ * A window made of a material of the system (mica, acrylic): the page lets it show
+ * through, and so do the bars around what is worked on and the toasts, as much as
+ * the settings say (`--app-backdrop-*`, of AppLayout). Documents and cards keep their
+ * own ground, and so do terminals and the workspace unless they are asked to let it
+ * through too (`data-backdrop-content`): text is read on something still.
+ */
+:root[data-backdrop] {
+	--app-page-solid: var(--ui-color-page);
+	--app-ground-solid: var(--ui-color-background);
+	--ui-toast-material: var(--app-backdrop-toasts, 80%);
+
+	/* what floats blurs what is under it only over a solid page: it is given one, its
+	   own size (`glass-backing.ts`) */
+	--ui-glass-backing: var(--app-page-solid);
+	--ui-material-motion: 0s;
+	--ui-material-ask: 100%;
+
+	background: transparent;
+
+	& body {
+		background: transparent;
+	}
+
+	& #app {
+		--ui-color-page: color-mix(
+			in srgb,
+			var(--app-page-solid) var(--app-backdrop-bars, 60%),
+			transparent
+		);
+	}
+
+	&[data-backdrop-content] {
+		--app-content-ground: color-mix(
+			in srgb,
+			var(--app-ground-solid) var(--app-backdrop-content, 80%),
+			transparent
+		);
+	}
+}
+
+/* xterm keeps a black sheet under its text, which its own ground covers: with no
+   ground of its own, the sheet goes too */
+:root[data-backdrop-content] .xterm .xterm-viewport {
+	background-color: transparent;
+}
+
+/* while something is dragged, all of the page is under it: the pointer holds it, and
+   what a tooltip or the card of a tab says is in the way */
+:root[data-dragging] {
+	& * {
+		cursor: grabbing !important;
+	}
+
+	& [popover][aria-hidden]:not([data-ghost]) {
+		display: none;
+	}
+}

@@ -1,0 +1,67 @@
+.root {
+	display: grid;
+	flex: none;
+	grid-template-columns: repeat(5, 1fr);
+	gap: var(--ui-space-4);
+	padding-block-end: var(--ui-space-8);
+	border-block-end: 1px solid var(--ui-color-line-soft);
+
+	&[data-compact] {
+		display: flex;
+	}
+
+	& > span:last-child {
+		[data-compact] > & {
+			margin-inline-start: auto;
+		}
+	}
+}
+
+.action {
+	display: grid;
+	gap: var(--ui-space-4);
+	justify-items: center;
+	align-content: start;
+	inline-size: 100%;
+	block-size: 100%;
+	padding: var(--ui-space-8) var(--ui-space-2);
+	color: var(--ui-color-foreground);
+	font: inherit;
+	font-size: var(--ui-font-size-11);
+	line-height: 1.2;
+	text-align: center;
+	background: transparent;
+	border: 0;
+	border-radius: var(--ui-radius-control);
+	cursor: default;
+	transition: background-color var(--ui-duration-fast);
+
+	[data-compact] & {
+		display: inline-flex;
+		align-items: center;
+		align-content: normal;
+		inline-size: auto;
+		block-size: auto;
+		padding: var(--ui-space-6) var(--ui-space-10);
+		font-size: var(--ui-font-size-13);
+	}
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+
+	/* the one that does both stands apart from the ones that do one */
+	[data-compact] &[data-action='sync'] {
+		color: var(--ui-color-primary-foreground);
+		background: var(--ui-color-primary-fill);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+
+	&:disabled {
+		opacity: 0.4;
+		pointer-events: none;
+	}
+}

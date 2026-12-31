@@ -1,0 +1,52 @@
+{
+	"id": "solarized-light",
+	"ansi": {
+		"black": "#073642",
+		"red": "#dc322f",
+		"green": "#859900",
+		"yellow": "#b58900",
+		"blue": "#268bd2",
+		"magenta": "#d33682",
+		"cyan": "#2aa198",
+		"white": "#eee8d5",
+		"brightBlack": "#002b36",
+		"brightRed": "#cb4b16",
+		"brightGreen": "#586e75",
+		"brightYellow": "#657b83",
+		"brightBlue": "#839496",
+		"brightMagenta": "#6c71c4",
+		"brightCyan": "#93a1a1",
+		"brightWhite": "#fdf6e3"
+	},
+	"colors": {
+		"background": "#fdf6e3",
+		"page": "#eee8d5",
+		"surface": "#eee8d5",
+		"foreground": "#657b83",
+		"border": "#ddd6c1",
+		"accent": "#268bd2",
+		"success": "#859900",
+		"warning": "#b58900",
+		"danger": "#dc322f",
+		"info": "#2aa198"
+	},
+	"name": "Solarized Light",
+	"syntax": {
+		"comment": "#93a1a1",
+		"keyword": "#859900",
+		"string": "#2aa198",
+		"number": "#d33682",
+		"type": "#cb4b16",
+		"function": "#268bd2",
+		"name": "#268bd2",
+		"meta": "#859900",
+		"invalid": "#dc322f",
+		"constant": "#b58900",
+		"decorator": "#268bd2",
+		"tag": "#268bd2",
+		"attribute": "#93a1a1",
+		"punctuation": "#657b83",
+		"regexp": "#dc322f"
+	},
+	"type": "light"
+}

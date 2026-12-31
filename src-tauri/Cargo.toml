@@ -1,0 +1,114 @@
+[package]
+name = "vektora"
+version = "0.3.0"
+description = "A lightweight terminal and agent workbench built on your own harnesses"
+edition = "2021"
+license = "MIT-0"
+default-run = "vektora"
+
+[lib]
+name = "vektora_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "vektora"
+path = "src/main.rs"
+
+# the commands of the app for a shell: a program of the console, which a shell waits for
+[[bin]]
+name = "vektora-cli"
+path = "src/bin/vektora-cli.rs"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
+
+[build-dependencies]
+tauri-build = { version = "2.8.1", features = [] }
+
+[dependencies]
+base64 = "0.23.1"
+bytes = "1.12.2"
+chrono = { version = "0.4.46", default-features = false, features = ["clock", "std"] }
+dirs = "7.0.0"
+flate2 = "1.1.11"
+fontdb = "0.24.0"
+futures-util = { version = "0.3.34", default-features = false, features = ["sink", "std"] }
+getrandom = "0.4.4"
+aes-gcm = { version = "0.11", default-features = false, features = ["aes", "alloc"] }
+scrypt = { version = "0.12", default-features = false }
+hmac = { version = "0.13", default-features = false }
+hyper = { version = "1.13.1", default-features = false, features = ["client", "http1", "http2"] }
+hyper-util = { version = "0.1.22", default-features = false, features = ["tokio"] }
+keyring = { version = "3", features = ["windows-native", "apple-native", "sync-secret-service"] }
+md-5 = { version = "0.11", default-features = false }
+p12-keystore = "0.4.4"
+parking_lot = "0.13.0"
+pkcs8 = { version = "0.11", default-features = false, features = ["encryption", "pem"] }
+png = "0.18.1"
+portable-pty = "0.9.0"
+prost-reflect = { version = "0.16.5", default-features = false, features = ["serde"] }
+protox = { version = "0.10.0", default-features = false }
+# the domains names are given under (`com`, `co.uk`): no cookie is of one
+psl = "2.1"
+rfd = "0.18.0"
+# only the packets of MQTT are taken from it: the connection is of the app
+rumqttc = { version = "0.25.1", default-features = false }
+rustls-native-certs = "0.8.5"
+rustls-platform-verifier = "0.7.1"
+schemars = "1.2.3"
+# checks the spelling with the dictionaries of Hunspell
+spellbook = "0.4.2"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["raw_value"] }
+tauri = { version = "2.13.1", features = ["tray-icon"] }
+tauri-plugin-autostart = "2.7.0"
+tauri-plugin-notification = "2.8.1"
+tempfile = "3.27.0"
+thiserror = "2.0.21"
+tokio = { version = "1.55.0", default-features = false, features = ["io-util", "macros", "net", "rt", "sync", "time"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws_lc_rs", "tls12"] }
+tokio-tungstenite = { version = "0.30.0", default-features = false, features = ["handshake"] }
+tonic = { version = "0.14.11", default-features = false }
+tower-service = "0.3.3"
+trash = "5.4.2"
+rquickjs = "0.15.0"
+# its connection is of the app (`http_net`), through what it does not promise to keep:
+# a minor version is looked at before it is taken
+ureq = { version = "~3.6", default-features = false, features = ["platform-verifier", "rustls", "socks-proxy"] }
+url = "2.5.9"
+which = "8.0.7"
+x509-cert = { version = "0.3", default-features = false, features = ["pem"] }
+notify = "9"
+sha1 = "0.11"
+sha2 = "0.11"
+tokio-postgres = { version = "0.7.19", default-features = false, features = ["runtime"] }
+tiberius = { version = "0.13.0", default-features = false, features = ["tds80", "rustls"] }
+mysql_async = { version = "0.37.1", default-features = false, features = ["minimal-rust", "rustls-tls", "aws-lc-rs", "tls12"] }
+rusqlite = { version = "0.44.0", default-features = false, features = ["bundled", "column_decltype"] }
+mongodb = { version = "3.11.0", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls", "dns-resolver"] }
+redis = { version = "1.8.5", default-features = false, features = ["aio", "tokio-comp"] }
+tokio-util = { version = "0.7", default-features = false, features = ["compat"] }
+async-trait = "0.1"
+
+[dev-dependencies]
+pkcs8 = { version = "0.11", default-features = false, features = ["encryption", "getrandom", "pem"] }
+rcgen = { version = "0.14", default-features = false, features = ["aws_lc_rs"] }
+tonic = { version = "0.14.11", default-features = false, features = ["codegen", "router", "server", "transport"] }
+tonic-reflection = { version = "0.14.11", default-features = false, features = ["server"] }
+
+[target."cfg(not(windows))".dependencies]
+sysinfo = "0.40.5"
+
+[target."cfg(windows)".dependencies]
+ntapi = "0.4.3"
+# the web view of the system, to hear of its processes that end
+webview2-com = "0.39.1"
+windows-core = "0.62.2"
+# what the web view is told in: the version it is written with
+windows = { version = "0.62.2", default-features = false, features = ["Win32_Foundation", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+odbc-api = { version = "30.1.0", default-features = false, features = ["odbc_version_3_80"] }
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Globalization", "Win32_Graphics_Gdi", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock", "Win32_Security", "Win32_System_Console", "Win32_System_DataExchange", "Win32_System_JobObjects", "Win32_System_Memory", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }

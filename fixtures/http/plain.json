@@ -1,0 +1,53 @@
+{
+	"requests": [
+		{
+			"id": "",
+			"name": "GET https://{{host}}{{path}}/users",
+			"line": 4,
+			"method": "GET",
+			"url": "https://{{host}}{{path}}/users",
+			"headers": [["Accept", "application/json"]],
+			"body": null,
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "",
+			"timeoutMs": null,
+			"follow": false
+		},
+		{
+			"id": "",
+			"name": "Create",
+			"line": 10,
+			"method": "POST",
+			"url": "https://{{host}}/users",
+			"headers": [["Content-Type", "application/json"]],
+			"body": "{\n  \"name\": \"Ana\"\n}",
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "",
+			"timeoutMs": null,
+			"follow": false
+		},
+		{
+			"id": "",
+			"name": "GET https://example.com/a b",
+			"line": 19,
+			"method": "GET",
+			"url": "https://example.com/a b",
+			"headers": [],
+			"body": null,
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "",
+			"timeoutMs": null,
+			"follow": false
+		}
+	],
+	"variables": [
+		["host", "api.example.com"],
+		["path", "/v1"]
+	]
+}

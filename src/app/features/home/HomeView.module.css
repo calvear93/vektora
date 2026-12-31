@@ -1,0 +1,317 @@
+/* what a window shows with no tab open */
+.home {
+	block-size: 100%;
+	overflow: hidden auto;
+	background: var(--app-content-ground, var(--ui-color-background));
+	animation: home-in var(--ui-duration-normal) var(--ui-easing-default);
+	container-type: inline-size;
+}
+
+.inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-24);
+	max-inline-size: 64rem;
+	margin-inline: auto;
+	padding: var(--ui-space-48) var(--ui-space-32) var(--ui-space-32);
+}
+
+.head {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-4);
+}
+
+.title {
+	margin: 0;
+	font-weight: 600;
+	font-size: var(--ui-font-size-28);
+	letter-spacing: -0.02em;
+}
+
+.lead {
+	margin: 0;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-14);
+}
+
+/* what to start from */
+.tiles {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--ui-space-12);
+
+	@container (inline-size < 46rem) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	@container (inline-size < 24rem) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.tile {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-12);
+	align-items: flex-start;
+	padding: var(--ui-space-16);
+	color: var(--ui-color-foreground);
+	font: inherit;
+	text-align: start;
+	background: var(--ui-color-card);
+	border: 1px solid var(--ui-color-line-soft);
+	border-radius: var(--ui-radius-surface);
+	cursor: default;
+	transition:
+		border-color var(--ui-duration-fast),
+		box-shadow var(--ui-duration-fast),
+		transform var(--ui-duration-fast);
+
+	:root[data-motion='reduce'] &:hover {
+		transform: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:root:not([data-motion]) &:hover {
+			transform: none;
+		}
+	}
+
+	&:hover {
+		border-color: var(--ui-color-line);
+		box-shadow: var(--ui-shadow-sm);
+		transform: translateY(-1px);
+	}
+
+	&:active {
+		box-shadow: none;
+		transform: none;
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: 2px;
+	}
+}
+
+.tileIcon {
+	display: grid;
+	color: var(--ui-color-control-checked);
+	background: color-mix(
+		in srgb,
+		var(--ui-color-control-checked) 12%,
+		transparent
+	);
+	border-radius: var(--ui-radius-base);
+	place-items: center;
+	inline-size: 2.25rem;
+	block-size: 2.25rem;
+}
+
+.tileText {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-2);
+	min-inline-size: 0;
+	max-inline-size: 100%;
+}
+
+.tileLabel {
+	font-weight: 600;
+	font-size: var(--ui-font-size-14);
+}
+
+.tileHint {
+	overflow: hidden;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.keys {
+	position: absolute;
+	inset-block-start: var(--ui-space-16);
+	inset-inline-end: var(--ui-space-16);
+	padding: var(--ui-space-2) var(--ui-space-6);
+	color: var(--ui-color-foreground-soft);
+	font: inherit;
+	font-size: var(--ui-font-size-11);
+	background: var(--ui-color-muted);
+	border-radius: var(--ui-radius-base);
+}
+
+/* the other shells a terminal can run */
+.shells {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-8);
+	align-items: center;
+}
+
+.shell {
+	display: inline-flex;
+	gap: var(--ui-space-6);
+	align-items: center;
+}
+
+.shellsLabel {
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-12);
+}
+
+.lists {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--ui-space-24);
+	align-items: start;
+
+	@container (inline-size < 54rem) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-6);
+	min-inline-size: 0;
+}
+
+.listHead {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	min-block-size: 1.75rem;
+}
+
+.listTitle {
+	flex: 1;
+	margin: 0;
+	color: var(--ui-color-foreground-soft);
+	font-weight: 600;
+	font-size: var(--ui-font-size-12);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.listEmpty {
+	margin: 0;
+	padding: var(--ui-space-12);
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-13);
+	border: 1px dashed var(--ui-color-line-soft);
+	border-radius: var(--ui-radius-base);
+}
+
+.rows {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.row {
+	position: relative;
+	display: flex;
+	align-items: center;
+	border-radius: var(--ui-radius-base);
+	transition: background-color var(--ui-duration-fast);
+
+	&:hover,
+	&:focus-within {
+		background: var(--ui-color-hover);
+	}
+}
+
+.rowMain {
+	display: flex;
+	flex: 1;
+	gap: var(--ui-space-10);
+	align-items: center;
+	min-inline-size: 0;
+	padding: var(--ui-space-8);
+	color: var(--ui-color-foreground);
+	font: inherit;
+	text-align: start;
+	background: transparent;
+	border: 0;
+	border-radius: inherit;
+	cursor: default;
+
+	& > svg {
+		flex: none;
+		color: var(--ui-color-foreground-soft);
+	}
+
+	&:disabled {
+		opacity: 0.55;
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}
+
+.rowText {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-inline-size: 0;
+}
+
+.rowName,
+.rowHint {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.rowName {
+	font-size: var(--ui-font-size-13);
+}
+
+.rowHint {
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-12);
+}
+
+/* what a row does, said as the pointer comes over it */
+.rowGo {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-4);
+	align-items: center;
+	color: var(--ui-color-control-checked);
+	font-size: var(--ui-font-size-12);
+	opacity: 0;
+	transition: opacity var(--ui-duration-fast);
+
+	.row:hover &,
+	.rowMain:focus-visible & {
+		opacity: 1;
+	}
+}
+
+.rowAction {
+	flex: none;
+	opacity: var(--app-quiet);
+	transition: opacity var(--ui-duration-fast);
+	margin-inline-end: var(--ui-space-4);
+
+	.row:hover &,
+	&:focus-visible {
+		opacity: 1;
+	}
+}
+
+@keyframes home-in {
+	from {
+		transform: translateY(0.375rem);
+		opacity: 0;
+	}
+}

@@ -1,0 +1,35 @@
+.root {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	overflow: hidden;
+	container-type: size;
+	pointer-events: none;
+}
+
+.ghost {
+	position: absolute;
+	overflow: hidden;
+	color: color-mix(in srgb, var(--ui-color-foreground) 48%, transparent);
+	white-space: pre;
+	max-inline-size: 100%;
+}
+
+.menu {
+	/* where the word begins, as far as the list fits */
+	--wide: min(var(--app-suggest-wide), 100% - var(--ui-space-16));
+
+	position: absolute;
+	inset-inline-start: max(
+		var(--ui-space-8),
+		min(var(--at) - 2.5rem, 100% - var(--wide) - var(--ui-space-8))
+	);
+
+	/* with its panel beside it */
+	&:has([data-completion-detail]) {
+		--wide: min(
+			var(--app-suggest-wide) + 15rem + var(--ui-space-6),
+			100% - var(--ui-space-16)
+		);
+	}
+}

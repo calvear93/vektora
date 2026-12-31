@@ -1,0 +1,74 @@
+/* The look of a table of the kit. DataTable imports these classes too, so both stay one. */
+@layer ui.components {
+	.root {
+		--ui-table-cell-padding: var(--ui-space-10) var(--ui-space-14);
+		--ui-table-header-padding: var(--ui-space-8) var(--ui-space-14);
+
+		inline-size: 100%;
+		overflow-x: auto;
+		font-family: var(--ui-font-body);
+	}
+
+	.compact {
+		--ui-table-cell-padding: var(--ui-space-6) var(--ui-space-8);
+		--ui-table-header-padding: var(--ui-space-6) var(--ui-space-8);
+	}
+
+	.table {
+		color: var(--ui-color-foreground);
+		font-size: var(--ui-font-size-14);
+		border-collapse: separate;
+		border-spacing: 0;
+		inline-size: 100%;
+	}
+
+	.caption {
+		font-weight: bold;
+		font-size: var(--ui-font-size-14);
+		text-align: start;
+		padding-block-end: var(--ui-space-10);
+	}
+
+	.header {
+		padding: var(--ui-table-header-padding);
+		color: var(--ui-color-foreground-soft);
+		font-weight: 500;
+		font-size: var(--ui-font-size-12);
+		white-space: nowrap;
+		text-align: start;
+		background-color: var(--ui-color-table-head);
+		border-block-end: 1px solid var(--ui-color-line);
+	}
+
+	.cell {
+		padding: var(--ui-table-cell-padding);
+		vertical-align: top;
+		border-block-end: 1px solid var(--ui-color-line-soft);
+	}
+
+	.row {
+		transition: background-color var(--ui-duration-fast)
+			var(--ui-easing-default);
+
+		&:hover {
+			background-color: color-mix(
+				in srgb,
+				var(--ui-color-secondary) 35%,
+				var(--ui-color-card)
+			);
+		}
+
+		&:last-child > .cell {
+			border-block-end: 0;
+		}
+	}
+}
+
+/* on paper (styles/print.css has the rules of the whole page) */
+@layer ui.components {
+	@media print {
+		.root {
+			overflow-x: visible;
+		}
+	}
+}

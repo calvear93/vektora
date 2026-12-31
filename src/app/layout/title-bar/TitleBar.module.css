@@ -1,0 +1,73 @@
+.bar {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-4);
+	align-items: center;
+	block-size: var(--app-size-bar);
+	border-block-end: 1px solid var(--app-edge);
+
+	/* the frame is one: what is set into it has its own edges */
+	[data-tabs='rail'] > &,
+	[data-surface='islands'] > & {
+		border-block-end-color: transparent;
+	}
+
+	background: var(--app-bar-ground, var(--ui-color-page));
+	user-select: none;
+
+	/* with the tabs along it, it is as tall as they need to be pressed with ease */
+	&:has([role='tablist']) {
+		block-size: var(--app-size-bar-tabs);
+	}
+}
+
+/* the two sides of the search take the same room, whatever each holds: it is in the
+   middle of the window. With the tabs along the bar, they take what they need */
+.side {
+	display: flex;
+	flex: 1 1 0;
+	gap: var(--ui-space-4);
+	align-items: center;
+	align-self: stretch;
+	min-inline-size: max-content;
+
+	.bar:has([role='tablist']) > & {
+		display: contents;
+	}
+}
+
+.actions {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-2);
+	align-items: center;
+	padding-inline: var(--ui-space-8) var(--ui-space-4);
+}
+
+/* how the window is laid out: each of these has its shortcut, and is in the search */
+.layout {
+	display: flex;
+	gap: var(--ui-space-2);
+	align-items: center;
+
+	/* a narrow window with the tabs along the bar gives them this room */
+	@media (width < 48rem) {
+		.bar:has([role='tablist']) & {
+			display: none;
+		}
+	}
+}
+
+/* over the rail of icons: what is after it starts where the content does */
+.corner {
+	flex: none;
+	align-self: stretch;
+	inline-size: var(--app-size-rail);
+}
+
+/* the empty parts of the bar: what the person drags the window by */
+.spacer {
+	flex: 1;
+	align-self: stretch;
+	min-inline-size: var(--ui-space-16);
+}

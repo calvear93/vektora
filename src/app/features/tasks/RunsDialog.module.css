@@ -1,0 +1,121 @@
+.layout {
+	display: grid;
+	grid-template-columns: minmax(12rem, 17rem) minmax(0, 1fr);
+	gap: var(--ui-space-16);
+	min-block-size: 20rem;
+	max-block-size: 64vh;
+}
+
+.runs {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-2);
+	min-block-size: 0;
+	margin: 0;
+	padding: 0;
+	padding-inline-end: var(--ui-space-8);
+	overflow: hidden auto;
+	list-style: none;
+	border-inline-end: 1px solid var(--ui-color-line-soft);
+}
+
+.run {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: var(--ui-space-2) var(--ui-space-8);
+	align-items: center;
+	padding: var(--ui-space-6) var(--ui-space-8);
+	color: var(--ui-color-foreground);
+	font: inherit;
+	font-size: var(--ui-font-size-13);
+	text-align: start;
+	background: transparent;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	cursor: default;
+	inline-size: 100%;
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+
+	&[aria-current='true'] {
+		background: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: -2px;
+	}
+}
+
+.name {
+	overflow: hidden;
+	font-weight: 500;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.when {
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+
+	.run & {
+		grid-column: 1 / -1;
+	}
+}
+
+.end {
+	padding: var(--ui-space-8);
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	text-align: center;
+}
+
+.detail {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-8);
+	min-block-size: 0;
+	min-inline-size: 0;
+}
+
+.head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-8);
+	align-items: center;
+
+	& .when {
+		flex: 1;
+	}
+}
+
+.said,
+.empty {
+	margin: 0;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-13);
+}
+
+.log {
+	flex: 1;
+	min-block-size: 8rem;
+	margin: 0;
+	padding: var(--ui-space-12);
+	overflow: auto;
+	font-size: var(--ui-font-size-12);
+	font-family: var(
+		--ui-font-mono,
+		ui-monospace,
+		'Cascadia Mono',
+		consolas,
+		monospace
+	);
+	line-height: 1.5;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	background: var(--ui-color-background);
+	border: 1px solid var(--ui-color-line-soft);
+	border-radius: var(--ui-radius-base);
+}

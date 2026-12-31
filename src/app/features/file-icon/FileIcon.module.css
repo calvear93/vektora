@@ -1,0 +1,21 @@
+.icon {
+	--side: 16px;
+
+	flex: none;
+	inline-size: var(--side);
+	block-size: var(--side);
+
+	&[data-size='xs'] {
+		--side: 14px;
+	}
+
+	&[data-size='md'] {
+		--side: 20px;
+	}
+
+	/* the blues and the greys of the set are drawn for both pages: on a dark one they
+	   are lifted a little, to be read as easily */
+	:root[data-theme='dark'] &[data-pack='symbols'] {
+		filter: brightness(1.22);
+	}
+}

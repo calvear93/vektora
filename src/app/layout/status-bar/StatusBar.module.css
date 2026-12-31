@@ -1,0 +1,733 @@
+.bar {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-8);
+	align-items: center;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	white-space: nowrap;
+	background: var(--app-bar-ground, var(--ui-color-page));
+	user-select: none;
+	block-size: var(--app-size-status);
+	padding-inline: var(--ui-space-6);
+	border-block-start: 1px solid var(--app-edge);
+	font-variant-numeric: tabular-nums;
+	container-type: inline-size;
+
+	[data-tabs='rail'] > &,
+	[data-surface='islands'] > & {
+		border-block-start-color: transparent;
+	}
+}
+
+/* what goes together, on a ground of its own; one with nothing to say takes no room */
+.group {
+	display: flex;
+	flex: none;
+	align-items: center;
+	background: var(--ui-color-hover);
+	border-radius: 99px;
+
+	&:empty {
+		display: none;
+	}
+
+	/* as the branch: what is under the pointer has the shape of what holds it */
+	& :is(.item, .count) {
+		padding-inline: var(--ui-space-8);
+		border-radius: 99px;
+	}
+
+	& .item:focus-visible {
+		outline-offset: -2px;
+	}
+}
+
+/* the branch: the first thing looked for, so it has a colour */
+.item.branch {
+	--branch: var(--ui-accent-orange);
+
+	max-inline-size: 26rem;
+	padding-inline: var(--ui-space-10);
+	color: var(--ui-color-foreground);
+	font-weight: var(--ui-font-weight-medium);
+	background: var(--ui-color-hover);
+	border-radius: 99px;
+
+	:root[data-theme='dark'] & {
+		--branch: color-mix(in srgb, var(--ui-accent-orange) 65%, #ffb46b);
+	}
+
+	& svg {
+		color: var(--branch);
+	}
+
+	&:hover,
+	&[aria-expanded='true'] {
+		background: color-mix(in srgb, var(--branch) 16%, transparent);
+	}
+
+	/* one the person wants to be told about is seen from afar */
+	&[data-sensitive='text'] {
+		color: var(--ui-color-warning-text);
+		background: color-mix(in srgb, var(--branch) 20%, transparent);
+
+		&:hover,
+		&[aria-expanded='true'] {
+			background: color-mix(in srgb, var(--branch) 30%, transparent);
+		}
+	}
+
+	& [data-shield] {
+		display: inline-flex;
+		flex: none;
+	}
+
+	& :is(ins, del) {
+		flex: none;
+		text-decoration: none;
+	}
+
+	& ins {
+		color: var(--ui-color-success-text);
+	}
+
+	& del {
+		color: var(--ui-color-danger-text);
+	}
+}
+
+/* the branch and its remote; in the small look, one thing in two parts */
+.repo {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-4);
+	align-items: center;
+
+	&:empty {
+		display: none;
+	}
+
+	&[data-compact] {
+		gap: 0;
+
+		& > .sync {
+			border-radius: 0 99px 99px 0;
+			border-inline-start: 1px solid var(--ui-color-line-soft);
+		}
+
+		& .branch:not(:only-child),
+		&:has(> .sync) .branch {
+			border-start-end-radius: 0;
+			border-end-end-radius: 0;
+		}
+	}
+}
+
+.item.sync {
+	gap: var(--ui-space-4);
+	padding-inline: var(--ui-space-8);
+	background: var(--ui-color-hover);
+	border-radius: 99px;
+
+	&:hover {
+		background: color-mix(
+			in srgb,
+			var(--ui-color-foreground) 14%,
+			transparent
+		);
+	}
+
+	&[data-busy] {
+		opacity: 1;
+
+		& svg {
+			animation: git-sync-turn 1s linear infinite;
+		}
+	}
+}
+
+@keyframes git-sync-turn {
+	to {
+		transform: rotate(1turn);
+	}
+}
+
+/* the figures of a full bar need the room before the shape does */
+@container (inline-size < 80rem) {
+	.group :is(.item, .count) {
+		padding-inline: var(--ui-space-6);
+	}
+}
+
+/* what is known by looking at the terminal gives its place first */
+@container (inline-size < 72rem) {
+	.item[data-priority='first'] {
+		display: none;
+	}
+}
+
+/* a narrow window keeps what matters most */
+@container (inline-size < 60rem) {
+	.item[data-priority='low'] {
+		display: none;
+	}
+}
+
+/* and narrower, what is at the end of the bar is not pushed out of the window */
+@container (inline-size < 58rem) {
+	.count:not([data-failed]),
+	.sessions {
+		display: none;
+	}
+}
+
+.command {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	padding-inline: var(--ui-space-6);
+}
+
+.spacer {
+	flex: 1;
+}
+
+.count {
+	display: inline-flex;
+	flex: none;
+	gap: var(--ui-space-4);
+	align-items: center;
+	padding-inline: var(--ui-space-6);
+	border-radius: var(--ui-radius-base);
+
+	& svg {
+		inline-size: var(--ui-size-icon-sm);
+		block-size: var(--ui-size-icon-sm);
+	}
+
+	&[data-failed] {
+		color: var(--ui-color-danger-text);
+	}
+}
+
+/* a small button of the bar: what it says, and what it opens */
+.item {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-6);
+	align-items: center;
+	max-inline-size: 18rem;
+	padding: 0 var(--ui-space-6);
+	color: inherit;
+	font: inherit;
+	background: transparent;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	cursor: default;
+	transition:
+		background-color var(--ui-duration-fast),
+		color var(--ui-duration-fast);
+	block-size: var(--app-size-status-item);
+	font-variant-numeric: inherit;
+
+	/* a text longer than its button is cut, and covers nothing beside it */
+	& > span:not([class]) {
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	& svg {
+		flex: none;
+		inline-size: var(--ui-size-icon-sm);
+		block-size: var(--ui-size-icon-sm);
+	}
+
+	/* what only tells something does not answer to the pointer */
+	&:is(a, button, [role='button']):hover,
+	&[aria-expanded='true'] {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+
+	&:disabled {
+		opacity: 0.4;
+		pointer-events: none;
+	}
+
+	/* something happened: it is said until it is looked at */
+	&[data-news] {
+		color: var(--ui-color-control-checked);
+		font-weight: 600;
+	}
+}
+
+/* how much of the session is used: it stands out as it runs out */
+.item[data-usage='warning'] {
+	color: var(--ui-color-warning-text);
+}
+
+.item[data-usage='danger'] {
+	color: var(--ui-color-danger-text);
+	font-weight: 600;
+}
+
+/* how full: the ring closes in the accent, and changes as it runs out */
+.item > .ring {
+	--ring: var(--ui-color-control-checked);
+
+	transform: rotate(-90deg);
+	fill: none;
+	stroke: var(--ring);
+	stroke-width: 2.5px;
+	inline-size: 1.125rem;
+	block-size: 1.125rem;
+
+	[data-usage='warning'] > & {
+		--ring: var(--ui-color-warning-base);
+	}
+
+	[data-usage='danger'] > & {
+		--ring: var(--ui-color-danger-base);
+	}
+
+	& :first-child {
+		opacity: 0.25;
+	}
+
+	& [data-full] {
+		transition: stroke-dasharray var(--ui-duration-normal);
+	}
+}
+
+/* the session of the subscription, apart from the context of an agent */
+.item[data-ring='session'][data-usage='brand'] > .ring {
+	--ring: var(--ui-accent-purple);
+}
+
+.item[data-kind='agents']:not([data-usage]) > svg {
+	color: var(--ui-color-control-checked);
+}
+
+.item > .memory {
+	color: var(--ui-color-success-text);
+	margin-inline-start: var(--ui-space-4);
+}
+
+/* the last minutes, as small as a word */
+.item > .spark {
+	inline-size: 2.75rem;
+	block-size: 0.875rem;
+	overflow: visible;
+	fill: none;
+	stroke: var(--ui-color-control-checked);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 1.5px;
+
+	& [data-area] {
+		opacity: 0.18;
+		fill: var(--ui-color-control-checked);
+		stroke: none;
+	}
+}
+
+/* a figure that changes by itself: what follows it does not move */
+.figure {
+	min-inline-size: 2.5rem;
+	text-align: end;
+}
+
+.charts {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-20);
+	padding-block-end: var(--ui-space-8);
+}
+
+.limit {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-4);
+}
+
+/* what a terminal is, or runs: each with its name */
+.facts {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-8);
+	min-block-size: 0;
+	margin: 0;
+	overflow: hidden auto;
+	user-select: text;
+
+	& dt {
+		color: var(--ui-color-muted-foreground);
+		font-size: var(--ui-font-size-12);
+	}
+
+	& dd {
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+
+	& strong {
+		display: block;
+		font-weight: 600;
+	}
+}
+
+.path {
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-12);
+}
+
+.program {
+	display: inline-flex;
+	flex: none;
+	gap: var(--ui-space-4);
+	align-items: center;
+}
+
+/* the name of a profile is as long as its person wrote it: it is cut when there is no room */
+.shell {
+	min-inline-size: 0;
+
+	& > .item {
+		flex-shrink: 1;
+		min-inline-size: 0;
+		max-inline-size: 10rem;
+	}
+}
+
+.runtime > .item {
+	gap: var(--ui-space-8);
+	max-inline-size: none;
+}
+
+/* figures are never cut: a gigabyte takes the room it needs */
+.item.figures {
+	max-inline-size: none;
+}
+
+.warning {
+	display: flex;
+	gap: var(--ui-space-6);
+	align-items: center;
+	margin: 0;
+	color: var(--ui-color-warning-text);
+
+	& svg {
+		flex: none;
+	}
+}
+
+.itemText {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* the zoom: a step smaller, how large it is, a step larger */
+.zoom {
+	display: flex;
+	flex: none;
+	align-items: center;
+}
+
+.zoomRow {
+	display: flex;
+	gap: var(--ui-space-4);
+	align-items: center;
+}
+
+.zoomValue {
+	min-inline-size: 3rem;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+
+/* changes that are not committed */
+.dot {
+	flex: none;
+	background: var(--ui-color-warning-base);
+	border-radius: 50%;
+	inline-size: 0.375rem;
+	block-size: 0.375rem;
+}
+
+/* what a button of the bar opens */
+.panel {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-8);
+	max-block-size: min(26rem, 70vh);
+	color: var(--ui-color-foreground);
+	font-size: var(--ui-font-size-13);
+	white-space: normal;
+}
+
+/* a table is read whole: the popover gives it the room there is, and scrolls */
+.panel:has(> .table) {
+	max-block-size: none;
+}
+
+/* a panel with more to say than a list of names: the popover of the kit is narrow */
+.wide > [role='dialog'] {
+	inline-size: min(31rem, calc(100vw - var(--ui-space-16)));
+}
+
+.panelHead {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	min-block-size: var(--app-size-list-row);
+}
+
+.panelTitle {
+	flex: 1;
+	margin: 0;
+	font-weight: 600;
+	font-size: var(--ui-font-size-13);
+}
+
+.empty,
+.troubles {
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+
+	& ul {
+		display: grid;
+		gap: var(--ui-space-4);
+		padding: 0;
+		margin: var(--ui-space-4) 0 0;
+		list-style: none;
+	}
+
+	& li {
+		display: flex;
+		gap: var(--ui-space-12);
+		justify-content: space-between;
+	}
+
+	& time {
+		flex: none;
+		font-variant-numeric: tabular-nums;
+	}
+}
+
+.troublesTitle {
+	margin: 0;
+	color: var(--ui-color-foreground);
+	font-weight: var(--ui-font-weight-medium);
+	font-size: var(--ui-font-size-12);
+}
+
+.note {
+	margin: 0;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+}
+
+.rows {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-2);
+	min-block-size: 0;
+	margin: 0;
+	padding: 0;
+	overflow: hidden auto;
+	list-style: none;
+}
+
+.row {
+	display: flex;
+	flex: 1;
+	gap: var(--ui-space-8);
+	align-items: center;
+	inline-size: 100%;
+	min-inline-size: 0;
+	padding: var(--ui-space-6) var(--ui-space-8);
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	background: transparent;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	cursor: default;
+	transition: background-color var(--ui-duration-fast);
+
+	& > svg {
+		flex: none;
+		color: var(--ui-color-foreground-soft);
+	}
+
+	&:is(button):hover:not(:disabled) {
+		background: var(--ui-color-hover);
+	}
+
+	&[aria-current] {
+		font-weight: 600;
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}
+
+.rowText {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* a subagent at work, under the agent that started it */
+.worker {
+	display: flex;
+	gap: var(--ui-space-6);
+	align-items: center;
+	margin-block-start: var(--ui-space-4);
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-12);
+
+	& > span {
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+}
+
+.rowHint {
+	flex: none;
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-12);
+}
+
+.table {
+	font-size: var(--ui-font-size-12);
+	border-collapse: collapse;
+	inline-size: 100%;
+	font-variant-numeric: tabular-nums;
+
+	& th,
+	& td {
+		padding: var(--ui-space-4) var(--ui-space-6);
+		font-weight: normal;
+		text-align: end;
+		border-block-end: 1px solid var(--ui-color-line-soft);
+	}
+
+	& th:first-child {
+		max-inline-size: 11rem;
+		text-align: start;
+	}
+
+	& thead th {
+		color: var(--ui-color-foreground-soft);
+	}
+
+	& tbody tr:last-child > * {
+		border-block-end: 0;
+	}
+}
+
+.link {
+	display: flex;
+	gap: var(--ui-space-6);
+	align-items: center;
+	inline-size: 100%;
+	min-inline-size: 0;
+	padding: 0;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	background: transparent;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	cursor: default;
+
+	& > svg {
+		flex: none;
+	}
+
+	& > .rowText {
+		display: block;
+		white-space: nowrap;
+	}
+
+	&:hover {
+		color: var(--ui-color-control-checked);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}
+
+/* what was looked at of the connection with Claude, each as it is */
+.checks {
+	display: grid;
+	gap: var(--ui-space-6);
+	padding: 0;
+	margin: 0;
+	list-style: none;
+
+	& li {
+		display: flex;
+		gap: var(--ui-space-8);
+		align-items: center;
+	}
+
+	& svg {
+		flex: none;
+		color: var(--ui-color-success-text);
+	}
+
+	& [data-ok='false'] svg {
+		color: var(--ui-color-warning-text);
+	}
+}
+
+/* what Claude said went wrong, in its words */
+.said {
+	margin: 0;
+	overflow: hidden auto;
+	overflow-wrap: anywhere;
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-12);
+	max-block-size: 6rem;
+	user-select: text;
+}
+
+.actions {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	gap: var(--ui-space-8);
+	padding-block-start: var(--ui-space-4);
+}
+
+.branchCard {
+	display: grid;
+	gap: var(--ui-space-4);
+	padding: var(--ui-space-12);
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-13);
+	border-block-end: 1px solid var(--ui-color-line-soft);
+
+	& p {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--ui-space-8);
+		align-items: center;
+		margin: 0;
+	}
+
+	& strong {
+		color: var(--ui-color-foreground);
+	}
+}

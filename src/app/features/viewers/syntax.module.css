@@ -1,0 +1,31 @@
+/*
+ * The colours of code, for the editor and for the blocks of a Markdown page: the ones
+ * of the colour theme in use, or the tones of the kit without one.
+ */
+.syntax {
+	--syntax-comment: var(
+		--app-syntax-comment,
+		var(--ui-color-foreground-soft)
+	);
+	--syntax-keyword: var(--app-syntax-keyword, var(--ui-color-primary));
+	--syntax-string: var(--app-syntax-string, var(--ui-color-success-text));
+	--syntax-number: var(--app-syntax-number, var(--ui-color-warning-text));
+	--syntax-type: var(--app-syntax-type, var(--ui-color-info-text));
+	--syntax-name: var(--app-syntax-name, var(--ui-color-foreground));
+	--syntax-function: var(--app-syntax-function, var(--ui-color-link));
+	--syntax-meta: var(--app-syntax-meta, var(--ui-color-muted-foreground));
+	--syntax-invalid: var(--app-syntax-invalid, var(--ui-color-danger-text));
+
+	/* the parts a theme may say: one it does not takes the colour of another
+	   (SYNTAX_FALLBACK, in themes/theme.model.ts) */
+	--syntax-variable: var(--app-syntax-variable, var(--syntax-function));
+	--syntax-property: var(--app-syntax-property, var(--syntax-name));
+	--syntax-constant: var(--app-syntax-constant, var(--syntax-number));
+	--syntax-definition: var(--app-syntax-definition, var(--syntax-function));
+	--syntax-decorator: var(--app-syntax-decorator, var(--syntax-meta));
+	--syntax-tag: var(--app-syntax-tag, var(--syntax-keyword));
+	--syntax-attribute: var(--app-syntax-attribute, var(--syntax-type));
+	--syntax-operator: var(--app-syntax-operator, var(--syntax-meta));
+	--syntax-punctuation: var(--app-syntax-punctuation, var(--syntax-meta));
+	--syntax-regexp: var(--app-syntax-regexp, var(--syntax-string));
+}

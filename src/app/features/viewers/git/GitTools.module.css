@@ -1,0 +1,41 @@
+.tools {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-2);
+	align-items: center;
+}
+
+.totals {
+	display: inline-flex;
+	gap: var(--ui-space-6);
+	padding-inline: var(--ui-space-6);
+	font-size: var(--ui-font-size-12);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+
+	& [data-kind='added'] {
+		color: var(--ui-color-success-text);
+	}
+
+	& [data-kind='changed'] {
+		color: var(--ui-color-warning-text);
+	}
+
+	& [data-kind='removed'] {
+		color: var(--ui-color-danger-text);
+	}
+}
+
+.note {
+	padding-inline: var(--ui-space-6);
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	white-space: nowrap;
+}
+
+.against {
+	max-inline-size: 12rem;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8" />
+<title>Color en los menús</title>
+<link rel="stylesheet" href="base.css" />
+<script src="icons.js"></script><script src="base.js"></script>
+<style>
+	.grid { display: flex; flex-wrap: wrap; gap: 26px 22px; align-items: start; margin-block-start: 16px; }
+	.grid figure { margin: 0; } figcaption { margin-block-end: 8px; font-weight: 600; font-size: 13px; }
+	.menu .mark { display: grid; flex: none; place-items: center; inline-size: 18px; block-size: 18px; }
+	/* the tone is only of the icon: the words keep the ink */
+	[data-style='A'] .mark[data-t], [data-style='C'] .mark { color: var(--c); }
+	[data-style='B'] .menu .mark { inline-size: 26px; block-size: 26px; border-radius: 7px; background: var(--hover); } [data-style='B'] .mark svg { inline-size: 16px; }
+	[data-style='B'] .menu button { padding-block: 4px; } [data-style='B'] .menu .mark[data-t] { color: var(--c); background: color-mix(in srgb, var(--c) 15%, transparent); }
+	[data-style='D'] .menu button:is(:hover, :focus-visible) .mark { color: var(--c); }
+	.menu button.bad { color: var(--bad); } .menu button[aria-disabled] .mark { color: inherit !important; }
+	.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-block-start: 14px; } .legend span { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; } .legend i { inline-size: 12px; block-size: 12px; background: var(--c); border-radius: 4px; }
+</style>
+<body>
+<h1>Color en los íconos de los menús</h1>
+<p>Son los menús reales de la app. Elige un estilo y pasa el puntero por ellos. El color dice qué tipo de acción es, y es el mismo en toda la app.</p>
+<div class="row wrap" style="margin-block-start:16px" role="radiogroup" aria-label="Estilo" id="styles"></div>
+<p id="about"></p>
+<div class="legend" id="legend"></div>
+<div class="grid" id="menus" data-style="A"></div>
+<script>
+const TONES = { run: 'Ejecutar', agent: 'Agentes', term: 'Terminal', git: 'Git', open: 'Abrir e ir', new: 'Crear', star: 'Fijar y destacar', tool: 'Transformar', set: 'Configurar', bad: 'Quitar y borrar' };
+const STYLES = {
+	hoy: ['Como hoy', 'Todos los íconos del color del texto; solo lo que borra va en rojo.'],
+	A: ['A · Trazo con color', 'Recomendada. Tienen color las acciones con un tipo claro. Copiar, mover y plegar quedan neutros, para que el color ayude a encontrar.'],
+	B: ['B · Con fondo suave', 'El mismo color, con un cuadro detrás, como en Configuración. Se nota más y ocupa un poco más.'],
+	C: ['C · Todos con color', 'Ningún ícono queda neutro: copiar, mover y plegar también tienen el suyo. Más vivo, pero el color orienta menos.'],
+	D: ['D · Al pasar', 'Tranquilo en reposo: el color aparece donde está el puntero o el foco.'],
+};
+// [icon, tone, label, hint | '>' | 'sw', state]; a tone in brackets is only of the style with all of them
+const MENUS = {
+	Agente: [['play', 'run', 'Iniciar Claude'], ['play', 'run', 'Iniciar solo esta vez en modo', '>'], ['terminal', 'term', 'Abrir solo una terminal en su carpeta'], ['git-fork', 'git', 'Iniciar Claude en su propio worktree…'], 0, ['zap', 'agent', 'Entra en modo', '>'], ['pin', 'star', 'Fijar', 'sw'], ['arrow-up', '(set)', 'Subir', '', 'off'], ['arrow-down', '(set)', 'Bajar'], 0, ['settings', 'set', 'Configurar…']],
+	Archivo: [['file-text', 'open', 'Abrir'], ['columns', 'open', 'Abrir al lado'], ['file-diff', 'git', 'Ver sus cambios'], ['folder-open', 'open', 'Mostrar en el Explorador'], ['terminal', 'term', 'Terminal aquí'], ['messages-square', 'agent', 'Pasar a un agente', 'Alt+K'], 0, ['file-plus', 'new', 'Archivo nuevo…'], ['folder-plus', 'new', 'Carpeta nueva…'], 0, ['copy', '(open)', 'Copiar', 'Ctrl+C'], ['list-tree', '(open)', 'Copiar la ruta relativa'], ['edit', 'tool', 'Cambiar nombre…', 'F2'], 0, ['trash', 'bad', 'Eliminar', 'Supr']],
+	Editor: [['scissors', '(tool)', 'Cortar', 'Ctrl+X'], ['copy', '(open)', 'Copiar', 'Ctrl+C'], ['clipboard', '(open)', 'Pegar', 'Ctrl+V'], 0, ['copy-plus', 'new', 'Duplicar la línea', 'Ctrl+D'], ['wand-sparkles', 'tool', 'Dar formato', 'Ctrl+Alt+F'], ['braces', 'tool', 'Envolver con', '>'], ['case-sensitive', 'tool', 'Texto', '>'], 0, ['file-diff', 'git', 'Ver los cambios en el archivo'], ['user', 'git', 'Quién escribió cada línea'], 0, ['columns', '(set)', 'Dividir a la derecha'], ['close', '(bad)', 'Cerrar el panel']],
+	Git: [['git-branch', 'git', 'Ir a esta rama'], ['git-branch', 'new', 'Rama nueva desde aquí…'], ['git-merge', 'git', 'Traer a la rama actual'], ['git-pull-request', 'git', 'Rebase sobre esta rama'], 0, ['cloud-download', 'open', 'Fetch'], ['arrow-down', 'open', 'Pull'], ['arrow-up', 'run', 'Push'], 0, ['inbox', 'star', 'Guardar en un stash'], ['undo-2', 'tool', 'Revertir el commit'], 0, ['trash', 'bad', 'Borrar la rama…']],
+	Tabla: [['table', 'open', 'Ver sus filas'], ['table-properties', 'open', 'Ver su estructura'], ['database', 'run', 'Consulta nueva'], ['workflow', 'git', 'Dibujar como diagrama (DBML)'], 0, ['download', 'new', 'Exportar…'], ['filter', 'star', 'Filtrar los objetos…'], 0, ['copy', '(open)', 'Copiar el nombre'], ['refresh', '(run)', 'Actualizar']],
+	Pestaña: [['star', 'star', 'Destacar'], ['edit', 'tool', 'Cambiar nombre', 'F2'], ['palette', 'tool', 'Color', '>'], ['smile', 'tool', 'Ícono…'], 0, ['copy-plus', 'new', 'Duplicar'], ['arrow-up-right', '(open)', 'Mover a', '>'], ['layers', 'git', 'Agrupar', '>'], 0, ['close', '(bad)', 'Cerrar', 'Ctrl+Shift+W'], ['x-circle', 'bad', 'Cerrar las demás']],
+};
+const draw = (style) => {
+	$('#menus').dataset.style = style; $('#about').textContent = STYLES[style][1];
+	for (const one of $$('#styles button')) one.setAttribute('aria-checked', one.dataset.s === style);
+};
+document.addEventListener('DOMContentLoaded', () => {
+	$('#styles').innerHTML = Object.entries(STYLES).map(([id, [name]]) => `<button class="btn" role="radio" data-s="${id}" type="button">${name}</button>`).join('');
+	$('#legend').innerHTML = Object.entries(TONES).map(([id, name]) => `<span style="--c:var(--t-${id})"><i></i>${name}</span>`).join('') + '<span class="mute">Neutros: copiar, mover, plegar</span>';
+	$('#menus').innerHTML = Object.entries(MENUS).map(([name, items]) => `<figure><figcaption>${name}</figcaption><div class="menu">${items.map((item) => {
+		if (!item) return '<hr>';
+		const [shape, tone, label, end = '', off] = item, own = !tone.startsWith('(');
+		return `<button type="button" class="${tone === 'bad' ? 'bad' : ''}"${off ? ' aria-disabled="true"' : ''} style="--c:var(--t-${tone.replace(/[()]/g, '')})"><span class="mark"${own ? ' data-t' : ''}>${icon(shape)}</span>${label}${end === '>' ? icon('chevron-right', 'go') : end === 'sw' ? '<span class="sw" aria-checked="true"></span>' : end ? `<small>${end}</small>` : ''}</button>`;
+	}).join('')}</div></figure>`).join('');
+	$('#styles').onclick = ({ target }) => { const one = target.closest('button'); if (one) draw(one.dataset.s); };
+	draw(new URLSearchParams(location.search).get('style') ?? 'A');
+});
+</script>
+</body>
+</html>

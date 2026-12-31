@@ -1,0 +1,274 @@
+/* the themes there are, as pictures of the app in each */
+.gallery {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+	gap: var(--ui-space-8);
+	min-inline-size: 0;
+	margin: 0;
+	padding: var(--ui-space-12);
+	border: none;
+
+	&[data-size='lg'] {
+		flex: 1;
+		grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+		gap: var(--ui-space-12);
+		align-content: start;
+		padding: var(--ui-space-16);
+		overflow-y: auto;
+
+		& .sample {
+			block-size: 6rem;
+		}
+
+		& .sampleCode {
+			gap: 7px;
+			padding: 6px 10px;
+
+			& > span {
+				border-radius: 2px;
+				block-size: 5px;
+			}
+		}
+	}
+}
+
+/* the gallery fills its window; what is done with the chosen one stays at the bottom */
+.board {
+	display: flex;
+	flex-direction: column;
+	block-size: 100%;
+	min-block-size: 0;
+
+	& .actions {
+		align-items: center;
+		padding: var(--ui-space-10) var(--ui-space-16);
+		border-block-start: 1px solid var(--ui-color-line-soft);
+
+		& > strong {
+			flex: 1;
+			font-weight: 600;
+			font-size: var(--ui-font-size-13);
+		}
+	}
+}
+
+.none {
+	flex: 1;
+	margin: 0;
+	padding: var(--ui-space-16);
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-13);
+}
+
+/* the two in use, small, in the settings */
+.inUse {
+	display: flex;
+	gap: var(--ui-space-10);
+
+	& > span {
+		display: flex;
+		flex-direction: column;
+		gap: var(--ui-space-4);
+		inline-size: 6rem;
+	}
+}
+
+.mode .sample {
+	inline-size: 3.5rem;
+	block-size: 2.5rem;
+}
+
+.option {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-4);
+	min-inline-size: 0;
+	padding: var(--ui-space-4);
+	border: 1px solid transparent;
+	border-radius: var(--ui-radius-control);
+	cursor: pointer;
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+
+	&:has(:checked) {
+		background: var(--ui-color-hover);
+		border-color: var(--ui-color-control-checked);
+	}
+
+	&:has(:focus-visible) {
+		outline: 2px solid var(--ui-color-ring);
+		outline-offset: 1px;
+	}
+}
+
+/* over the whole card, unseen: a press anywhere chooses it */
+.input {
+	position: absolute;
+	margin: 0;
+	cursor: pointer;
+	opacity: 0;
+	inset: 0;
+}
+
+.name {
+	overflow: hidden;
+	font-size: var(--ui-font-size-12);
+	white-space: nowrap;
+	text-align: center;
+	text-overflow: ellipsis;
+}
+
+.sample {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background: var(--sample-background);
+	border: 1px solid var(--ui-color-line);
+	border-radius: var(--ui-radius-base);
+	block-size: 4.25rem;
+}
+
+.sampleBar {
+	display: flex;
+	flex: none;
+	gap: 3px;
+	align-items: flex-end;
+	padding: 3px 4px 0;
+	background: var(--sample-page);
+	border-block-end: 1px solid var(--sample-border);
+}
+
+.sampleTab {
+	background: var(--sample-border);
+	border-radius: 2px 2px 0 0;
+	inline-size: 1.25rem;
+	block-size: 6px;
+
+	&:first-child {
+		background: var(--sample-background);
+		border-block-start: 2px solid var(--sample-accent);
+	}
+}
+
+.sampleCode {
+	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	gap: 4px;
+	align-content: center;
+	padding: 4px 6px;
+
+	& > span {
+		border-radius: 1px;
+		block-size: 3px;
+	}
+}
+
+.sampleAnsi {
+	display: flex;
+	flex: none;
+	block-size: 5px;
+
+	& > span {
+		flex: 1;
+	}
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-6);
+	padding: 0 var(--ui-space-12) var(--ui-space-12);
+}
+
+/* the editor of a theme: its picture over its colours, by what they paint */
+.editor {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-16);
+}
+
+.editorHead {
+	display: grid;
+	grid-template-columns: 1fr 9rem;
+	gap: var(--ui-space-16);
+	align-items: end;
+}
+
+.colors {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+	gap: var(--ui-space-4);
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	border: none;
+
+	& legend {
+		padding: 0;
+		padding-block-end: var(--ui-space-4);
+		font-weight: 600;
+		font-size: var(--ui-font-size-13);
+	}
+}
+
+.color {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	padding: var(--ui-space-4) var(--ui-space-6);
+	color: inherit;
+	font: inherit;
+	font-size: var(--ui-font-size-13);
+	text-align: start;
+	background: none;
+	border: none;
+	border-radius: var(--ui-radius-base);
+	cursor: pointer;
+	inline-size: 100%;
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--ui-color-ring);
+	}
+}
+
+.colorField {
+	min-inline-size: 0;
+	inline-size: 100%;
+}
+
+.colorMark {
+	flex: none;
+	border: 1px solid var(--ui-color-line);
+	border-radius: var(--ui-radius-full);
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+
+	/* a colour the theme does not say: the one of another part, in small */
+	&[data-taken] {
+		border: 0.3125rem solid var(--ui-color-background);
+		outline: 1px dashed var(--ui-color-input);
+		outline-offset: -1px;
+	}
+}
+
+/* what a group of colours is for, under its name */
+.colorsHint {
+	grid-column: 1 / -1;
+	margin: 0;
+	padding-block-end: var(--ui-space-4);
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+}
+
+/* under the colours of a part: what leaves it unsaid again */
+.unset {
+	margin-block-start: var(--ui-space-8);
+}

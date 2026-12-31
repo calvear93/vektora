@@ -1,0 +1,34 @@
+@layer ui.components {
+	/* a phone number reads from its prefix on whatever the text around it, and the browser
+	   writes a tel input to the right: the prefix and the room left for it stay with it */
+	.root {
+		position: relative;
+		display: block;
+		direction: ltr;
+		inline-size: 100%;
+	}
+
+	.prefix {
+		position: absolute;
+		display: flex;
+		align-items: center;
+		color: var(--ui-color-foreground-soft);
+		font-size: var(--ui-font-size-16);
+		pointer-events: none;
+		inset-block: 0;
+		inset-inline-start: var(--ui-space-12);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.input {
+		font-variant-numeric: tabular-nums;
+
+		/* room for the prefix, as many characters as it has */
+		&.prefixed {
+			padding-inline-start: calc(
+				var(--ui-space-12) + var(--ui-phone-prefix, 0) * 1ch +
+					var(--ui-space-8)
+			);
+		}
+	}
+}

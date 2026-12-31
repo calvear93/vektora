@@ -1,0 +1,793 @@
+/*
+ * The avatar of an agent. Its mood and its gesture are attributes of the drawing: the
+ * rules below show the parts of each one and move them. Only transforms and opacity
+ * move, so a row of avatars costs nothing to keep on screen.
+ *
+ * Whoever shows it can tint it with `--avatar-color` (the color of a tab); without it
+ * each role has its own.
+ */
+
+.avatar {
+	--avatar-own: var(--ui-color-primary);
+	--avatar-tint: var(--avatar-color, var(--avatar-own));
+	--avatar-body: var(--avatar-tint);
+	--avatar-edge: color-mix(in srgb, var(--avatar-body) 66%, black);
+	--avatar-ink: color-mix(in srgb, var(--avatar-tint) 20%, #0b0d12);
+	--avatar-glow: color-mix(in srgb, var(--avatar-tint) 22%, #e9fbff);
+
+	flex: none;
+	overflow: visible;
+	color: var(--ui-color-foreground);
+
+	/* a face, and not a screen: what lights it draws is ink */
+	&[data-dark-eyes] {
+		--avatar-glow: #1c1f26;
+	}
+
+	/* what is placed by its own transform turns around the point it names */
+	& :not([transform]) {
+		transform-box: fill-box;
+		transform-origin: center;
+	}
+}
+
+/* the body, and what tells its role */
+
+.body {
+	fill: var(--avatar-body);
+	stroke: var(--avatar-edge);
+	stroke-width: 1.6;
+	stroke-linejoin: round;
+}
+
+.fill {
+	fill: var(--avatar-body);
+}
+
+.shade {
+	fill: var(--avatar-edge);
+}
+
+.white {
+	fill: #f4f7fb;
+}
+
+.pink {
+	fill: #f7a8b8;
+}
+
+.skin {
+	fill: #f3c9a5;
+	stroke: #a9744c;
+	stroke-width: 1.6;
+}
+
+.ink {
+	fill: none;
+	stroke: #23262e;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.screen {
+	fill: var(--avatar-ink);
+}
+
+.limb {
+	fill: none;
+	stroke: color-mix(in srgb, var(--avatar-body) 72%, #8a93a3);
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.bracket {
+	fill: none;
+	stroke: var(--avatar-body);
+	stroke-width: 4.4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.link {
+	stroke-dasharray: 1 6;
+}
+
+.gold {
+	fill: #ffc23d;
+	stroke: #a86f00;
+	stroke-width: 1.5;
+	stroke-linejoin: round;
+}
+
+.red {
+	fill: #e5484d;
+}
+
+.mint {
+	fill: #4ade9c;
+	stroke: #127a4c;
+	stroke-width: 1.5;
+}
+
+.rubber {
+	fill: #f58ab8;
+	stroke: #a13a6b;
+	stroke-width: 1.3;
+}
+
+/* what is white reads on any ground by its edge */
+.plate {
+	fill: #f4f7fb;
+	stroke: var(--avatar-edge);
+	stroke-width: 1.6;
+	stroke-linejoin: round;
+}
+
+.lid {
+	fill: color-mix(in srgb, var(--avatar-body) 45%, white);
+	stroke: var(--avatar-edge);
+	stroke-width: 1.6;
+}
+
+.liquid {
+	fill: color-mix(in srgb, var(--avatar-body) 70%, white);
+}
+
+.seam {
+	fill: none;
+	stroke: color-mix(in srgb, var(--avatar-body) 45%, white);
+	stroke-width: 2;
+}
+
+.mark {
+	fill: none;
+	stroke: var(--avatar-body);
+	stroke-width: 2.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.cross {
+	fill: none;
+	stroke: var(--avatar-body);
+	stroke-width: 4;
+	stroke-linecap: round;
+}
+
+.lensRim {
+	fill: var(--avatar-ink);
+	stroke: #f4f7fb;
+	stroke-width: 2.6;
+}
+
+.temple {
+	fill: none;
+	stroke: var(--avatar-edge);
+	stroke-width: 2.6;
+	stroke-linecap: round;
+}
+
+.cap {
+	fill: #6f5bb0;
+	stroke: #3f3170;
+	stroke-width: 1.5;
+	stroke-linejoin: round;
+}
+
+.band {
+	fill: none;
+	stroke: var(--avatar-edge);
+	stroke-width: 5;
+}
+
+/* its eyes are lights on a screen: all are drawn, and the mood shows its own */
+
+.eye {
+	fill: var(--avatar-glow);
+}
+
+.eyeClosed,
+.eyeHappy,
+.eyeCross {
+	display: none;
+	fill: none;
+	stroke: var(--avatar-glow);
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.eyeCross {
+	stroke: #ff8a8a;
+}
+
+/* what is beside the figure. A small one with the sign of its tab on its corner says no
+   more than that: `--avatar-prop: none` and `--avatar-badge: none` */
+
+.propWrite,
+.propRun,
+.propCode,
+.propTest,
+.propGit,
+.propWeb,
+.propLead,
+.propSearch,
+.propRead,
+.propThink,
+.badgeWaiting,
+.badgeError,
+.sleep {
+	display: none;
+}
+
+.paper,
+.lens {
+	fill: var(--ui-color-on-fill);
+	stroke: var(--avatar-ink);
+	stroke-width: 1.6;
+	stroke-linejoin: round;
+}
+
+.lens {
+	stroke: var(--avatar-edge);
+	stroke-width: 2.6;
+	fill-opacity: 0.8;
+}
+
+.paperLine {
+	fill: none;
+	stroke: var(--avatar-ink);
+	stroke-width: 1.4;
+}
+
+.pencil {
+	fill: var(--ui-color-warning-strong);
+	stroke: var(--avatar-ink);
+	stroke-width: 1.6;
+	stroke-linejoin: round;
+}
+
+.handle {
+	fill: none;
+	stroke: var(--avatar-edge);
+	stroke-width: 3.4;
+	stroke-linecap: round;
+}
+
+.chip {
+	fill: var(--avatar-ink);
+	stroke: var(--ui-color-on-fill);
+	stroke-width: 1.4;
+}
+
+.chipLine,
+.caret {
+	fill: none;
+	stroke: var(--ui-color-on-fill);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.slash {
+	fill: none;
+	stroke: var(--ui-color-warning-strong);
+	stroke-width: 1.8;
+	stroke-linecap: round;
+}
+
+.potion {
+	fill: var(--ui-color-success-strong);
+}
+
+.branch {
+	fill: none;
+	stroke: var(--ui-color-on-fill);
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.commit {
+	fill: var(--ui-color-on-fill);
+
+	&:last-child {
+		fill: #f2c94c;
+	}
+}
+
+.propLead .commit:last-child {
+	fill: var(--ui-color-on-fill);
+}
+
+.globe {
+	fill: var(--ui-color-info-strong);
+	stroke: var(--avatar-ink);
+	stroke-width: 1.8;
+}
+
+.globeLine {
+	fill: none;
+	stroke: var(--ui-color-on-fill);
+	stroke-width: 1.5;
+}
+
+.propThink {
+	fill: currentcolor;
+}
+
+.badgeMark {
+	fill: none;
+	stroke-width: 3;
+	stroke-linecap: round;
+}
+
+.badgeWaiting {
+	& .badgeDisc {
+		fill: var(--ui-color-warning-strong);
+	}
+
+	& .badgeMark {
+		stroke: var(--avatar-ink);
+	}
+}
+
+.badgeError {
+	& .badgeDisc {
+		fill: var(--ui-color-destructive);
+	}
+
+	& .badgeMark {
+		stroke: var(--ui-color-on-fill);
+	}
+}
+
+.sleep {
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 2.2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* the moods. What is static here is what stays with reduced motion: each mood reads
+   without its animation */
+
+.avatar[data-mood='starting'] {
+	& .figure {
+		animation: wake-body 2.6s ease-in-out infinite;
+	}
+
+	& .eye {
+		transform: scaleY(0.45);
+		animation: wake-eye 2.6s ease-in-out infinite;
+	}
+}
+
+.avatar[data-mood='working'] {
+	& .figure {
+		animation: bob 0.9s ease-in-out infinite alternate;
+	}
+
+	& .eyes {
+		transform: translateY(1.4px);
+		animation: scan 1.5s ease-in-out infinite alternate;
+	}
+
+	&[data-gesture='read'] {
+		& .eyes {
+			animation: read 1.8s linear infinite;
+		}
+
+		& .propRead {
+			display: var(--avatar-prop, inline);
+			animation: tilt 1.8s ease-in-out infinite alternate;
+		}
+	}
+
+	&[data-gesture='write'] .propWrite {
+		display: var(--avatar-prop, inline);
+		animation: scribble 0.45s ease-in-out infinite alternate;
+	}
+
+	&[data-gesture='run'] {
+		& .propRun {
+			display: var(--avatar-prop, inline);
+		}
+
+		& .caret {
+			animation: caret 1s steps(1) infinite;
+		}
+	}
+
+	&[data-gesture='code'] {
+		& .propCode {
+			display: var(--avatar-prop, inline);
+		}
+
+		& .slash {
+			animation: caret 1s steps(1) infinite;
+		}
+	}
+
+	&[data-gesture='test'] .propTest {
+		display: var(--avatar-prop, inline);
+		transform-origin: 80% 80%;
+		animation: tilt 0.9s ease-in-out infinite alternate;
+	}
+
+	&[data-gesture='git'] {
+		& .propGit {
+			display: var(--avatar-prop, inline);
+		}
+
+		& .commit:last-child {
+			animation: dot 1.2s ease-in-out infinite;
+		}
+	}
+
+	&[data-gesture='web'] {
+		& .propWeb {
+			display: var(--avatar-prop, inline);
+		}
+
+		& .globeLine {
+			animation: dot 1.8s ease-in-out infinite;
+		}
+	}
+
+	&[data-gesture='lead'] {
+		& .propLead {
+			display: var(--avatar-prop, inline);
+
+			& .commit {
+				animation: dot 1.2s ease-in-out infinite;
+			}
+
+			& .commit:last-child {
+				animation-delay: 0.4s;
+			}
+		}
+	}
+
+	&[data-gesture='search'] .propSearch {
+		display: var(--avatar-prop, inline);
+		animation: orbit 2.4s linear infinite;
+	}
+
+	&[data-gesture='think'] {
+		& .eyes {
+			transform: translate(1.6px, -1.8px);
+			animation: none;
+		}
+
+		& .propThink {
+			display: var(--avatar-prop, inline);
+
+			& circle {
+				animation: dot 1.2s ease-in-out infinite;
+
+				&:nth-child(2) {
+					animation-delay: 0.2s;
+				}
+
+				&:nth-child(3) {
+					animation-delay: 0.4s;
+				}
+			}
+		}
+	}
+}
+
+.avatar[data-mood='waiting'] {
+	& .figure {
+		transform-origin: 50% 100%;
+		animation: hop 1.6s ease-in-out infinite;
+	}
+
+	& .eyes {
+		transform: scale(1.18);
+	}
+
+	& .eye {
+		animation: blink 4s ease-in-out infinite;
+	}
+
+	& .badgeWaiting {
+		/* where it has a sign of its own beside it, one is enough */
+		display: var(--avatar-badge, inline);
+		animation: pulse 1.6s ease-in-out infinite;
+	}
+}
+
+.avatar[data-mood='idle'] {
+	& .figure {
+		transform-origin: 50% 100%;
+		animation: breathe 4.5s ease-in-out infinite;
+	}
+
+	& .eye {
+		display: none;
+	}
+
+	& .eyeHappy {
+		display: inline;
+	}
+}
+
+.avatar[data-mood='running'] {
+	& .eye {
+		animation: blink 5s ease-in-out infinite;
+	}
+}
+
+.avatar[data-mood='ended'] {
+	/* asleep, it loses its color */
+	& .figure {
+		opacity: 0.7;
+		filter: grayscale(0.85);
+	}
+
+	& .eye {
+		display: none;
+	}
+
+	& .eyeClosed {
+		display: inline;
+	}
+
+	& .sleep {
+		display: inline;
+
+		& path {
+			animation: drift 3.6s ease-in-out infinite;
+
+			&:nth-child(2) {
+				animation-delay: 1.2s;
+			}
+		}
+	}
+}
+
+.avatar[data-mood='error'] {
+	& .figure {
+		animation: shake 0.5s ease-in-out 1;
+	}
+
+	& .eye {
+		display: none;
+	}
+
+	& .eyeCross,
+	& .badgeError {
+		/* where it has a sign of its own beside it, one is enough */
+		display: var(--avatar-badge, inline);
+	}
+}
+
+/* with reduced motion (the choice of the person on the root, or the system's before
+   there is one) nothing moves: it must win over the rule of every mood. The person may
+   want only the avatars still, too */
+
+:root[data-motion='reduce'] .avatar *,
+:root[data-avatar-motion='still'] .avatar * {
+	animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root:not([data-motion]) .avatar * {
+		animation: none !important;
+	}
+}
+
+@keyframes wake-body {
+	0%,
+	100% {
+		transform: scale(0.96);
+		opacity: 0.55;
+	}
+
+	55%,
+	80% {
+		transform: scale(1);
+		opacity: 1;
+	}
+}
+
+@keyframes wake-eye {
+	0%,
+	100% {
+		transform: scaleY(0.12);
+	}
+
+	55%,
+	80% {
+		transform: scaleY(1);
+	}
+}
+
+@keyframes bob {
+	from {
+		transform: translateY(0.5px);
+	}
+
+	to {
+		transform: translateY(-2px);
+	}
+}
+
+@keyframes scan {
+	from {
+		transform: translate(-2.4px, 1.4px);
+	}
+
+	to {
+		transform: translate(2.4px, 1.4px);
+	}
+}
+
+@keyframes read {
+	0% {
+		transform: translate(-2.6px, 1.6px);
+	}
+
+	85% {
+		transform: translate(2.6px, 1.6px);
+	}
+
+	100% {
+		transform: translate(-2.6px, 1.6px);
+	}
+}
+
+@keyframes tilt {
+	from {
+		transform: rotate(-4deg);
+	}
+
+	to {
+		transform: rotate(4deg);
+	}
+}
+
+@keyframes scribble {
+	from {
+		transform: translate(-1.5px, 0);
+	}
+
+	to {
+		transform: translate(2px, -1.5px);
+	}
+}
+
+@keyframes caret {
+	0% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0;
+	}
+}
+
+@keyframes orbit {
+	0%,
+	100% {
+		transform: translate(0, 0);
+	}
+
+	25% {
+		transform: translate(-3px, -2px);
+	}
+
+	50% {
+		transform: translate(-1px, -4px);
+	}
+
+	75% {
+		transform: translate(2px, -2px);
+	}
+}
+
+@keyframes dot {
+	0%,
+	100% {
+		transform: translateY(0);
+		opacity: 0.3;
+	}
+
+	40% {
+		transform: translateY(-2px);
+		opacity: 1;
+	}
+}
+
+@keyframes hop {
+	0%,
+	36%,
+	100% {
+		transform: translateY(0) rotate(0);
+	}
+
+	10% {
+		transform: translateY(-5px) rotate(-6deg);
+	}
+
+	20% {
+		transform: translateY(0) rotate(0);
+	}
+
+	28% {
+		transform: translateY(-3px) rotate(5deg);
+	}
+}
+
+@keyframes pulse {
+	0%,
+	100% {
+		transform: scale(1);
+	}
+
+	50% {
+		transform: scale(1.14);
+	}
+}
+
+@keyframes blink {
+	0%,
+	93%,
+	100% {
+		transform: scaleY(1);
+	}
+
+	96.5% {
+		transform: scaleY(0.1);
+	}
+}
+
+@keyframes breathe {
+	0%,
+	100% {
+		transform: scale(1);
+	}
+
+	50% {
+		transform: scale(1.03, 1.045);
+	}
+}
+
+@keyframes drift {
+	0% {
+		transform: translate(-2px, 3px);
+		opacity: 0;
+	}
+
+	35%,
+	65% {
+		opacity: 1;
+	}
+
+	100% {
+		transform: translate(3px, -4px);
+		opacity: 0;
+	}
+}
+
+@keyframes shake {
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+
+	20%,
+	60% {
+		transform: translateX(-3px);
+	}
+
+	40%,
+	80% {
+		transform: translateX(3px);
+	}
+}

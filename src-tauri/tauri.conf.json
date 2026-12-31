@@ -1,0 +1,51 @@
+{
+	"$schema": "https://schema.tauri.app/config/2",
+	"productName": "Vektora",
+	"version": "0.3.0",
+	"identifier": "dev.vektora.app",
+	"build": {
+		"beforeDevCommand": "bun run dev",
+		"beforeBuildCommand": "bun run build",
+		"devUrl": "http://localhost:1420",
+		"frontendDist": "../dist"
+	},
+	"app": {
+		"withGlobalTauri": false,
+		"windows": [],
+		"security": {
+			"csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src ipc: http://ipc.localhost; frame-src blob: http://127.0.0.1:* http://localhost:* http://vektora-panel.localhost vektora-panel: http://vektora-page.localhost vektora-page:"
+		}
+	},
+	"bundle": {
+		"active": true,
+		"targets": ["nsis"],
+		"category": "DeveloperTool",
+		"shortDescription": "A lightweight terminal and agent workbench",
+		"longDescription": "A lightweight terminal and agent workbench built on your own harnesses and the AI command-line tools you are already logged in to.",
+		"icon": [
+			"icons/32x32.png",
+			"icons/128x128.png",
+			"icons/128x128@2x.png",
+			"icons/icon.icns",
+			"icons/icon.ico"
+		],
+		"resources": {
+			"dictionaries/en/license": "licenses/dictionary-en.txt",
+			"dictionaries/es/license": "licenses/dictionary-es.txt"
+		},
+		"macOS": { "signingIdentity": "-" },
+		"linux": {
+			"deb": { "desktopTemplate": "linux/vektora.desktop" },
+			"rpm": { "desktopTemplate": "linux/vektora.desktop" }
+		},
+		"windows": {
+			"nsis": {
+				"installMode": "currentUser",
+				"installerIcon": "icons/icon.ico",
+				"languages": ["English", "SpanishInternational"],
+				"displayLanguageSelector": true,
+				"installerHooks": "windows/hooks.nsh"
+			}
+		}
+	}
+}

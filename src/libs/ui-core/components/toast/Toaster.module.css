@@ -1,0 +1,214 @@
+@layer ui.components {
+	@keyframes enter {
+		from {
+			opacity: 0;
+			translate: 0 -8px;
+		}
+	}
+
+	/* from the edge the region is at: a toast at the bottom comes from below */
+	@keyframes rise {
+		from {
+			opacity: 0;
+			translate: 0 8px;
+		}
+	}
+
+	@keyframes leave {
+		to {
+			opacity: 0;
+			scale: 0.98;
+		}
+	}
+
+	.region {
+		position: fixed;
+		z-index: var(--ui-z-toast);
+		display: flex;
+		flex-direction: column;
+		gap: var(--ui-space-8);
+		inline-size: min(380px, calc(100vw - var(--ui-space-32)));
+		font-family: var(--ui-font-body);
+		pointer-events: none;
+	}
+
+	.topRight {
+		inset-block-start: var(--ui-space-16);
+		inset-inline-end: var(--ui-space-16);
+	}
+
+	.topLeft {
+		inset-block-start: var(--ui-space-16);
+		inset-inline-start: var(--ui-space-16);
+	}
+
+	/* `--ui-toast-inset-block` lifts the region over a bar of the app at that edge */
+	.bottomRight {
+		inset-block-end: var(--ui-toast-inset-block, var(--ui-space-16));
+		inset-inline-end: var(--ui-space-16);
+	}
+
+	.bottomLeft {
+		inset-block-end: var(--ui-toast-inset-block, var(--ui-space-16));
+		inset-inline-start: var(--ui-space-16);
+	}
+
+	/* in a window whose foot has something to be pressed, it is over that foot */
+	:global(dialog:has([data-pending])) {
+		& .bottomRight,
+		& .bottomLeft {
+			inset-block-end: 8rem;
+		}
+	}
+
+	/* at the bottom, a toast comes from below */
+	.bottomRight,
+	.bottomLeft {
+		& .toast {
+			animation-name: rise;
+		}
+	}
+
+	/*
+	 * A toast is a surface of the theme, like a menu: its tone is told by its icon, with a
+	 * trace of it on the surface and on its edge.
+	 * `--ui-toast-material` is how much of the surface covers what is behind it.
+	 */
+	.toast {
+		--ui-toast-accent: var(--ui-color-info-strong);
+
+		display: flex;
+		gap: var(--ui-space-10);
+		align-items: flex-start;
+		padding: var(--ui-space-12) var(--ui-space-14);
+		overflow: hidden;
+		color: var(--ui-color-foreground);
+		overflow-wrap: anywhere;
+		background-color: color-mix(
+			in srgb,
+			color-mix(in srgb, var(--ui-toast-accent) 6%, var(--ui-color-card))
+				var(--ui-toast-material, var(--ui-material-popup)),
+			transparent
+		);
+		border: 1px solid
+			color-mix(
+				in srgb,
+				var(--ui-toast-accent) 22%,
+				var(--ui-color-line-soft)
+			);
+		border-radius: var(--ui-radius-surface);
+		corner-shape: var(--ui-corner-shape);
+		box-shadow: var(--ui-material-edge), var(--ui-shadow-lg);
+		backdrop-filter: var(--ui-material-filter);
+		animation: enter var(--ui-duration-normal) var(--ui-easing-default);
+		pointer-events: auto;
+
+		@media (forced-colors: active) {
+			border-color: CanvasText;
+		}
+
+		&[data-leaving] {
+			animation: leave var(--ui-duration-fast) var(--ui-easing-exit)
+				forwards;
+			pointer-events: none;
+		}
+	}
+
+	/* it came in once: moved into a modal, or out of one, it does not come in again */
+	.region .toast[data-entered]:not([data-leaving]) {
+		animation: none;
+	}
+
+	.success {
+		--ui-toast-accent: var(--ui-color-success-strong);
+	}
+
+	.warning {
+		--ui-toast-accent: var(--ui-color-warning-strong);
+	}
+
+	.danger {
+		--ui-toast-accent: var(--ui-color-danger-strong);
+	}
+
+	.icon {
+		margin-block-start: 1px;
+		color: var(--ui-toast-accent);
+	}
+
+	.body {
+		flex: 1;
+		min-inline-size: 0;
+	}
+
+	.message {
+		margin: 0;
+		font-weight: 600;
+		font-size: var(--ui-font-size-15);
+		line-height: 1.4;
+	}
+
+	.description {
+		margin: var(--ui-space-2) 0 0;
+		color: var(--ui-color-muted-foreground);
+		font-size: var(--ui-font-size-14);
+		line-height: 1.4;
+	}
+
+	.action {
+		margin-block-start: var(--ui-space-6);
+		padding: 0;
+		color: var(--ui-color-primary);
+		font: inherit;
+		font-weight: 600;
+		font-size: var(--ui-font-size-14);
+		background: none;
+		border: 0;
+		border-radius: var(--ui-radius-4);
+		cursor: pointer;
+
+		&:hover {
+			text-decoration: underline;
+		}
+
+		&:focus-visible {
+			outline: var(--ui-ring-width) solid var(--ui-color-ring);
+			outline-offset: 2px;
+		}
+	}
+
+	.close {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		margin-block: calc((22px - var(--ui-size-control-sm)) / 2);
+		margin-inline: 0 -6px;
+		padding: 0;
+		color: inherit;
+		background: none;
+		border: 0;
+		border-radius: var(--ui-radius-full);
+		cursor: pointer;
+		inline-size: var(--ui-size-control-sm);
+		block-size: var(--ui-size-control-sm);
+
+		&:hover {
+			background-color: var(--ui-color-hover);
+		}
+
+		&:focus-visible {
+			outline: var(--ui-ring-width) solid var(--ui-color-ring);
+			outline-offset: 2px;
+		}
+	}
+}
+
+/* on paper (styles/print.css has the rules of the whole page) */
+@layer ui.components {
+	@media print {
+		.region {
+			display: none;
+		}
+	}
+}

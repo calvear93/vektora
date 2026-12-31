@@ -1,0 +1,69 @@
+.folder {
+	display: flex;
+	align-items: center;
+	block-size: var(--app-size-list-row);
+	border-radius: var(--ui-radius-base);
+
+	&:hover,
+	&:focus-within {
+		background: var(--ui-color-hover);
+	}
+}
+
+.open {
+	display: flex;
+	flex: 1;
+	gap: var(--ui-space-6);
+	align-items: center;
+	align-self: stretch;
+	min-inline-size: 0;
+	padding-block: 0;
+	padding-inline: calc(var(--ui-space-2) + var(--depth) * 0.75rem)
+		var(--ui-space-6);
+	color: var(--ui-color-foreground-soft);
+	font: inherit;
+	font-size: var(--ui-font-size-13);
+	text-align: start;
+	background: transparent;
+	border: 0;
+	border-radius: inherit;
+	cursor: default;
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}
+
+.arrow {
+	transition: rotate var(--ui-duration-fast) ease-out;
+
+	[aria-expanded='true'] > & {
+		rotate: 90deg;
+	}
+}
+
+.name {
+	flex: 0 1 auto;
+	min-inline-size: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.count {
+	flex: none;
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	font-variant-numeric: tabular-nums;
+}
+
+.actions {
+	display: flex;
+	flex: none;
+	opacity: var(--app-quiet);
+
+	.folder:hover &,
+	.folder:focus-within & {
+		opacity: 1;
+	}
+}

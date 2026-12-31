@@ -1,0 +1,16 @@
+.field {
+	min-inline-size: 0;
+	overflow: hidden;
+	background: var(--ui-color-background);
+	border: 1px solid var(--ui-color-line-soft);
+	border-radius: var(--ui-radius-base);
+	transition: border-color var(--ui-duration-fast);
+
+	&:hover {
+		border-color: var(--ui-color-line);
+	}
+
+	&:focus-within {
+		border-color: var(--ui-color-ring);
+	}
+}

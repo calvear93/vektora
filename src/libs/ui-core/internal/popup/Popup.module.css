@@ -1,0 +1,89 @@
+/* A fixed box placed by Popup.tsx (top, left, max-height). Where the browser has the Popover
+   API it is in the top layer, above a modal dialog; elsewhere the z-index keeps it above the
+   page. The rules reset what the browser gives a [popover]. It comes from the side of its
+   anchor (data-side, set when it is placed), there at once, and fades away; the keyframes name only the far
+   end, so at rest it carries no transform. It is glass: a little of the page shows through. */
+@layer ui.components {
+	@keyframes appear {
+		from {
+			opacity: 0;
+		}
+	}
+
+	@keyframes enter {
+		from {
+			translate: var(--ui-popup-from);
+		}
+	}
+
+	@keyframes leave {
+		to {
+			opacity: 0;
+		}
+	}
+
+	.root {
+		--ui-popup-from: 0 -4px;
+
+		position: fixed;
+		z-index: var(--ui-z-overlay);
+		margin: 0;
+		padding: var(--ui-space-6);
+		overflow: auto;
+		color: var(--ui-color-popover-foreground);
+		font-family: var(--ui-font-body);
+		background-color: color-mix(
+			in srgb,
+			var(--ui-color-popover) var(--ui-material-menu),
+			transparent
+		);
+		background-image: var(--ui-material-face);
+		border: 1px solid var(--ui-float-line, var(--ui-color-line-soft));
+		border-radius: var(--ui-radius-float);
+		corner-shape: var(--ui-corner-shape);
+		box-shadow: var(--ui-material-edge), var(--ui-shadow-lg);
+		backdrop-filter: var(--ui-material-menu-filter);
+		inset: auto;
+		/* it slides the little way from its anchor and no more: a glass that also grew was
+		   blurred again at every frame, and a spring made a menu wait to be read */
+		animation:
+			enter min(var(--ui-material-motion), var(--ui-duration-normal))
+				var(--ui-easing-default),
+			appear min(var(--ui-material-appear), var(--ui-duration-normal))
+				linear;
+		inline-size: max-content;
+		max-inline-size: calc(100vw - var(--ui-space-16));
+
+		@media (forced-colors: active) {
+			border-color: CanvasText;
+		}
+
+		&[data-side='top'] {
+			--ui-popup-from: 0 4px;
+		}
+
+		&[data-side='left'] {
+			--ui-popup-from: 4px 0;
+		}
+
+		&[data-side='right'] {
+			--ui-popup-from: -4px 0;
+		}
+
+		&[data-leaving] {
+			animation: leave
+				min(var(--ui-material-motion), var(--ui-duration-fast))
+				var(--ui-easing-exit) forwards;
+			pointer-events: none;
+		}
+	}
+}
+
+/* on paper (styles/print.css has the rules of the whole page) */
+@layer ui.components {
+	@media print {
+		.root {
+			display: none;
+		}
+	}
+}

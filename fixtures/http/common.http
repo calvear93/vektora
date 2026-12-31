@@ -1,0 +1,42 @@
+# the service of the ward
+# @common-header Accept: application/json
+# @common-header X-Tenant: {{tenant}}
+// @common-header  X-Trace :  a: b
+# @common-header no colon here
+# @common-auth bearer {{ secret:TOKEN }}
+@tenant = north
+
+### Takes all of it
+GET https://api.example.com/a
+
+### Its own header, and its own way to say who it is
+# @auth basic {{ user }} {{secret:PASSWORD}} and more
+GET https://api.example.com/b
+x-tenant: south
+
+### None of it
+# @auth none
+# @without Accept, X-Trace X-Tenant
+# @no-cookie-jar
+# @common-header Late: it is only a comment
+GET https://api.example.com/c
+
+### Digest
+# @auth Digest ana
+GET https://api.example.com/d
+
+### OAuth
+# @auth oauth2 the main one
+GET https://api.example.com/e
+
+### AWS
+# @auth aws AKIDEXAMPLE {{ secret:AWS_KEY }} region={{ region }} service=execute-api session={{secret:AWS_SESSION}}
+GET https://api.example.com/f
+
+### Not understood
+# @auth aws AKIDEXAMPLE {{secret:AWS_KEY}} service=s3
+GET https://api.example.com/g
+
+### Not understood either
+# @auth bearer
+GET https://api.example.com/h

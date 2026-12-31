@@ -1,0 +1,52 @@
+{
+	"id": "synthwave-84",
+	"ansi": {
+		"black": "#1f2430",
+		"red": "#fe4450",
+		"green": "#72f1b8",
+		"yellow": "#f3e70f",
+		"blue": "#03edf9",
+		"magenta": "#ff7edb",
+		"cyan": "#03edf9",
+		"white": "#c9d1e0",
+		"brightBlack": "#6b7590",
+		"brightRed": "#fe4450",
+		"brightGreen": "#72f1b8",
+		"brightYellow": "#fede5d",
+		"brightBlue": "#03edf9",
+		"brightMagenta": "#ff7edb",
+		"brightCyan": "#03edf9",
+		"brightWhite": "#ffffff"
+	},
+	"colors": {
+		"background": "#262335",
+		"page": "#241b2f",
+		"surface": "#191723",
+		"foreground": "#ffffff",
+		"border": "#495495",
+		"accent": "#ff7edb",
+		"success": "#72f1b8",
+		"warning": "#f3e70f",
+		"danger": "#fe4450",
+		"info": "#03edf9"
+	},
+	"name": "Synthwave ’84",
+	"syntax": {
+		"comment": "#848bbd",
+		"keyword": "#fede5d",
+		"string": "#ff8b39",
+		"number": "#f97e72",
+		"type": "#fe4450",
+		"function": "#36f9f6",
+		"name": "#ff7edb",
+		"meta": "#fede5d",
+		"invalid": "#fe4450",
+		"variable": "#ff7edb",
+		"decorator": "#36f9f6",
+		"tag": "#72f1b8",
+		"attribute": "#fede5d",
+		"punctuation": "#ffffff",
+		"regexp": "#f97e72"
+	},
+	"type": "dark"
+}

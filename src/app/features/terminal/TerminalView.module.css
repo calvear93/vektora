@@ -1,0 +1,147 @@
+.frame {
+	position: relative;
+	min-inline-size: 0;
+	min-block-size: 0;
+	block-size: 100%;
+}
+
+/* the way back to the last line, over the corner and clear of the scroll bar */
+.toEnd {
+	position: absolute;
+	inset-block-end: var(--ui-space-16);
+	inset-inline-end: var(--ui-space-24);
+	z-index: 1;
+	animation: rise var(--ui-duration-normal) ease-out;
+
+	/* something was printed that was not seen */
+	&[data-news]::after {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-end: 0;
+		background: var(--ui-color-primary-fill);
+		border: 2px solid var(--ui-color-background);
+		border-radius: var(--ui-radius-full);
+		content: '';
+		inline-size: 0.75rem;
+		block-size: 0.75rem;
+		pointer-events: none;
+	}
+}
+
+.toEndButton {
+	background: var(--ui-color-popover);
+	border-radius: var(--ui-radius-full);
+	box-shadow: var(--ui-shadow-md);
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		translate: 0 0.5rem;
+	}
+}
+
+/* the workspace under it has the ground already: twice, the material hardly shows */
+:global(:root[data-backdrop-content]) .terminal {
+	background: transparent;
+}
+
+.terminal {
+	/* the room the settings ask for: more where a line begins, less where the scroll bar
+	   and the last line already leave some */
+	--terminal-room: var(--app-content-padding, 8px);
+
+	position: relative;
+	padding: var(--terminal-room) calc(var(--terminal-room) / 2)
+		calc(var(--terminal-room) / 2) calc(var(--terminal-room) * 1.5);
+	overflow: hidden;
+	background: var(--app-content-ground, var(--ui-color-background));
+	min-inline-size: 0;
+	min-block-size: 0;
+	block-size: 100%;
+
+	/* xterm draws a scroll bar of its own: the one of the browser is under it, empty */
+	& :global(.xterm-viewport) {
+		scrollbar-width: none;
+	}
+
+	/*
+	 * That bar is a slab as wide as its room: with a long history its handle is a grey
+	 * square in the corner. Here it is thin and round, as the bars of the app are, quiet
+	 * until the pointer is on the terminal, and wider under the pointer to be taken.
+	 */
+	& :global(.xterm-scrollable-element > .scrollbar.vertical > .slider) {
+		inset-inline: auto var(--ui-space-2) !important;
+		border-radius: var(--ui-radius-full);
+		opacity: 0.7;
+		inline-size: 0.5rem !important;
+		transition:
+			inline-size var(--ui-duration-normal) var(--ui-easing-move),
+			opacity 200ms;
+	}
+
+	&:hover :global(.xterm-scrollable-element > .scrollbar.vertical > .slider) {
+		opacity: 1;
+	}
+
+	/* asked to stay out of the way: nothing of it until the pointer is on the terminal */
+	:global(:root[data-scrollbars='auto'])
+		&:not(:hover)
+		:global(.xterm-scrollable-element > .scrollbar.vertical > .slider) {
+		opacity: 0;
+		inline-size: 0 !important;
+		transition:
+			inline-size 420ms cubic-bezier(0.4, 0, 0.2, 1) 260ms,
+			opacity 420ms 260ms;
+	}
+
+	& :global(.xterm-scrollable-element > .scrollbar.vertical:hover > .slider),
+	&
+		:global(
+			.xterm-scrollable-element > .scrollbar.vertical > .slider.active
+		) {
+		opacity: 1;
+		inline-size: 0.625rem !important;
+	}
+}
+
+/* the clock of the terminal blinks it (`cursor-blink.model.ts`): the animation of the
+   screen would have the page styled again on every frame */
+.terminal :global(.xterm-rows .xterm-cursor.xterm-cursor-blink) {
+	animation: none !important;
+}
+
+.terminal [data-cursor-off] :global(.xterm-cursor-blink) {
+	&:global(.xterm-cursor-block) {
+		color: inherit !important;
+		background-color: transparent !important;
+	}
+
+	&:global(.xterm-cursor-bar) {
+		box-shadow: none !important;
+	}
+
+	&:global(.xterm-cursor-underline) {
+		border-block-end-style: hidden !important;
+	}
+}
+
+/* what a program underlines sits a little under its letters, as thin as a hairline:
+   the line of the browser is thick and cuts the tails of the letters */
+.terminal :global(.xterm-rows span[class*='xterm-underline-']) {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+	text-decoration-skip-ink: none;
+}
+
+/* a link its program marks as one: one quiet line, not the dashes of xterm over the
+   one of the program. Under the pointer xterm draws it whole */
+.terminal :global(.xterm-rows span[class*='xterm-underline-5']) {
+	text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent);
+	text-decoration-style: solid;
+}
+
+/* a line or a block drawn by its background: the glyph of the font is not (line-glyphs.ts) */
+.terminal :global([data-line-glyph]) {
+	-webkit-text-fill-color: transparent;
+}

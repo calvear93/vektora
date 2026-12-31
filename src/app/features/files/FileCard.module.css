@@ -1,0 +1,103 @@
+/* what is known of a file, on a card beside its row */
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-8);
+	color: var(--ui-color-foreground);
+	font-weight: 400;
+	font-size: var(--ui-font-size-12);
+	line-height: 1.45;
+	white-space: normal;
+	cursor: default;
+	user-select: text;
+}
+
+.title {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	margin: 0;
+	font-size: var(--ui-font-size-14);
+
+	& > svg,
+	& > img {
+		flex: none;
+	}
+
+	& > strong {
+		font-weight: 600;
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+	}
+}
+
+/* it is in a tab; with what is not saved, it says so in the tone of a warning */
+.open {
+	align-self: flex-start;
+	margin: 0;
+	padding: var(--ui-space-2) var(--ui-space-8);
+	color: var(--ui-color-foreground-soft);
+	background: var(--ui-color-hover);
+	border-radius: var(--ui-radius-full);
+
+	&[data-dirty] {
+		color: var(--ui-color-warning-text);
+		background: color-mix(
+			in srgb,
+			var(--ui-color-warning-base) 22%,
+			transparent
+		);
+	}
+}
+
+.facts {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: var(--ui-space-4) var(--ui-space-12);
+	margin: 0;
+
+	/* each fact is a row of the two columns */
+	& > div {
+		display: contents;
+	}
+
+	& dt {
+		color: var(--ui-color-muted-foreground);
+	}
+
+	& dd {
+		margin: 0;
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+	}
+}
+
+/* what git says of it, in the tone the tree gives it */
+.mark {
+	font-weight: 600;
+
+	&[data-mark='modified'] {
+		color: var(--ui-color-warning-text);
+	}
+
+	&[data-mark='added'],
+	&[data-mark='untracked'] {
+		color: var(--ui-color-success-text);
+	}
+
+	&[data-mark='deleted'],
+	&[data-mark='conflict'] {
+		color: var(--ui-color-danger-text);
+	}
+}
+
+.where {
+	color: var(--ui-color-foreground-soft);
+	font-family: var(
+		--ui-font-mono,
+		ui-monospace,
+		'Cascadia Mono',
+		consolas,
+		monospace
+	);
+}

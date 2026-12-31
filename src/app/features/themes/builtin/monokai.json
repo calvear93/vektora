@@ -1,0 +1,49 @@
+{
+	"id": "monokai",
+	"ansi": {
+		"black": "#333333",
+		"red": "#c4265e",
+		"green": "#86b42b",
+		"yellow": "#b3b42b",
+		"blue": "#6a7ec8",
+		"magenta": "#8c6bc8",
+		"cyan": "#56adbc",
+		"white": "#e3e3dd",
+		"brightBlack": "#666666",
+		"brightRed": "#f92672",
+		"brightGreen": "#a6e22e",
+		"brightYellow": "#e2e22e",
+		"brightBlue": "#819aff",
+		"brightMagenta": "#ae81ff",
+		"brightCyan": "#66d9ef",
+		"brightWhite": "#f8f8f2"
+	},
+	"colors": {
+		"background": "#272822",
+		"page": "#1e1f1c",
+		"surface": "#1e1f1c",
+		"foreground": "#f8f8f2",
+		"border": "#414339",
+		"accent": "#a6e22e",
+		"success": "#86b42b",
+		"warning": "#b3b42b",
+		"danger": "#c4265e",
+		"info": "#56adbc"
+	},
+	"name": "Monokai",
+	"syntax": {
+		"comment": "#88846f",
+		"keyword": "#f92672",
+		"string": "#e6db74",
+		"number": "#ae81ff",
+		"type": "#a6e22e",
+		"function": "#a6e22e",
+		"name": "#f8f8f2",
+		"meta": "#f92672",
+		"invalid": "#f44747",
+		"variable": "#fd971f",
+		"decorator": "#a6e22e",
+		"punctuation": "#f8f8f2"
+	},
+	"type": "dark"
+}

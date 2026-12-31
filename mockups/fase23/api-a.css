@@ -1,0 +1,15 @@
+/* A: three zones. What is sent over what comes back, and tabs for what is open. */
+.work { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.opened { display: flex; align-items: center; height: 40px; flex: none; padding-right: 10px; gap: 4px; background: var(--page); border-bottom: 1px solid var(--edge); }
+.opened .t1 { position: relative; display: flex; align-items: center; height: 40px; max-width: 210px; border-right: 1px solid var(--edge); color: var(--soft); } .opened .t1 > button:first-child { display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 4px 0 14px; min-width: 0; }
+.opened .t1.on { background: var(--surface); color: var(--ink); height: 41px; margin-bottom: -1px; } .opened .t1.on::before { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: var(--accent); }
+.opened .t1 .icon { width: 22px; height: 22px; margin-right: 8px; border-radius: 6px; } .opened .t1 .icon svg.i { width: 13px; height: 13px; } .opened .t1 .dot { --c: var(--warn); margin: 0 15px 0 4px; }
+.ask { display: flex; align-items: center; gap: 8px; padding: 14px 16px 8px; flex: none; } .line { display: flex; align-items: center; flex: 1; min-width: 0; height: 38px; border: 1px solid var(--edge-firm); border-radius: 10px; background: var(--surface); }
+.line .pickm { display: flex; align-items: center; gap: 5px; height: 100%; padding: 0 10px 0 13px; border-right: 1px solid var(--edge); } .line .pickm .m { font-size: 12.5px; } .line .pickm svg.i { width: 13px; height: 13px; color: var(--faint); } .line .url { flex: 1; min-width: 0; padding: 0 12px; }
+.ask .btn.main, .ask .big1 { height: 38px; padding: 0 18px; border-radius: 10px; font-weight: 600; }
+.halves { flex: 1; min-height: 0; display: flex; flex-direction: column; } .halves.beside { flex-direction: row; }
+.sent { flex: 0 0 262px; min-height: 0; min-width: 0; display: flex; flex-direction: column; } .halves.beside .sent, .halves.beside .back { flex: 1 1 0; } .sent .tabs { padding: 0 12px; border-bottom: 1px solid var(--edge); flex: none; }
+.back { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; border-top: 1px solid var(--edge); background: var(--surface); } .halves.beside .back { border-top: 0; border-left: 1px solid var(--edge); }
+.back > .bar { height: 42px; padding: 0 8px 0 14px; } .halves.beside .back > .bar { height: auto; flex-wrap: wrap; padding-block: 7px 0; } .halves.beside .back .tabs { order: 9; flex: 1 0 100%; margin: 0 !important; height: 34px !important; }
+.foot { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-top: 1px solid var(--edge); flex: none; }
+.ed { margin: 0; padding: 10px 16px; font: 12.5px/22px var(--mono); white-space: pre; }

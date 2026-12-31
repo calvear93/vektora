@@ -1,0 +1,118 @@
+.side {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	background: var(--app-pane-ground);
+	border-inline-end: 1px solid var(--app-edge);
+	inline-size: 13rem;
+	min-block-size: 0;
+}
+
+.head {
+	display: flex;
+	flex: none;
+	justify-content: center;
+	padding: var(--ui-space-8);
+}
+
+.scroller {
+	position: relative;
+	flex: 1;
+	overflow: hidden auto;
+	min-block-size: 0;
+
+	& > div {
+		position: relative;
+	}
+}
+
+.thumb {
+	position: absolute;
+	inset-inline: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-6);
+	align-items: center;
+	justify-content: flex-end;
+	padding: var(--ui-space-4) 0;
+	color: var(--ui-color-muted-foreground);
+	font: inherit;
+	font-size: var(--ui-font-size-12);
+	font-variant-numeric: tabular-nums;
+	background: none;
+	border: 0;
+	cursor: pointer;
+	inline-size: 100%;
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: calc(var(--ui-ring-width) * -1);
+	}
+
+	&[aria-current] {
+		color: var(--ui-color-foreground);
+		font-weight: 600;
+	}
+}
+
+.sheet {
+	display: block;
+	overflow: hidden;
+	background: #ffffff;
+	border-radius: 3px;
+	outline: 1px solid var(--app-edge);
+	min-inline-size: 3rem;
+	min-block-size: 4rem;
+
+	& > canvas {
+		display: block;
+	}
+
+	.thumb:hover > & {
+		outline-color: var(--ui-color-muted-foreground);
+	}
+
+	.thumb[aria-current] > & {
+		outline: 2px solid var(--ui-color-control-checked);
+		outline-offset: 2px;
+	}
+}
+
+.outline {
+	margin: 0;
+	padding: 0 0 0 var(--ui-space-12);
+	font-size: var(--ui-font-size-12);
+	list-style: none;
+
+	.scroller > & {
+		padding: var(--ui-space-8);
+	}
+
+	& button {
+		display: block;
+		padding: var(--ui-space-4) var(--ui-space-8);
+		overflow: hidden;
+		color: var(--ui-color-muted-foreground);
+		font: inherit;
+		line-height: 1.4;
+		text-align: start;
+		background: none;
+		border: 0;
+		border-radius: var(--ui-radius-base);
+		cursor: pointer;
+		inline-size: 100%;
+
+		&:hover {
+			color: var(--ui-color-foreground);
+			background: var(--ui-color-hover);
+		}
+
+		&:focus-visible {
+			outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		}
+	}
+
+	.scroller > & > li > button {
+		color: var(--ui-color-foreground);
+	}
+}

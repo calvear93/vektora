@@ -1,0 +1,51 @@
+{
+	"id": "lavanda-dark",
+	"name": "Lavanda",
+	"type": "dark",
+	"colors": {
+		"background": "#171221",
+		"page": "#100b1a",
+		"surface": "#1c1726",
+		"foreground": "#efedf6",
+		"border": "#322d3f",
+		"accent": "#be9ef6",
+		"success": "#84dfa5",
+		"warning": "#efcd79",
+		"danger": "#fa9296",
+		"info": "#81d5f0",
+		"fill": "#7d56b8"
+	},
+	"syntax": {
+		"comment": "#a29cb1",
+		"keyword": "#c7aff5",
+		"string": "#82d2a8",
+		"number": "#eeae7b",
+		"type": "#eda4cc",
+		"function": "#92c1fd",
+		"name": "#efedf6",
+		"meta": "#bfbbcc",
+		"invalid": "#fa9296",
+		"property": "#c2daf9",
+		"decorator": "#eeae7b",
+		"tag": "#92c1fd",
+		"attribute": "#eeae7b"
+	},
+	"ansi": {
+		"black": "#494456",
+		"red": "#fc9192",
+		"green": "#75ca8e",
+		"yellow": "#efc876",
+		"blue": "#84b6ff",
+		"magenta": "#d998e8",
+		"cyan": "#5ac7d2",
+		"white": "#bfbbcc",
+		"brightBlack": "#9792a6",
+		"brightRed": "#ffbebd",
+		"brightGreen": "#9ae6ae",
+		"brightYellow": "#fedb92",
+		"brightBlue": "#b5d3ff",
+		"brightMagenta": "#f2b9ff",
+		"brightCyan": "#85e2ed",
+		"brightWhite": "#efedf6"
+	}
+}

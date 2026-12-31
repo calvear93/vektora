@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Vektora, mockups de la fase 22</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+body { height: auto; overflow: auto; padding: 48px clamp(20px, 6vw, 96px) 96px; background: var(--page); }
+h1 { font-size: 30px; letter-spacing: -.02em; margin: 0 0 8px; font-weight: 650; } h2 { font-size: 19px; margin: 48px 0 16px; font-weight: 620; }
+p { max-width: 68ch; color: var(--soft); font-size: 14.5px; line-height: 1.55; margin: 0 0 8px; }
+.item { display: grid; grid-template-columns: minmax(0, 3fr) minmax(240px, 1fr); gap: 28px; margin: 0 0 32px; align-items: start; }
+.frame { border: 1px solid var(--edge-firm); border-radius: 14px; overflow: hidden; height: 520px; background: var(--surface); }
+iframe { border: 0; width: 153.85%; height: 800px; transform: scale(.65); transform-origin: 0 0; }
+h3 { margin: 4px 0 8px; font-size: 16px; font-weight: 620; } a { color: var(--accent-ink); }
+.pick { color: color-mix(in srgb, var(--ok), var(--ink) 30%); font-weight: 600; }
+@media (max-width: 1000px) { .item { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>Mockups de la fase 22</h1>
+<p>Responden de verdad: pasa el puntero por la barra para expandirla, detente en una pestaña para ver su tarjeta, pliega un grupo o cambia de herramienta. Los datos son inventados.</p>
+<h2>Ventana</h2>
+<div class="item"><div class="frame"><iframe src="1-barra-unica.html" title="Barra única"></iframe></div><div><h3>Barra única</h3><p class="pick">Implementada en la app</p><p>Pestañas arriba y herramientas abajo, en una sola barra. Todo queda a un clic y el panel no gasta alto en elegir vista.</p><a href="1-barra-unica.html">Abrir</a>, <a href="1-barra-unica.html?theme=dark">en oscuro</a></div></div>
+<div class="item"><div class="frame"><iframe src="2-dos-franjas.html" title="Dos franjas"></iframe></div><div><h3>Dos franjas</h3><p>La barra es solo de pestañas, y las vistas se eligen en la cabecera del panel. Con el panel cerrado, no hay cómo ver qué herramientas existen.</p><a href="2-dos-franjas.html">Abrir</a>, <a href="2-dos-franjas.html?theme=dark">en oscuro</a></div></div>
+<div class="item"><div class="frame"><iframe src="3-islas.html" title="Islas"></iframe></div><div><h3>Islas</h3><p class="pick">Disponible como estilo en Ajustes</p><p>Cada área es una superficie propia, separada por aire. Es más llamativa, y quita unos 24 px de ancho al trabajo.</p><a href="3-islas.html">Abrir</a>, <a href="3-islas.html?theme=dark">en oscuro</a></div></div>
+<div class="item"><div class="frame"><iframe src="4-por-proyecto.html" title="Por proyecto"></iframe></div><div><h3>Por proyecto</h3><p>La barra muestra proyectos y el panel sus sesiones, como Werk. Cambiar de sesión entre proyectos toma dos pasos, y el panel no se puede cerrar sin perder las pestañas.</p><a href="4-por-proyecto.html">Abrir</a>, <a href="4-por-proyecto.html?theme=dark">en oscuro</a></div></div>
+<h2>Diferencias</h2>
+<div class="item"><div class="frame"><iframe src="diff-a.html" title="Lado a lado"></iframe></div><div><h3>Lado a lado</h3><p class="pick">Implementada en la app</p><p>Cintas que unen cada cambio con su origen, también lo que se movió. Cada bloque se prepara, se descarta o se comenta en su lugar.</p><a href="diff-a.html">Abrir</a>, <a href="diff-a.html?theme=dark">en oscuro</a></div></div>
+<div class="item"><div class="frame"><iframe src="diff-b.html" title="Revisión continua"></iframe></div><div><h3>Revisión continua</h3><p class="pick">Implementada como modo unificado</p><p>Una sola columna, con los comentarios para el agente debajo de la línea.</p><a href="diff-b.html">Abrir</a>, <a href="diff-b.html?theme=dark">en oscuro</a></div></div>
+<h2>Conflictos</h2>
+<div class="item"><div class="frame"><iframe src="merge-a.html" title="Tres paneles"></iframe></div><div><h3>Tres paneles</h3><p class="pick">Implementada en la app</p><p>Lo tuyo, el resultado que se edita y lo que llega, unidos por cintas.</p><a href="merge-a.html">Abrir</a>, <a href="merge-a.html?theme=dark">en oscuro</a></div></div>
+<div class="item"><div class="frame"><iframe src="merge-b.html" title="Tarjetas"></iframe></div><div><h3>Tarjetas</h3><p>El resultado a todo el ancho y cada conflicto en una tarjeta. Conviene cuando el panel es angosto.</p><a href="merge-b.html">Abrir</a>, <a href="merge-b.html?theme=dark">en oscuro</a></div></div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+.editor {
+	display: block;
+	box-sizing: border-box;
+	field-sizing: content;
+	margin: 0;
+	padding: 0 var(--ui-space-10);
+	color: var(--ui-color-foreground);
+	font: inherit;
+	line-height: calc(var(--row) - 1px);
+	white-space: pre-wrap;
+	text-align: start;
+	overflow-wrap: anywhere;
+	background: var(--ui-color-background);
+	border: 0;
+	outline: 2px solid var(--ui-color-control-checked);
+	outline-offset: -2px;
+	resize: none;
+	inline-size: 100%;
+	max-block-size: 14rem;
+	min-block-size: var(--row);
+
+	&[data-number] {
+		text-align: end;
+	}
+
+	&[aria-invalid='true'] {
+		outline-color: var(--ui-color-danger-base);
+	}
+}
+
+.wrong {
+	position: absolute;
+	padding: var(--ui-space-4) var(--ui-space-8);
+	color: var(--ui-color-danger-text);
+	font-size: var(--ui-font-size-12);
+	font-family: var(--ui-font-body);
+	line-height: 1.4;
+	white-space: nowrap;
+	background: var(--ui-color-background);
+	border: 1px solid var(--ui-color-danger-line);
+	border-radius: var(--ui-radius-base);
+	inset-block-start: calc(100% + 2px);
+	inset-inline-end: 0;
+}
+
+.bar {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	gap: var(--ui-space-6);
+	align-items: center;
+	padding: var(--ui-space-4) var(--ui-space-8) var(--ui-space-4)
+		var(--ui-space-12);
+	font-size: var(--ui-font-size-13);
+	background: var(--ui-color-hover);
+	border-block-start: 1px solid var(--app-edge);
+
+	& > p {
+		flex: 1 1 14rem;
+		margin: 0;
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+	}
+}
+
+.problem {
+	color: var(--ui-color-danger-text, inherit);
+
+	& > button {
+		padding: 0;
+		color: inherit;
+		font: inherit;
+		text-decoration: underline;
+		background: none;
+		border: 0;
+		cursor: pointer;
+	}
+}

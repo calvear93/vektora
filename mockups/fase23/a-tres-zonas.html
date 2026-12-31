@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>A. Tres zonas</title>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="api.css">
+<link rel="stylesheet" href="api-a.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="icons.js"></script>
+<script src="api.js"></script>
+<script>
+const sections = () => [['params', 'Parámetros', state.at === 'cupos' ? 3 : 0], ['headers', 'Encabezados', 2], ['auth', 'Autenticación'], ['body', 'Cuerpo'], ['scripts', 'Scripts'], ['tests', 'Pruebas', 3]];
+const section = () => ({
+	params: () => (state.at === 'cupos' ? pairs(PARAMS) : `<div style="padding:14px 16px" class="faint">Sin parámetros. <button class="btn" style="margin-left:8px;color:var(--ink)">${icon('plus')}Agregar uno</button></div>`),
+	headers: () => pairs(HEADERS, AUTO),
+	auth: () => `<div style="padding:14px 16px;display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center;max-width:560px"><span>Tipo</span><button class="btn" style="justify-self:start">Token Bearer${icon('chevron-down')}</button><span>Token</span><span class="value" style="font-family:var(--mono)">${withVars('{{token}}')}</span><span></span><span class="faint">Se guarda en el almacén de credenciales y solo viaja a ${ENVS[state.env].host}.</span></div>`,
+	body: () => `<pre class="ed">${['reservar', 'mover'].includes(state.at) ? withVars('{\n  "cupo": "{{cupoId}}",\n  "motivo": "control"\n}') : '<span class="faint" style="font-family:\'Inter Variable\'">Esta solicitud no lleva cuerpo.</span>'}</pre>`,
+	scripts: () => `<pre class="ed"><span class="c">// al recibir la respuesta</span>\n<span class="k">const</span> [cupo] = response.body.cupos;\nclient.global.set(<span class="s">'cupoId'</span>, cupo.id);</pre>`,
+	tests: () => `<div style="padding:8px 16px">${tests()}</div>`,
+})[state.section]();
+const back = () => {
+	const { code, ms } = REQUESTS[state.at];
+
+	if (!code) return `<section class="back" style="display:grid;place-items:center;align-content:center;gap:10px;color:var(--soft)"><span>Aún no la envías. La respuesta aparece aquí.</span><button class="btn">${icon('send')}Enviar<span class="faint">Ctrl+Enter</span></button></section>`;
+
+	const parts = [['body', 'Cuerpo'], ['headers', 'Encabezados', 4], ['cookies', 'Cookies', 1], ['tests', 'Pruebas', (TESTS[state.at] ?? [1, 1]).length]];
+
+	return `<section class="back" aria-label="Respuesta"><div class="bar">${statusOf(code)}<span style="position:relative"><button class="fact num" data-pop="time" title="En qué se fue el tiempo">${icon('clock')}${ms} ms</button>${state.pop === 'time' ? `<div class="pop" style="left:0;top:30px;width:340px">${stages(state.at)}</div>` : ''}</span><span class="fact num">${icon('download')}${sizeOf(state.at)}</span>
+		<div class="tabs" style="margin:0 0 0 10px;height:42px;align-items:end">${each(parts, ([id, name, count]) => `<button class="${id === state.part ? 'on' : ''}" data-part="${id}">${name}${count ? `<small class="num">${count}</small>` : ''}</button>`)}</div><span class="grow"></span>
+		<button class="icon" aria-label="Guardar como ejemplo" title="Guardar como ejemplo">${icon('star')}</button><button class="icon" aria-label="Comparar con otra respuesta" title="Comparar con otra respuesta">${icon('columns')}</button><button class="icon" data-do="place" aria-label="Respuesta al costado o abajo" title="Respuesta al costado o abajo">${icon(state.response === 'bottom' ? 'panel-right' : 'panel-bottom')}</button></div>
+		<div class="scrolls" data-keep="reply">${replyBody()}</div>
+		${state.part === 'body' ? `<div class="foot">${state.at === 'cupos' ? replyViews() : ''}<label class="look" style="margin:0;width:300px">${icon('filter')}<input placeholder="Filtrar por ruta, como cupos[*].id" aria-label="Filtrar por ruta"></label><span class="grow"></span><button class="fact">${icon('copy')}Copiar</button><button class="fact">${icon('download')}Guardar</button></div>` : ''}</section>`;
+};
+start(() => `<div class="work"><div class="opened">${each(state.tabs, (id) => `<div class="t1 ${id === state.at ? 'on' : ''}"><button data-go="${id}">${method(id)}<span class="cut">${REQUESTS[id].name}</span></button>${id === 'reservar' ? '<span class="dot" title="Sin guardar"></span>' : `<button class="icon" data-close="${id}" aria-label="Cerrar ${REQUESTS[id].name}">${icon('close')}</button>`}</div>`)}<button class="icon" aria-label="Nueva solicitud">${icon('plus')}</button><span class="grow"></span>${envPicker()}</div>
+	<div class="ask"><div class="line"><button class="pickm">${method(state.at)}${icon('chevron-down')}</button><div class="url">${address(state.at)}</div></div><button class="btn ${isLive(state.at) ? 'big1' : 'main'}">${isLive(state.at) ? 'Desconectar' : 'Enviar'}</button><button class="icon" aria-label="Generar código" title="Generar código">${icon('code')}</button><button class="icon" aria-label="Más">${icon('more')}</button></div>
+	${isLive(state.at) ? live() : `<div class="halves ${state.response === 'side' ? 'beside' : ''}"><section class="sent" aria-label="Solicitud"><div class="tabs" role="tablist">${each(sections(), ([id, name, count]) => `<button role="tab" class="${id === state.section ? 'on' : ''}" data-section="${id}">${name}${count ? `<small class="num">${count}</small>` : ''}</button>`)}<span class="grow"></span><button class="fact">${icon('list')}Editar en bloque</button></div><div class="scrolls">${section()}</div></section>${back()}</div>`}</div>`);
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+.viewer {
+	position: relative;
+	min-inline-size: 0;
+	min-block-size: 0;
+	overflow: hidden;
+	background: radial-gradient(
+			circle,
+			color-mix(in srgb, var(--ui-color-foreground) 13%, transparent) 1px,
+			transparent 1px
+		)
+		0 0 / 20px 20px var(--app-desk);
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+.pane {
+	inline-size: 100%;
+	block-size: 100%;
+
+	&:focus-visible {
+		outline: 2px solid var(--ui-color-control-checked);
+		outline-offset: -2px;
+	}
+}
+
+.canvas {
+	display: block;
+	cursor: grab;
+	user-select: none;
+	inline-size: 100%;
+	block-size: 100%;
+
+	/* the wheel and the drag are the diagram's: the touch does not scroll the page */
+	touch-action: none;
+
+	&:active {
+		cursor: grabbing;
+	}
+}
+
+.empty {
+	position: absolute;
+	display: flex;
+	inset: 0;
+}
+
+.starters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-8);
+	justify-content: center;
+	max-inline-size: 26rem;
+}
+
+/* over the drawing it is about, away from its zoom */
+.problem {
+	position: absolute;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-8);
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--ui-space-8) var(--ui-space-12);
+	color: var(--ui-color-danger-text);
+	font-size: var(--ui-font-size-12);
+	overflow-wrap: anywhere;
+	background: var(--ui-color-danger-subtle);
+	border: 1px solid var(--ui-color-danger-line);
+	border-radius: var(--ui-radius-base);
+	inset-block-start: var(--ui-space-8);
+	inset-inline: var(--ui-space-8);
+
+	& > span {
+		flex: 1 1 14rem;
+	}
+}
+
+.loading {
+	display: grid;
+	place-items: center;
+	inline-size: 100%;
+	block-size: 100%;
+}

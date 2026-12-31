@@ -1,0 +1,210 @@
+.panel {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-8);
+	min-inline-size: 0;
+}
+
+.filters {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--ui-space-8);
+}
+
+.grid {
+	display: grid;
+	gap: var(--ui-space-2);
+	align-content: start;
+	padding: var(--ui-space-2);
+	overflow: hidden auto;
+	block-size: 11rem;
+	scrollbar-gutter: stable;
+
+	&[data-whole] {
+		overflow: visible;
+		block-size: auto;
+	}
+}
+
+/* the families of the avatars, one under another */
+.families {
+	overflow: hidden auto;
+	block-size: 16rem;
+	scrollbar-gutter: stable;
+}
+
+.family {
+	margin: var(--ui-space-8) var(--ui-space-2) var(--ui-space-2);
+	color: var(--ui-color-foreground-soft);
+	font-weight: 600;
+	font-size: var(--ui-font-size-12);
+
+	&:first-child {
+		margin-block-start: 0;
+	}
+}
+
+.note {
+	margin: 0;
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-12);
+}
+
+.choice {
+	display: grid;
+	place-items: center;
+	padding: 0;
+	color: inherit;
+	background: none;
+	border: 1px solid transparent;
+	border-radius: var(--ui-radius-8);
+	cursor: pointer;
+	aspect-ratio: 1;
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+
+	&[aria-pressed='true'] {
+		background: var(--ui-color-hover);
+		border-color: var(--ui-color-primary);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--ui-color-ring);
+		outline-offset: -2px;
+	}
+}
+
+.empty {
+	margin: 0;
+	padding: var(--ui-space-16);
+	color: var(--ui-color-muted-foreground);
+	font-size: var(--ui-font-size-12);
+	text-align: center;
+}
+
+/* the field that opens a picker: what is chosen, and its name */
+.trigger {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	padding: var(--ui-space-4) var(--ui-space-8);
+	color: inherit;
+	font: inherit;
+	font-size: var(--ui-font-size-14);
+	text-align: start;
+	background: var(--ui-color-card);
+	border: 1px solid var(--ui-color-input);
+	border-radius: var(--ui-radius-base);
+	cursor: pointer;
+	inline-size: 100%;
+	min-block-size: var(--ui-size-control-md, 40px);
+
+	&:focus-visible {
+		outline: 2px solid var(--ui-color-ring);
+		outline-offset: 1px;
+	}
+}
+
+.field {
+	inline-size: 100%;
+}
+
+.triggerMark {
+	display: grid;
+	flex: none;
+	place-items: center;
+	inline-size: 2rem;
+	block-size: 2rem;
+}
+
+.triggerText {
+	flex: 1;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.swatch {
+	background: var(--tab-color, transparent);
+	border: 1px solid var(--ui-color-line);
+	border-radius: var(--ui-radius-full, 999px);
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+}
+
+.tone {
+	padding: 0;
+	background: var(--tab-color, var(--tone, transparent));
+	border: 1px solid var(--ui-color-line);
+	border-radius: var(--ui-radius-full, 999px);
+	cursor: pointer;
+	inline-size: 1.5rem;
+	block-size: 1.5rem;
+
+	/* no colour at all */
+	&[data-none] {
+		background: linear-gradient(
+			to top right,
+			transparent 46%,
+			var(--ui-color-danger-text) 46% 54%,
+			transparent 54%
+		);
+	}
+
+	&[aria-pressed='true'] {
+		outline: 2px solid var(--ui-color-foreground);
+		outline-offset: 1px;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--ui-color-ring);
+		outline-offset: 2px;
+	}
+}
+
+.accents {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-6);
+}
+
+/* letters where an icon goes: as wide as they are, and no taller than it */
+.letters {
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	font-weight: 700;
+	font-size: var(--ui-font-size-12);
+	line-height: 1;
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+	min-inline-size: var(--ui-size-icon-sm, 1rem);
+	block-size: var(--ui-size-icon-sm, 1rem);
+}
+
+/* the letters being written, beside what they will look like */
+.lettersField {
+	display: flex;
+	gap: var(--ui-space-12);
+	align-items: flex-end;
+
+	& > :first-child {
+		flex: 1;
+		min-inline-size: 0;
+	}
+}
+
+.lettersTile {
+	display: grid;
+	flex: none;
+	place-items: center;
+	font-weight: 600;
+	font-size: var(--ui-font-size-16);
+	background: var(--ui-color-hover);
+	border: 1px solid var(--ui-color-line);
+	border-radius: var(--ui-radius-control);
+	inline-size: 3rem;
+	block-size: 3rem;
+}

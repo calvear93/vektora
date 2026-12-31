@@ -1,0 +1,51 @@
+{
+	"id": "peonia-dark",
+	"name": "Peonía",
+	"type": "dark",
+	"colors": {
+		"background": "#1d1115",
+		"page": "#160a0f",
+		"surface": "#22161b",
+		"foreground": "#f4ecef",
+		"border": "#3b2b31",
+		"accent": "#f48bb5",
+		"success": "#84dfa5",
+		"warning": "#efcd79",
+		"danger": "#fa9296",
+		"info": "#81d5f0",
+		"fill": "#b13d73"
+	},
+	"syntax": {
+		"comment": "#ac9ba0",
+		"keyword": "#f89ec1",
+		"string": "#86d396",
+		"number": "#f1ae6b",
+		"type": "#c9adfd",
+		"function": "#8ac3fe",
+		"name": "#f4ecef",
+		"meta": "#c8b9be",
+		"invalid": "#fa9296",
+		"property": "#bfdbf8",
+		"decorator": "#f1ae6b",
+		"tag": "#8ac3fe",
+		"attribute": "#f1ae6b"
+	},
+	"ansi": {
+		"black": "#524348",
+		"red": "#fc9192",
+		"green": "#75ca8e",
+		"yellow": "#efc876",
+		"blue": "#84b6ff",
+		"magenta": "#d998e8",
+		"cyan": "#5ac7d2",
+		"white": "#c8b9be",
+		"brightBlack": "#a19096",
+		"brightRed": "#ffbebd",
+		"brightGreen": "#9ae6ae",
+		"brightYellow": "#fedb92",
+		"brightBlue": "#b5d3ff",
+		"brightMagenta": "#f2b9ff",
+		"brightCyan": "#85e2ed",
+		"brightWhite": "#f4ecef"
+	}
+}

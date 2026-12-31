@@ -1,0 +1,50 @@
+.back {
+	margin-block-end: var(--ui-space-10);
+}
+
+.path {
+	display: block;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+
+	& > small {
+		color: var(--ui-color-muted-foreground);
+		font-size: var(--ui-font-size-12);
+	}
+}
+
+.empty {
+	margin: auto;
+}
+
+.file {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-block-size: 0;
+}
+
+.head {
+	display: flex;
+	flex: none;
+	gap: var(--ui-space-8);
+	align-items: center;
+	padding: var(--ui-space-10) var(--ui-space-16);
+	overflow: hidden;
+	font-size: var(--ui-font-size-13);
+	white-space: nowrap;
+	border-block-end: 1px solid var(--ui-color-line-soft);
+
+	& > span {
+		overflow: hidden;
+		color: var(--ui-color-muted-foreground);
+		text-overflow: ellipsis;
+	}
+}
+
+.diff {
+	flex: 1;
+	min-block-size: 0;
+	background: var(--ui-color-background);
+}

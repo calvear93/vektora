@@ -1,0 +1,50 @@
+{
+	"id": "catppuccin-latte",
+	"ansi": {
+		"black": "#5c5f77",
+		"red": "#d20f39",
+		"green": "#40a02b",
+		"yellow": "#df8e1d",
+		"blue": "#1e66f5",
+		"magenta": "#ea76cb",
+		"cyan": "#179299",
+		"white": "#acb0be",
+		"brightBlack": "#6c6f85",
+		"brightRed": "#de293e",
+		"brightGreen": "#49af3d",
+		"brightYellow": "#eea02d",
+		"brightBlue": "#456eff",
+		"brightMagenta": "#fe85d8",
+		"brightCyan": "#2d9fa8",
+		"brightWhite": "#bcc0cc"
+	},
+	"colors": {
+		"background": "#eff1f5",
+		"page": "#e6e9ef",
+		"surface": "#e6e9ef",
+		"foreground": "#4c4f69",
+		"border": "#acb0be",
+		"accent": "#8839ef",
+		"success": "#40a02b",
+		"warning": "#df8e1d",
+		"danger": "#d20f39",
+		"info": "#179299"
+	},
+	"name": "Catppuccin Latte",
+	"syntax": {
+		"comment": "#7c7f93",
+		"keyword": "#8839ef",
+		"string": "#40a02b",
+		"number": "#fe640b",
+		"type": "#df8e1d",
+		"function": "#1e66f5",
+		"name": "#4c4f69",
+		"meta": "#7c7f93",
+		"invalid": "#d20f39",
+		"property": "#df8e1d",
+		"decorator": "#1e66f5",
+		"tag": "#1e66f5",
+		"operator": "#179299"
+	},
+	"type": "light"
+}

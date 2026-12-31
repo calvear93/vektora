@@ -1,0 +1,9 @@
+{
+	"name": "Demo",
+	"description": "A harness with nothing to break, to try the app on.",
+	"entry": ["hello"],
+	"panel": {
+		"file": "board/index.html",
+		"title": "Demo board"
+	}
+}

@@ -1,0 +1,112 @@
+/*
+ * The color of the app: a clear blue, and what follows it. It is an accent, never a surface: it
+ * paints what is done (a solid button), what is on or chosen (a checked box, the current tab),
+ * where the focus is, a link. Pages, cards and quiet fills are neutral.
+ *
+ * An app with another color sets `--ui-accent-default` (and its `-light`) on :root, after this sheet: the link,
+ * the ring and what is chosen follow it here, and the dark theme and the high contrast (themes/)
+ * work theirs out from `--ui-color-primary`. A person may choose another accent (accent.css),
+ * which takes its place.
+ */
+
+@layer ui.tokens {
+	:root {
+		/* white on it is 5.6:1: it is a fill as it is, with no deeper one for its text */
+		--ui-accent-default: #2e62c9;
+
+		/* the same on the dark, for what is chosen, the focus and a link */
+		--ui-accent-default-light: #86b1ff;
+		--ui-color-primary: var(--ui-accent-default);
+		--ui-color-primary-foreground: #ffffff;
+		--ui-color-primary-fill: var(--ui-color-primary);
+		--ui-color-ring: var(--ui-color-primary);
+
+		/* a text in the color of the app: a step deeper, to be read on every surface */
+		--ui-color-link: color-mix(in srgb, var(--ui-color-primary) 78%, black);
+
+		/* the signature: the second color of the logo, worn with the color of the app. For what
+		   makes the kit itself (a loader), sparingly */
+		--ui-color-accent: var(--ui-accent-signature);
+		--ui-color-accent-foreground: #ffffff;
+
+		/* the quiet fill of a second action or of what is chosen in a list, and the ink on it:
+		   a gray, not a tint of the app's color */
+		--ui-color-secondary: #e7e7ea;
+		--ui-color-secondary-foreground: var(--ui-color-foreground);
+
+		/* inks: a near black, a softer one, a faint one (all AA on every surface) */
+		--ui-color-foreground: #1e2229;
+		--ui-color-foreground-soft: #4b4e54;
+		--ui-color-foreground-faint: #63666b;
+		--ui-color-muted-foreground: var(--ui-color-foreground-soft);
+		--ui-color-card-foreground: var(--ui-color-foreground);
+		--ui-color-popover-foreground: var(--ui-color-foreground);
+		--ui-color-heading: var(--ui-color-foreground);
+
+		/* a checked control, the border of a focused one: the fill in light, lighter on the dark */
+		--ui-color-control-checked: var(--ui-color-primary-fill);
+		--ui-color-control-checked-foreground: var(
+			--ui-color-primary-foreground
+		);
+
+		/* the page, a second surface, and the lines between things */
+		--ui-color-page: #eef1f6;
+		--ui-color-surface-2: #f4f4f6;
+		--ui-color-line: #d5d9e1;
+		--ui-color-line-soft: #e3e6ec;
+
+		/* the head of a table: no band, its titles are told by their ink and the line under
+		   them. An app that wants one gives it a color here */
+		--ui-color-table-head: transparent;
+
+		/* elevation: one scale, each step a hairline, a contact shadow and a wide ambient one,
+		   as a window casts them. Soft: what floats is told by its edge first */
+		--ui-color-shadow: #000000;
+		--ui-shadow-xs: 0 1px 2px
+			color-mix(in srgb, var(--ui-color-shadow) 8%, transparent);
+		--ui-shadow-sm:
+			0 0 0 0.5px
+				color-mix(in srgb, var(--ui-color-shadow) 6%, transparent),
+			0 1px 2px color-mix(in srgb, var(--ui-color-shadow) 5%, transparent),
+			0 2px 10px -2px
+				color-mix(in srgb, var(--ui-color-shadow) 6%, transparent);
+		--ui-shadow-md:
+			0 0 0 0.5px
+				color-mix(in srgb, var(--ui-color-shadow) 8%, transparent),
+			0 2px 6px -1px
+				color-mix(in srgb, var(--ui-color-shadow) 7%, transparent),
+			0 10px 28px -8px
+				color-mix(in srgb, var(--ui-color-shadow) 12%, transparent);
+		--ui-shadow-lg:
+			0 0 0 0.5px
+				color-mix(in srgb, var(--ui-color-shadow) 10%, transparent),
+			0 4px 10px -2px
+				color-mix(in srgb, var(--ui-color-shadow) 8%, transparent),
+			0 18px 44px -10px
+				color-mix(in srgb, var(--ui-color-shadow) 18%, transparent);
+		--ui-shadow-xl:
+			0 0 0 0.5px
+				color-mix(in srgb, var(--ui-color-shadow) 12%, transparent),
+			0 8px 18px -4px
+				color-mix(in srgb, var(--ui-color-shadow) 10%, transparent),
+			0 36px 80px -18px
+				color-mix(in srgb, var(--ui-color-shadow) 28%, transparent);
+
+		/* a surface at an edge casts inwards: -end is at the right, -start at the left, -bottom at the
+		   bottom of what scrolls (a bar stuck there, its shadow upwards) */
+		--ui-shadow-side-end:
+			-2px 0 6px
+				color-mix(in srgb, var(--ui-color-shadow) 6%, transparent),
+			-16px 0 40px -12px
+				color-mix(in srgb, var(--ui-color-shadow) 18%, transparent);
+		--ui-shadow-side-start:
+			2px 0 6px color-mix(in srgb, var(--ui-color-shadow) 6%, transparent),
+			16px 0 40px -12px
+				color-mix(in srgb, var(--ui-color-shadow) 18%, transparent);
+		--ui-shadow-side-bottom:
+			0 -2px 6px
+				color-mix(in srgb, var(--ui-color-shadow) 6%, transparent),
+			0 -12px 28px -12px
+				color-mix(in srgb, var(--ui-color-shadow) 18%, transparent);
+	}
+}

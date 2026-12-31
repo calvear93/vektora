@@ -1,0 +1,399 @@
+/*
+ * A plan as a document that is corrected: its page, made to be read, the corrections over
+ * it, their notes at its margin, and the box to answer it with.
+ */
+
+.sheet {
+	/* it follows its terminal, and not the zoom of documents: that is in its size already */
+	--content-zoom: 1;
+	--drop: var(--ui-color-danger-text);
+	--drop-ground: color-mix(
+		in srgb,
+		var(--ui-color-danger-base) 24%,
+		transparent
+	);
+	--put: var(--ui-color-success-text);
+	--put-ground: color-mix(
+		in srgb,
+		var(--ui-color-success-base) 28%,
+		transparent
+	);
+	--say: var(--ui-color-warning-strong);
+	--say-ground: color-mix(
+		in srgb,
+		var(--ui-color-warning-base) 30%,
+		transparent
+	);
+
+	position: relative;
+	display: grid;
+	/* all the width of its card: the person sets how much room is left at its sides */
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--ui-space-28, 1.75rem);
+	padding: var(--ui-space-32) min(2.75rem, 4cqi) 3.5rem;
+
+	&[data-wide] {
+		grid-template-columns: minmax(0, 1fr) 15.5rem;
+	}
+}
+
+/* the page: what it says is the first thing, then its parts */
+.page {
+	min-inline-size: 0;
+
+	& article {
+		max-inline-size: none;
+		color: color-mix(
+			in srgb,
+			var(--ui-color-foreground) 88%,
+			var(--ui-color-background)
+		);
+		font-size: var(--app-ask-font-size, 0.8125rem);
+		line-height: 1.6;
+		text-wrap: pretty;
+
+		& strong {
+			color: var(--ui-color-foreground);
+			font-weight: 650;
+		}
+
+		& :is(h1, h2, h3, h4) {
+			color: var(--ui-color-foreground);
+		}
+
+		& h1 {
+			margin-block: 0 0.45em;
+			font-size: 1.45em;
+			line-height: 1.2;
+			letter-spacing: -0.02em;
+		}
+
+		/* what a plan starts with says what it is about */
+		& h1 + p {
+			margin-block-end: 1.3em;
+			color: var(--ui-color-muted-foreground);
+			font-size: 1em;
+		}
+
+		& h2 {
+			margin-block: 1.6em 0.5em;
+			font-size: 1.2em;
+			letter-spacing: -0.01em;
+		}
+
+		& h3 {
+			margin-block: 1.3em 0.4em;
+			font-size: 1.05em;
+		}
+
+		& > :first-child {
+			margin-block-start: 0;
+		}
+
+		& li + li {
+			margin-block-start: 0.3em;
+		}
+
+		& li::marker {
+			color: var(--ui-color-link);
+			font-weight: 650;
+		}
+	}
+
+	/* the corrections, over the text */
+	& mark[data-plan-mark] {
+		color: inherit;
+		background: var(--say-ground);
+		border-radius: 3px;
+		box-decoration-break: clone;
+
+		&[data-kind='comment'] {
+			box-shadow: inset 0 -2px var(--say);
+		}
+
+		&:is([data-kind='remove'], [data-kind='replace']) {
+			color: var(--drop);
+			text-decoration: line-through;
+			text-decoration-thickness: 1.5px;
+			background: var(--drop-ground);
+		}
+
+		&[data-lit] {
+			outline: 2px solid var(--ui-color-ring);
+		}
+	}
+
+	& ins[data-plan-put] {
+		margin-inline-start: 0.35em;
+		padding-inline: 0.25em;
+		color: var(--put);
+		text-decoration: none;
+		background: var(--put-ground);
+		border-radius: 3px;
+	}
+
+	/* a note under what it is about */
+	& [data-plan-slot] {
+		margin-block: 0.4em 1.1em;
+		font-size: var(--ui-font-size-13);
+		line-height: 1.45;
+		user-select: none;
+
+		/* it is at the margin */
+		&:empty {
+			display: none;
+		}
+	}
+}
+
+.margin {
+	position: relative;
+
+	& > .note {
+		position: absolute;
+		inset-inline: 0;
+		transition: top var(--ui-duration-fast) var(--ui-easing-default);
+	}
+}
+
+.note {
+	position: relative;
+	color: var(--ui-color-foreground);
+	font-size: var(--ui-font-size-13);
+	line-height: 1.45;
+	background: var(--ui-color-card);
+	border: 1px solid var(--ui-color-border);
+	border-inline-start: 3px solid var(--say);
+	border-radius: var(--ui-radius-control);
+
+	&[data-kind='remove'] {
+		border-inline-start-color: var(--drop);
+	}
+
+	&[data-kind='replace'] {
+		border-inline-start-color: var(--put);
+	}
+
+	&[data-lit] {
+		outline: 2px solid var(--ui-color-ring);
+	}
+}
+
+.said {
+	display: block;
+	padding: var(--ui-space-8) var(--ui-space-32) var(--ui-space-8)
+		var(--ui-space-12);
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	overflow-wrap: anywhere;
+	background: none;
+	border: 0;
+	border-radius: inherit;
+	cursor: pointer;
+	inline-size: 100%;
+
+	& > b {
+		display: flex;
+		gap: var(--ui-space-6);
+		align-items: center;
+		color: var(--ui-color-muted-foreground);
+		font-weight: 600;
+		font-size: var(--ui-font-size-12);
+	}
+
+	& > q {
+		display: block;
+		overflow: hidden;
+		color: var(--ui-color-muted-foreground);
+		font-size: var(--ui-font-size-12);
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+
+	& > span {
+		white-space: pre-wrap;
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}
+
+.drop {
+	position: absolute;
+	display: grid;
+	padding: 0;
+	color: var(--ui-color-muted-foreground);
+	background: none;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	cursor: pointer;
+	place-items: center;
+	inset-block-start: var(--ui-space-4);
+	inset-inline-end: var(--ui-space-4);
+	inline-size: 1.5rem;
+	block-size: 1.5rem;
+
+	&:hover {
+		color: var(--ui-color-foreground);
+		background: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}
+
+/* what can be done with what is selected, over it; and what is written of it */
+.quick,
+.writer {
+	position: absolute;
+	z-index: 2;
+	color: var(--ui-color-popover-foreground, var(--ui-color-foreground));
+	background: var(--ui-color-popover);
+	border: 1px solid var(--ui-color-border);
+	border-radius: var(--ui-radius-control);
+	box-shadow: var(--ui-shadow-lg);
+	user-select: none;
+}
+
+.quick {
+	display: flex;
+	gap: 2px;
+	padding: 3px;
+	inline-size: max-content;
+
+	& kbd {
+		margin-inline-start: var(--ui-space-2);
+		color: var(--ui-color-muted-foreground);
+		font-size: var(--ui-font-size-11);
+		font-family: inherit;
+	}
+}
+
+.writer {
+	display: grid;
+	gap: var(--ui-space-8);
+	padding: var(--ui-space-14);
+	font-size: var(--ui-font-size-13);
+	inline-size: min(22rem, calc(100% - 1rem));
+	scroll-margin: var(--ui-space-16);
+
+	& > b {
+		display: flex;
+		gap: var(--ui-space-6);
+		align-items: center;
+		font-weight: 600;
+	}
+
+	& textarea {
+		min-block-size: 4.5rem;
+		max-block-size: 12rem;
+		padding: var(--ui-space-10) var(--ui-space-12);
+		font-size: var(--app-ask-font-size, 0.875rem);
+		line-height: 1.55;
+		field-sizing: content;
+	}
+
+	& > div {
+		display: flex;
+		gap: var(--ui-space-6);
+		justify-content: flex-end;
+	}
+}
+
+/* one box for all of it: what is written, and under it the ways out, of one height */
+.bar {
+	flex: none;
+	/* its sides are the ones of the text over it */
+	padding: var(--ui-space-8) min(2.75rem, 4cqi) var(--ui-space-16);
+}
+
+.box {
+	background: var(--ui-color-card);
+	border: 1px solid var(--ui-color-input);
+	border-radius: var(--ui-radius-surface);
+
+	&:focus-within {
+		border-color: var(--ui-color-ring);
+	}
+
+	/* what is written is as large as what is read over it, with room around it */
+	& textarea {
+		display: block;
+		padding: var(--ui-space-16) var(--ui-space-20) var(--ui-space-8);
+		font-size: var(--app-ask-font-size, 0.875rem);
+		line-height: 1.55;
+		background: none;
+		border: 0;
+		outline: 0;
+		box-shadow: none;
+		inline-size: 100%;
+		min-block-size: 0;
+		max-block-size: 8rem;
+		field-sizing: content;
+		resize: none;
+	}
+}
+
+.ways {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	padding: var(--ui-space-4) var(--ui-space-8) var(--ui-space-8);
+
+	& > i {
+		flex: 1;
+	}
+
+	& > * {
+		flex: none;
+	}
+}
+
+.more {
+	min-inline-size: 0;
+	inline-size: 1.75rem;
+}
+
+.message {
+	margin: 0;
+	padding: var(--ui-space-16);
+	overflow: auto;
+	font-size: var(--ui-font-size-13);
+	font-family: var(--ui-font-mono, ui-monospace, consolas, monospace);
+	line-height: 1.55;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	background: var(--ui-color-hover);
+	border-radius: var(--ui-radius-control);
+	max-block-size: 55vh;
+}
+
+/* with less room, what says itself with its icon is only its icon */
+@container (inline-size < 52rem) {
+	.ways .label {
+		display: none;
+	}
+}
+
+/* and in a strip, going ahead and sending it back have a line of their own */
+@container (inline-size < 32rem) {
+	.ways {
+		flex-wrap: wrap;
+		justify-content: flex-end;
+
+		& > .reject {
+			margin-inline-end: auto;
+		}
+
+		& > i {
+			flex-basis: 100%;
+		}
+	}
+
+	.quick kbd {
+		display: none;
+	}
+}

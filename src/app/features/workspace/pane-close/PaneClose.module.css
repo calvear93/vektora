@@ -1,0 +1,7 @@
+/* where the bar of what is shown will have it */
+.corner {
+	position: absolute;
+	z-index: 4;
+	inset-block-start: var(--ui-space-4);
+	inset-inline-end: var(--ui-space-8);
+}

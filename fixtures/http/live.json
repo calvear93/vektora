@@ -1,0 +1,169 @@
+{
+	"requests": [
+		{
+			"id": "hello",
+			"name": "Say hello",
+			"line": 7,
+			"method": "GRPC",
+			"url": "localhost:50051/greet.v1.Greeter/SayHello",
+			"headers": [["Authorization", "Bearer {{secret:API_TOKEN}}"]],
+			"body": "{\n  \"name\": \"Ana\"\n}",
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "",
+			"timeoutMs": 5000,
+			"follow": false,
+			"protos": ["protos/greeter v1.proto", "protos/other.proto"],
+			"protoPaths": ["../shared"],
+			"messages": [
+				{
+					"text": "{\n  \"name\": \"Ana\"\n}",
+					"waits": false,
+					"ends": false
+				}
+			]
+		},
+		{
+			"id": "",
+			"name": "Many",
+			"line": 16,
+			"method": "GRPC",
+			"url": "https://api.example.com/greet.v1.Greeter/Chat",
+			"headers": [],
+			"body": "{\"name\": \"Ana\"}\n===\n{\"name\": \"Luis\"}\n===   end",
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "",
+			"timeoutMs": null,
+			"follow": false,
+			"messages": [
+				{
+					"text": "{\"name\": \"Ana\"}",
+					"waits": false,
+					"ends": false
+				},
+				{
+					"text": "{\"name\": \"Luis\"}",
+					"waits": false,
+					"ends": false
+				},
+				{ "text": "", "waits": false, "ends": true }
+			]
+		},
+		{
+			"id": "",
+			"name": "Socket",
+			"line": 24,
+			"method": "WEBSOCKET",
+			"url": "wss://api.example.com/ws",
+			"headers": [["Sec-WebSocket-Protocol", "json"]],
+			"body": "=== wait-for-server\n{\"type\": \"first\"}\n\n===\n==== not a separator\n=== nor this\n=== wait-for-server\n{\"type\": \"second\"}",
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "after();",
+			"timeoutMs": null,
+			"follow": false,
+			"messages": [
+				{
+					"text": "{\"type\": \"first\"}",
+					"waits": true,
+					"ends": false
+				},
+				{
+					"text": "==== not a separator\n=== nor this",
+					"waits": false,
+					"ends": false
+				},
+				{
+					"text": "{\"type\": \"second\"}",
+					"waits": true,
+					"ends": false
+				}
+			]
+		},
+		{
+			"id": "",
+			"name": "SSE https://api.example.com/events",
+			"line": 41,
+			"method": "SSE",
+			"url": "https://api.example.com/events",
+			"headers": [],
+			"body": null,
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "",
+			"timeoutMs": null,
+			"follow": false
+		},
+		{
+			"id": "",
+			"name": "Room",
+			"line": 44,
+			"method": "SOCKETIO",
+			"url": "https://api.example.com/admin",
+			"headers": [
+				["Socket-IO-Auth", "{\"token\": \"{{secret:API_TOKEN}}\"}"]
+			],
+			"body": "ack [\"join\", {\"room\": 1}]",
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "",
+			"timeoutMs": null,
+			"follow": false,
+			"messages": [
+				{
+					"text": "ack [\"join\", {\"room\": 1}]",
+					"waits": false,
+					"ends": false
+				}
+			]
+		},
+		{
+			"id": "",
+			"name": "Sensors",
+			"line": 50,
+			"method": "MQTT",
+			"url": "mqtts://broker.example.com",
+			"headers": [
+				["Version", "5"],
+				["Subscribe", "sensors/+/temperature qos=1"]
+			],
+			"body": "sensors/kitchen qos=1 retain\n{\"t\": 21}\n===\nsensors/hall",
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "",
+			"timeoutMs": null,
+			"follow": false,
+			"messages": [
+				{
+					"text": "sensors/kitchen qos=1 retain\n{\"t\": 21}",
+					"waits": false,
+					"ends": false
+				},
+				{ "text": "sensors/hall", "waits": false, "ends": false }
+			]
+		},
+		{
+			"id": "",
+			"name": "Not live",
+			"line": 60,
+			"method": "POST",
+			"url": "https://api.example.com/x",
+			"headers": [],
+			"body": "one\n===\ntwo",
+			"depends": [],
+			"saves": [],
+			"before": "",
+			"after": "",
+			"timeoutMs": null,
+			"follow": false
+		}
+	],
+	"variables": []
+}

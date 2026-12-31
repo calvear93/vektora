@@ -1,0 +1,17 @@
+@layer ui.components {
+	.root {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		/* the rows that come and go are not what the scroll holds on to */
+		overflow-anchor: none;
+	}
+
+	.gap {
+		flex: none;
+		margin: 0;
+		padding: 0;
+		pointer-events: none;
+	}
+}

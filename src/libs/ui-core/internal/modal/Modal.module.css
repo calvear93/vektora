@@ -1,0 +1,111 @@
+/* The native <dialog> as a full-screen stage: the panel of each component (a centered box, a
+   side panel) is drawn inside it, over the veil, which is a layer of its own. It has to be: a
+   panel is glass over the page, and on a stage that blurred or faded it would only see that
+   stage. The veil and the panel fade, and the panel comes from a few pixels away, both ways: a
+   component moves its panel otherwise through --ui-modal-from / --ui-modal-to /
+   --ui-modal-scale (set on the panel), without the spring through --ui-modal-easing, and takes
+   longer to leave through --ui-modal-leave. The keyframes name only the far end, so a panel at rest
+   carries no transform. */
+@layer ui.components {
+	@keyframes veil {
+		from {
+			opacity: 0;
+		}
+	}
+
+	@keyframes unveil {
+		to {
+			opacity: 0;
+		}
+	}
+
+	/* nothing to see: the stage itself has to take the time its panel does to leave, since its
+	   own animations are the ones Modal waits for. Not an opacity: a stage that fades is all
+	   the glass of the panel sees */
+	@keyframes hold {
+		to {
+			translate: 0 0;
+		}
+	}
+
+	@keyframes rise {
+		from {
+			translate: var(--ui-modal-from, 0 8px);
+			scale: var(--ui-modal-scale, 0.97);
+		}
+	}
+
+	@keyframes sink {
+		to {
+			translate: var(--ui-modal-to, 0 4px);
+		}
+	}
+
+	.root {
+		position: fixed;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin: 0;
+		padding: var(--ui-space-16);
+		overflow: visible;
+		color: inherit;
+		font-family: var(--ui-font-body);
+		background: none;
+		border: 0;
+		inset: 0;
+		inline-size: 100%;
+		max-inline-size: none;
+		block-size: 100%;
+		max-block-size: none;
+
+		&:before {
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			background-color: var(--ui-color-overlay);
+			animation: veil var(--ui-duration-normal) var(--ui-easing-default);
+			content: '';
+		}
+
+		/* not the toasts it holds while it is the one on top: they come in by themselves */
+		& > :where(:not([data-toasts])) {
+			animation:
+				rise var(--ui-modal-enter, var(--ui-duration-slow))
+					var(--ui-modal-easing, var(--ui-easing-default)),
+				veil min(var(--ui-material-appear), var(--ui-duration-normal))
+					linear;
+		}
+
+		&[data-leaving] {
+			animation: hold var(--ui-modal-leave, var(--ui-duration-fast));
+			pointer-events: none;
+
+			&:before {
+				animation: unveil var(--ui-modal-leave, var(--ui-duration-fast))
+					var(--ui-easing-exit) forwards;
+			}
+
+			& > :where(:not([data-toasts])) {
+				animation:
+					sink var(--ui-modal-leave, var(--ui-duration-fast))
+						var(--ui-easing-exit) forwards,
+					unveil var(--ui-modal-leave, var(--ui-duration-fast))
+						var(--ui-easing-exit) forwards;
+			}
+		}
+
+		&:focus {
+			outline: none;
+		}
+
+		&::backdrop {
+			background: transparent;
+		}
+	}
+
+	/* the page behind a modal does not scroll */
+	html:has(.root[open]) {
+		overflow: hidden;
+	}
+}

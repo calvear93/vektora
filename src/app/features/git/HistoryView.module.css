@@ -1,0 +1,368 @@
+.frame {
+	display: flex;
+	flex-direction: column;
+	block-size: 100%;
+	min-block-size: 0;
+	container-type: inline-size;
+}
+
+.root {
+	--lane-0: var(--ui-color-primary);
+	--lane-1: var(--ui-color-success-base);
+	--lane-2: var(--ui-color-warning-base);
+	--lane-3: var(--ui-color-danger-base);
+	--lane-4: var(--ui-color-info-base);
+	--lane-5: var(--ui-color-muted-foreground);
+
+	display: grid;
+	flex: 1;
+	grid-template-rows: minmax(0, 1fr);
+	grid-template-columns: minmax(12rem, 17rem) minmax(0, 1fr);
+	overflow: hidden;
+	color: var(--ui-color-foreground);
+	font-size: var(--ui-font-size-13);
+	min-block-size: 0;
+
+	/* the commit goes under the graph: beside it there is no room for both */
+	&[data-has-commit] {
+		grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
+	}
+}
+
+.branches {
+	display: flex;
+	flex-direction: column;
+	grid-row: 1 / -1;
+	padding: var(--ui-space-12);
+	min-block-size: 0;
+	background: color-mix(in srgb, var(--ui-color-foreground) 2%, transparent);
+	border-inline-end: 1px solid var(--app-edge);
+}
+
+.main {
+	display: flex;
+	flex-direction: column;
+	min-block-size: 0;
+	min-inline-size: 0;
+}
+
+.mark {
+	flex: none;
+	color: var(--ui-color-muted-foreground);
+}
+
+.search {
+	flex: 0 1 18rem;
+	min-inline-size: 8rem;
+}
+
+.graph {
+	flex: 1;
+	min-block-size: 0;
+	margin: 0;
+	padding: var(--ui-space-6) var(--ui-space-8) var(--ui-space-12);
+	overflow: hidden auto;
+	list-style: none;
+}
+
+.working {
+	display: flex;
+	align-items: center;
+	block-size: var(--row);
+	padding-inline: var(--ui-space-8);
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-12);
+	border-block-end: 1px dashed var(--ui-color-line-soft);
+}
+
+.commit,
+.file {
+	display: flex;
+	gap: var(--ui-space-8);
+	align-items: center;
+	inline-size: 100%;
+	padding: 0 var(--ui-space-8) 0 var(--ui-space-4);
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	background: transparent;
+	border: 0;
+	border-radius: var(--ui-radius-base);
+	cursor: default;
+
+	&:hover {
+		background: var(--ui-color-hover);
+	}
+
+	&:focus-visible {
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+		outline-offset: calc(var(--ui-ring-width) * -1);
+	}
+}
+
+.commit {
+	block-size: var(--row);
+
+	&[aria-pressed='true'] {
+		background: color-mix(
+			in srgb,
+			var(--ui-color-primary) 16%,
+			transparent
+		);
+	}
+}
+
+.lanes {
+	flex: none;
+	overflow: hidden;
+
+	& path {
+		fill: none;
+		stroke-width: 2;
+	}
+}
+
+.ref {
+	flex: 0 1 auto;
+	max-inline-size: 11rem;
+	min-inline-size: 4rem;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.subject {
+	flex: 1 1 6rem;
+	min-inline-size: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.author,
+.when,
+.hash {
+	flex: none;
+	overflow: hidden;
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-12);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.author {
+	inline-size: 8rem;
+}
+
+.when {
+	inline-size: 6rem;
+}
+
+.hash {
+	font-family: var(
+		--ui-font-mono,
+		ui-monospace,
+		'Cascadia Mono',
+		consolas,
+		monospace
+	);
+}
+
+.more {
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-12);
+	text-align: center;
+
+	& > span {
+		display: block;
+		padding-block-start: var(--ui-space-8);
+	}
+}
+
+.detail {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-12);
+	min-block-size: 0;
+	padding: var(--ui-space-8) var(--ui-space-16) var(--ui-space-16);
+	overflow: hidden auto;
+	border-block-start: 1px solid var(--app-edge);
+}
+
+.detailHead {
+	display: flex;
+	gap: var(--ui-space-4);
+	align-items: center;
+	margin-inline-end: calc(var(--ui-space-8) * -1);
+}
+
+.push {
+	flex: 1;
+}
+
+.who {
+	display: flex;
+	gap: var(--ui-space-12);
+	align-items: center;
+
+	& p {
+		display: flex;
+		flex-direction: column;
+		min-inline-size: 0;
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+
+	& strong {
+		font-weight: 600;
+	}
+
+	& span {
+		color: var(--ui-color-foreground-soft);
+		font-size: var(--ui-font-size-12);
+	}
+}
+
+.filesHead {
+	display: flex;
+	align-items: center;
+	padding-block-start: var(--ui-space-8);
+	border-block-start: 1px solid var(--app-edge);
+}
+
+.count {
+	flex: 1;
+	margin: 0;
+	font-weight: 600;
+	font-size: var(--ui-font-size-12);
+}
+
+.detailTitle {
+	margin: 0;
+	font-weight: 600;
+	font-size: var(--ui-font-size-16);
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+}
+
+.body {
+	margin: 0;
+	color: var(--ui-color-foreground-soft);
+	line-height: 1.55;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.by {
+	margin: 0;
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-12);
+}
+
+.parent {
+	padding: 0;
+	color: var(--ui-color-primary-text, var(--ui-color-primary));
+	font: inherit;
+	font-family: var(
+		--ui-font-mono,
+		ui-monospace,
+		'Cascadia Mono',
+		consolas,
+		monospace
+	);
+	text-decoration: underline;
+	background: transparent;
+	border: 0;
+	cursor: pointer;
+	margin-inline-start: var(--ui-space-6);
+}
+
+.files {
+	margin: calc(var(--ui-space-6) * -1) calc(var(--ui-space-8) * -1) 0;
+	padding: 0;
+	list-style: none;
+}
+
+.file {
+	block-size: var(--app-size-list-row);
+
+	/* under its folder, past the arrow that opens it */
+	[data-in-tree] > & {
+		padding-inline-start: calc(
+			var(--ui-space-2) + var(--depth) * 0.75rem + var(--ui-space-20)
+		);
+	}
+}
+
+.letter {
+	flex: none;
+	font-weight: 600;
+	font-size: var(--ui-font-size-12);
+	inline-size: 0.75rem;
+
+	&[data-tone='success'] {
+		color: var(--ui-color-success-text);
+	}
+
+	&[data-tone='warning'] {
+		color: var(--ui-color-warning-text);
+	}
+
+	&[data-tone='danger'] {
+		color: var(--ui-color-danger-text);
+	}
+
+	&[data-tone='info'] {
+		color: var(--ui-color-info-text);
+	}
+}
+
+.fileName {
+	flex: 0 1 auto;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.fileFolder {
+	flex: 1;
+	min-inline-size: 0;
+	overflow: hidden;
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-12);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+@container (inline-size >= 78rem) {
+	.root[data-has-commit] {
+		grid-template-rows: minmax(0, 1fr);
+		grid-template-columns:
+			minmax(12rem, 17rem) minmax(0, 1fr)
+			minmax(15rem, 22rem);
+	}
+
+	.detail {
+		border-block-start: 0;
+		border-inline-start: 1px solid var(--app-edge);
+	}
+}
+
+/* with less room, first who and the hash go: the commit chosen says them */
+@container (inline-size < 60rem) {
+	.author,
+	.commit > .hash {
+		display: none;
+	}
+}
+
+@container (inline-size < 44rem) {
+	.root,
+	.root[data-has-commit] {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.branches {
+		display: none;
+	}
+}

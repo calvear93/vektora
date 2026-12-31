@@ -1,0 +1,248 @@
+/* The bubble hangs from its control in the top layer (a Popup): no container clips it. Its
+   box is transparent, without the glass of a Popup, and touches the control (its padding is
+   the gap), so the pointer can travel onto the bubble without the tooltip going away. It
+   grows from its control and shrinks back to it as it fades; next to one just in sight it
+   glides from there instead (tooltip.motion.ts says from where). The box fades and glides,
+   since its own animations are the ones Popup waits for; the bubble inside it is what grows.
+   The way out keeps the way in on its list and goes on top of it: closed half way, nothing
+   jumps. Whoever wraps it may set --ui-tooltip-gap (the distance) and --ui-tooltip-display
+   (none: no bubble here). */
+@layer ui.components {
+	@keyframes appear {
+		from {
+			opacity: 0;
+		}
+	}
+
+	@keyframes grow {
+		from {
+			scale: 0.5;
+		}
+	}
+
+	@keyframes glide {
+		from {
+			opacity: var(--ui-tooltip-from-opacity, 1);
+			translate: var(--ui-tooltip-from, 0 0);
+		}
+	}
+
+	@keyframes vanish {
+		to {
+			opacity: 0;
+		}
+	}
+
+	@keyframes shrink {
+		to {
+			scale: 0.5;
+		}
+	}
+
+	.root {
+		display: inline-flex;
+
+		& > .content {
+			/* a quick spring from half its size, further past its end than the one of the kit:
+			   so small a thing hardly shows 4 % */
+			--ui-tooltip-spring: cubic-bezier(0.54, 1.5, 0.38, 1.11);
+			--ui-tooltip-out: calc(var(--ui-duration-normal) * 0.75);
+
+			display: var(--ui-tooltip-display, block);
+			padding: var(--ui-tooltip-gap, var(--ui-space-6));
+			overflow: visible;
+			background: none;
+			border: 0;
+			box-shadow: none;
+			backdrop-filter: none;
+			animation: appear var(--ui-duration-normal) var(--ui-tooltip-spring)
+				backwards;
+			max-inline-size: min(272px, calc(100vw - 16px));
+
+			&[data-arrow] {
+				padding: var(--ui-tooltip-gap, var(--ui-space-10));
+			}
+
+			&[data-gliding] {
+				animation: glide var(--ui-duration-normal)
+					var(--ui-easing-default) backwards;
+			}
+
+			&[data-leaving] {
+				animation:
+					appear var(--ui-duration-normal) var(--ui-tooltip-spring)
+						backwards,
+					vanish var(--ui-tooltip-out) ease forwards;
+				pointer-events: none;
+			}
+
+			&[data-gliding][data-leaving] {
+				animation:
+					glide var(--ui-duration-normal) var(--ui-easing-default)
+						backwards,
+					vanish var(--ui-tooltip-out) ease forwards;
+			}
+
+			/* asked for by the keyboard, nobody travels onto it: what is under it is pressed */
+			&[data-opened-by='focus'] {
+				pointer-events: none;
+			}
+
+			/* another bubble took over from this one */
+			&[data-handed] {
+				display: none;
+			}
+		}
+	}
+
+	/* of the theme and not against it: clear on a light one, black on a dark one */
+	.root {
+		--ui-tooltip-ground: color-mix(
+			in srgb,
+			var(--ui-color-card) 88%,
+			#ffffff
+		);
+		--ui-tooltip-ink: var(--ui-color-foreground);
+		/* flat: no shadow and no glass, a fine edge tells it apart from what is under it */
+		--ui-tooltip-line: color-mix(
+			in srgb,
+			var(--ui-color-foreground) 24%,
+			var(--ui-tooltip-ground)
+		);
+
+		:root[data-theme='dark'] & {
+			--ui-tooltip-ground: color-mix(
+				in srgb,
+				var(--ui-color-background) 25%,
+				#000000
+			);
+		}
+	}
+
+	.bubble {
+		/* where it touches its control, clear of its own corners: it grows from there, and
+		   the arrow points from there */
+		--ui-tooltip-point: clamp(
+			14px,
+			var(--ui-tooltip-origin, 50%),
+			100% - 14px
+		);
+
+		position: relative;
+		display: block;
+		padding: var(--ui-space-6) var(--ui-space-10);
+		color: var(--ui-tooltip-ink);
+		font-weight: normal;
+		font-size: var(--ui-font-size-12);
+		font-family: var(--ui-font-body);
+		line-height: 1.4;
+		letter-spacing: normal;
+		white-space: normal;
+
+		/* a title may say several lines */
+		&[data-lines] {
+			white-space: pre-line;
+		}
+
+		text-align: center;
+		text-transform: none;
+		overflow-wrap: anywhere;
+		background-color: var(--ui-tooltip-ground);
+		border: 1px solid var(--ui-tooltip-line);
+		border-radius: var(--ui-radius-base);
+		transform-origin: var(--ui-tooltip-point) 100%;
+		animation: grow var(--ui-duration-normal) var(--ui-tooltip-spring)
+			backwards;
+		font-variant-numeric: normal;
+
+		@media (forced-colors: active) {
+			border: 1px solid CanvasText;
+		}
+
+		[data-side='bottom'] > & {
+			transform-origin: var(--ui-tooltip-point) 0;
+		}
+
+		[data-side='left'] > & {
+			transform-origin: 100% var(--ui-tooltip-point);
+		}
+
+		[data-side='right'] > & {
+			transform-origin: 0 var(--ui-tooltip-point);
+		}
+
+		[data-gliding] > & {
+			animation: none;
+		}
+
+		[data-leaving] > & {
+			animation:
+				grow var(--ui-duration-normal) var(--ui-tooltip-spring)
+					backwards,
+				shrink var(--ui-tooltip-out) ease forwards;
+		}
+
+		[data-gliding][data-leaving] > & {
+			animation: shrink var(--ui-tooltip-out) ease forwards;
+		}
+
+		/* the arrow: a square on its corner, half of it out of the edge at the control. Only
+		   that half is drawn: the other would be over the words. With forced colors its two outer sides carry the line of the bubble */
+		[data-arrow] > &:before {
+			position: absolute;
+			background-color: var(--ui-tooltip-ground);
+			border: solid var(--ui-tooltip-line);
+			border-radius: 2px;
+			rotate: 45deg;
+			content: '';
+			inline-size: 9px;
+			block-size: 9px;
+		}
+
+		[data-side='top'] > &:before {
+			border-width: 0 1px 1px 0;
+			clip-path: polygon(
+				calc(100% - 1.5px) 0,
+				100% 0,
+				100% 100%,
+				0 100%,
+				0 calc(100% - 1.5px)
+			);
+			bottom: -5.5px;
+			left: calc(var(--ui-tooltip-point) - 4.5px);
+		}
+
+		[data-side='bottom'] > &:before {
+			border-width: 1px 0 0 1px;
+			clip-path: polygon(0 0, 100% 0, 100% 1.5px, 1.5px 100%, 0 100%);
+			top: -5.5px;
+			left: calc(var(--ui-tooltip-point) - 4.5px);
+		}
+
+		[data-side='left'] > &:before {
+			border-width: 1px 1px 0 0;
+			clip-path: polygon(
+				0 0,
+				100% 0,
+				100% 100%,
+				calc(100% - 1.5px) 100%,
+				0 1.5px
+			);
+			top: calc(var(--ui-tooltip-point) - 4.5px);
+			right: -5.5px;
+		}
+
+		[data-side='right'] > &:before {
+			border-width: 0 0 1px 1px;
+			clip-path: polygon(
+				0 0,
+				1.5px 0,
+				100% calc(100% - 1.5px),
+				100% 100%,
+				0 100%
+			);
+			top: calc(var(--ui-tooltip-point) - 4.5px);
+			left: -5.5px;
+		}
+	}
+}

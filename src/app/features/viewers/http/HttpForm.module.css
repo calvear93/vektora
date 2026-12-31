@@ -1,0 +1,77 @@
+/* what a request is made of, in the parts of its form */
+.stack {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-12);
+	min-block-size: 100%;
+}
+
+.line {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ui-space-8);
+	align-items: center;
+
+	/* a choice takes what it says, not the whole line */
+	& > :first-child {
+		flex: 0 1 14rem;
+		inline-size: 14rem;
+	}
+}
+
+.half {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ui-space-6);
+	min-inline-size: 0;
+}
+
+.caption {
+	font-weight: 600;
+	font-size: var(--ui-font-size-13);
+}
+
+.note {
+	margin: 0;
+	color: var(--ui-color-foreground-soft);
+	font-size: var(--ui-font-size-12);
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+	max-inline-size: 44rem;
+}
+
+.problem {
+	margin: 0;
+	color: var(--ui-color-danger-text);
+	font-size: var(--ui-font-size-12);
+	overflow-wrap: anywhere;
+}
+
+.code {
+	flex: 1;
+	overflow: hidden;
+	border: 1px solid var(--app-edge);
+	border-radius: var(--ui-radius-base);
+	min-block-size: 8rem;
+	block-size: 8rem;
+
+	&:focus-within {
+		border-color: var(--ui-color-ring);
+	}
+}
+
+.save {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto;
+	gap: var(--ui-space-6) var(--ui-space-8);
+	align-items: center;
+}
+
+.wide {
+	grid-column: 1 / -1;
+}
+
+/* what has nothing to do yet keeps its place */
+.hidden {
+	visibility: hidden;
+}

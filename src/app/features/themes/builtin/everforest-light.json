@@ -1,0 +1,51 @@
+{
+	"id": "everforest-light",
+	"ansi": {
+		"black": "#5c6a72",
+		"red": "#f85552",
+		"green": "#8da101",
+		"yellow": "#dfa000",
+		"blue": "#3a94c5",
+		"magenta": "#df69ba",
+		"cyan": "#35a77c",
+		"white": "#939f91",
+		"brightBlack": "#5c6a72",
+		"brightRed": "#f85552",
+		"brightGreen": "#8da101",
+		"brightYellow": "#dfa000",
+		"brightBlue": "#3a94c5",
+		"brightMagenta": "#df69ba",
+		"brightCyan": "#35a77c",
+		"brightWhite": "#f4f0d9"
+	},
+	"colors": {
+		"background": "#fdf6e3",
+		"page": "#fdf6e3",
+		"surface": "#fdf6e3",
+		"foreground": "#5c6a72",
+		"border": "#fdf6e3",
+		"accent": "#93b259",
+		"success": "#8da101",
+		"warning": "#dfa000",
+		"danger": "#f85552",
+		"info": "#35a77c"
+	},
+	"name": "Everforest Light",
+	"syntax": {
+		"comment": "#939f91",
+		"keyword": "#f85552",
+		"string": "#dfa000",
+		"number": "#df69ba",
+		"type": "#3a94c5",
+		"function": "#8da101",
+		"name": "#5c6a72",
+		"meta": "#5c6a72",
+		"invalid": "#f85552",
+		"variable": "#5c6a72",
+		"decorator": "#8da101",
+		"tag": "#f57d26",
+		"attribute": "#dfa000",
+		"operator": "#f57d26"
+	},
+	"type": "light"
+}

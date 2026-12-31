@@ -1,0 +1,28 @@
+.code {
+	padding: 0.1em 0.35em;
+	font-size: 0.9em;
+	font-family: var(--ui-font-mono, ui-monospace, consolas, monospace);
+	background: color-mix(in srgb, var(--ui-color-foreground) 9%, transparent);
+	border-radius: var(--ui-radius-base);
+	overflow-wrap: anywhere;
+}
+
+.strong {
+	font-weight: 700;
+}
+
+.emphasis {
+	font-style: italic;
+}
+
+.link {
+	color: var(--ui-color-link);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+
+	&:focus-visible {
+		border-radius: var(--ui-radius-base);
+		outline: var(--ui-ring-width) solid var(--ui-color-ring);
+	}
+}
