@@ -268,12 +268,7 @@ impl Vault {
         )
         .with("name", self.file.display().to_string());
 
-        fs::write(&draft, text + "\n").map_err(failed)?;
-        fs::rename(&draft, &self.file).map_err(|error| {
-            let _ = fs::remove_file(&draft);
-
-            failed(error)
-        })
+        crate::whole::write(&self.file, &draft, &(text + "\n")).map_err(failed)
     }
 
     /// What the store of the system keeps for a secret; nothing when it keeps none,

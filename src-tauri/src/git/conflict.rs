@@ -193,7 +193,7 @@ pub fn conflict(dir: &Path, path: &str) -> Result<Conflict, String> {
     )?;
     let stages: Vec<Option<Blob>> = blobs(
         &repo,
-        &[1, 2, 3].map(|stage| format!(":{stage}:{path}")).to_vec(),
+        &[1, 2, 3].map(|stage| format!(":{stage}:{path}")),
     )?;
     let current = on_disk(&repo, &path);
     let all = || stages.iter().flatten().chain(current.as_ref());

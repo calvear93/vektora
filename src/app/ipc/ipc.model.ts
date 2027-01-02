@@ -60,6 +60,8 @@ export interface TerminalConfig {
 	commandTools: boolean;
 	/** Pasting an image keeps it as a file and types its path. */
 	pasteImages: boolean;
+	/** A program of a terminal may put a text in the clipboard (OSC 52). */
+	programCopies: boolean;
 	/** Makes the colours of a program readable over the ground of the theme. */
 	readableColors: boolean;
 	/** `webgl` (the GPU: fastest, more memory) or `dom` (lighter, slower). */
@@ -1363,8 +1365,8 @@ export interface TreeUsage {
 export interface Trouble {
 	/** When, in milliseconds since 1970. */
 	at: number;
-	/** A process of the web view that ended, a screen the GPU gave up, or a stop. */
-	kind: 'context' | 'process' | 'stall';
+	/** A process of the web view that ended, a screen the GPU gave up, a stop, or a failure of the core. */
+	kind: 'context' | 'panic' | 'process' | 'stall';
 	detail?: string;
 	/** How long it stood still, in milliseconds. */
 	ms?: number;

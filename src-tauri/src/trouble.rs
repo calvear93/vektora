@@ -4,7 +4,7 @@
 //!
 //! Only what happened and how much was open: never a name, a folder or a text.
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
@@ -19,7 +19,7 @@ const KEPT: usize = 100;
 pub struct Trouble {
     /// When, in milliseconds since 1970.
     pub at: i64,
-    /// `process`, `context` or `stall`.
+    /// `process`, `context`, `stall` or `panic`.
     pub kind: String,
     /// Which process and why, by the names of the system.
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -43,11 +43,44 @@ pub fn list(dir: &Path) -> Vec<Trouble> {
         .collect()
 }
 
+/// Keeps where the program itself failed, which ends it at once with every terminal in it:
+/// the next run tells that it happened. Never what it said: that may have a name or a text.
+pub fn keep_panics(dir: PathBuf) {
+    let usual = std::panic::take_hook();
+
+    std::panic::set_hook(Box::new(move |info| {
+        let _ = note(
+            &dir,
+            Trouble {
+                at: chrono::Utc::now().timestamp_millis(),
+                kind: "panic".into(),
+                detail: info
+                    .location()
+                    .map(|at| place_of(at.file(), at.line()))
+                    .unwrap_or_default(),
+                ..Trouble::default()
+            },
+        );
+
+        usual(info);
+    }));
+}
+
+/// A line of the code by the name of its file: the folder is of who built it.
+fn place_of(file: &str, line: u32) -> String {
+    let name = file.rsplit(['/', '\\']).next().unwrap_or_default();
+
+    format!("{name}:{line}")
+}
+
 /// Keeps one more, and forgets the oldest.
 pub fn note(dir: &Path, trouble: Trouble) -> std::io::Result<()> {
     static WRITING: parking_lot::Mutex<()> = parking_lot::Mutex::new(());
 
-    let _one = WRITING.lock();
+    // a failure while this is held asks for it again: that one is not waited for ever
+    let Some(_one) = WRITING.try_lock_for(std::time::Duration::from_secs(1)) else {
+        return Err(std::io::ErrorKind::WouldBlock.into());
+    };
     let mut all = list(dir);
 
     all.push(Trouble {
@@ -182,6 +215,12 @@ mod tests {
             tabs: Some(15),
             ..Trouble::default()
         }
+    }
+
+    #[test]
+    fn a_failure_is_told_by_its_line_and_not_by_its_folder() {
+        assert_eq!(place_of("src/db/pool.rs", 12), "pool.rs:12");
+        assert_eq!(place_of(r"C:\Users\ana\src\git.rs", 7), "git.rs:7");
     }
 
     #[test]

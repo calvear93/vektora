@@ -1,9 +1,11 @@
 name: checks
 
-# Types, lint and tests, on the three systems: on every push to main, and before a release.
+# Types, lint and tests, on the three systems: on every push to main, on a
+# pull request, and before a release.
 on:
     push:
         branches: [main]
+    pull_request:
     workflow_call:
     workflow_dispatch:
 
@@ -52,5 +54,11 @@ jobs:
               run: bun run test --run src
             # the core is built with the interface inside
             - run: bun run build
+            # on one system: what is only for another is not looked at there
+            - name: Lint of the core
+              if: runner.os == 'Linux'
+              run: |
+                  rustup component add clippy
+                  cargo clippy --locked --lib --bins --manifest-path src-tauri/Cargo.toml -- -D warnings
             - name: Tests of the core
               run: cargo test --locked --lib --manifest-path src-tauri/Cargo.toml

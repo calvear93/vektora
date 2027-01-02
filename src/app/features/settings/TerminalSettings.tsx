@@ -228,6 +228,17 @@ export const ClipboardSettings = () => {
 				/>
 			</SettingsRow>
 			<PastedImages />
+			<SettingsRow
+				hint={texts.programCopiesHint}
+				label={texts.programCopies}
+			>
+				<Switch
+					checked={terminal.programCopies}
+					onChange={(event) =>
+						setTerminal({ programCopies: event.target.checked })
+					}
+				/>
+			</SettingsRow>
 			<SettingsRow hint={texts.claudeFieldHint} label={texts.claudeField}>
 				<Switch
 					checked={terminal.claudeField}

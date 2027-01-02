@@ -933,7 +933,7 @@ fn objects(bridge: &mut Bridge, path: &[Step]) -> Result<Vec<Node>, DbError> {
         .collect();
     let mut routines: Vec<String> = Vec::new();
 
-    for what in [b'P', b'F'] {
+    for what in *b"PF" {
         for row in bridge.maybe(what, &of)? {
             // SQL Server says which one of its group it is
             let name = tree::text(&row, 0);

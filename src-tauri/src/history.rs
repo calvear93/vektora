@@ -354,7 +354,7 @@ impl History {
             })
             .collect();
 
-        files.sort_by(|one, other| other.last.at.cmp(&one.last.at));
+        files.sort_by_key(|one| std::cmp::Reverse(one.last.at));
         files.truncate(FILES_MAX);
         files
     }

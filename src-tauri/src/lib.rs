@@ -75,6 +75,7 @@ pub mod vault;
 pub mod vscode;
 pub mod vscode_user;
 pub mod watch;
+pub mod whole;
 pub mod windows;
 
 use std::collections::HashMap;
@@ -347,6 +348,8 @@ pub fn run() {
             return;
         }
     }
+
+    trouble::keep_panics(config::data_dir());
 
     tauri::Builder::default()
         .manage(AppState::load())

@@ -1,6 +1,6 @@
 {
 	"name": "vektora",
-	"version": "0.3.0",
+	"version": "0.3.1",
 	"description": "Answers what Claude asks from Vektora, and lets Claude show files and changes in it. It does nothing outside its terminals.",
 	"author": { "name": "Vektora" }
 }

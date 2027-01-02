@@ -123,12 +123,10 @@ pub fn state(base: &Path, active: Option<&Path>) -> HomeState {
 fn write_whole(path: &Path, text: &str) -> Result<(), AppError> {
     let half = path.with_extension("tmp");
 
-    std::fs::write(&half, text)
-        .and_then(|()| std::fs::rename(&half, path))
-        .map_err(|error| {
-            AppError::new("home.not_written", format!("{}: {error}", path.display()))
-                .with("name", shown(path))
-        })
+    crate::whole::write(path, &half, text).map_err(|error| {
+        AppError::new("home.not_written", format!("{}: {error}", path.display()))
+            .with("name", shown(path))
+    })
 }
 
 fn copy_all(from: &Path, to: &Path) -> std::io::Result<()> {

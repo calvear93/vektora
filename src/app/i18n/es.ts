@@ -5947,6 +5947,9 @@ export const APP_TEXTS_ES: AppTexts = {
 			'Todo lo de aquí se guarda en este archivo. Solo contiene lo que difiere de los valores por defecto.',
 		longCommandHint:
 			'Un comando que tardó al menos este tiempo marca su pestaña al terminar, con «También terminales simples» activo.',
+		programCopies: 'Los programas pueden copiar',
+		programCopiesHint:
+			'Un programa de la terminal, también por SSH, pone texto en el portapapeles por su cuenta (OSC 52). Si se apaga, espera a que elijas Copiar.',
 		pasteImagesHint:
 			'Al pegar una imagen (una captura) se guarda como archivo y se escribe su ruta, para que una herramienta en la terminal pueda leerla. Se conserva una semana.',
 		rendererHint:
@@ -6012,6 +6015,8 @@ export const APP_TEXTS_ES: AppTexts = {
 			'App: Vektora, su núcleo y su interfaz. Sesiones: lo que se ejecuta en tus terminales.',
 		trouble: {
 			context: () => 'La tarjeta gráfica soltó las terminales',
+			panic: ({ detail = '' }) =>
+				`Falló el núcleo y la aplicación se cerró (${detail})`,
 			process: ({ detail = '' }) =>
 				`Terminó un proceso que la dibuja (${detail.split(' ').slice(0, 2).join(', ')})`,
 			stall: ({ ms = 0 }) =>
