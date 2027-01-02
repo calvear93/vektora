@@ -291,7 +291,7 @@ struct Door {
 }
 
 /// Whether two words are the same, in the same time whatever they share.
-fn is_same(one: &[u8], other: &[u8]) -> bool {
+pub(crate) fn is_same(one: &[u8], other: &[u8]) -> bool {
     one.len() == other.len()
         && one
             .iter()

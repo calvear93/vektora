@@ -6,7 +6,12 @@
  *   PLAYWRIGHT_CORE=<folder> node e2e/typing-check.mjs [url] [--shots <folder>]
  */
 import { checks } from './check.lib.mjs';
-import { showFiles, startTerminal } from './start.lib.mjs';
+import {
+	applySettings,
+	goToSetting,
+	showFiles,
+	startTerminal,
+} from './start.lib.mjs';
 
 await checks(
 	async ({ check, expect, page, shot }) => {
@@ -72,6 +77,93 @@ await checks(
 			await page.keyboard.press('Control+v');
 			await page.waitForTimeout(300);
 			expect(await has('pasted-here'), 'the paste was lost');
+		});
+
+		await check('a paste cannot end itself and go on as typed', async () => {
+			// what the shell is sent: on the screen an escape is not seen
+			await page.evaluate(async () => {
+				const { ipc } = await import('/src/app/ipc/ipc.ts');
+				const core = ipc();
+				const write = core.ptyWrite;
+
+				globalThis.__sent = '';
+				core.ptyWrite = (id, data) => {
+					globalThis.__sent += data;
+
+					return write(id, data);
+				};
+			});
+
+			const sent = () => page.evaluate(() => globalThis.__sent);
+			const evil = (word) => `${word}\u001B[201~after`;
+
+			await page.evaluate(() => document.activeElement?.blur());
+			await page.evaluate(
+				(text) => navigator.clipboard.writeText(text),
+				evil('keys'),
+			);
+			await page.keyboard.press('Control+v');
+			await page.waitForTimeout(300);
+			expect(
+				(await sent()).includes('keys[201~after'),
+				`by the keys: ${JSON.stringify(await sent())}`,
+			);
+
+			// as the system pastes: the event, and not the keys
+			await page.evaluate((text) => {
+				const clipboardData = new DataTransfer();
+
+				clipboardData.setData('text/plain', text);
+				document
+					.querySelector('[data-pane] .xterm-helper-textarea')
+					.dispatchEvent(
+						new ClipboardEvent('paste', {
+							bubbles: true,
+							cancelable: true,
+							clipboardData,
+						}),
+					);
+			}, evil('event'));
+			await page.waitForTimeout(300);
+			expect(
+				(await sent()).includes('event[201~after'),
+				`by the event: ${JSON.stringify(await sent())}`,
+			);
+		});
+
+		await check('a program copies only while it may', async () => {
+			const clipboard = () =>
+				page.evaluate(() => navigator.clipboard.readText());
+			const line = async (text) => {
+				await page.locator('[data-pane]').first().click();
+				// what was left written is sent first
+				await page.keyboard.press('Enter');
+				await page.keyboard.type(text);
+				await page.keyboard.press('Enter');
+				await page.waitForTimeout(400);
+			};
+
+			await line('copy by itself');
+			expect((await clipboard()) === 'by itself', 'it was not copied');
+
+			await page.keyboard.press('Control+,');
+
+			const settings = page.getByRole('dialog', { name: 'Settings' });
+
+			await goToSetting(settings, 'terminal/clipboard');
+			await settings
+				.getByRole('switch', { name: 'Programs may copy' })
+				.click();
+			await shot('program-copies');
+			await applySettings(page);
+			await page.keyboard.press('Escape');
+			await settings.waitFor({ state: 'hidden' });
+
+			await line('copy against my will');
+			expect(
+				(await clipboard()) === 'by itself',
+				`it copied: ${await clipboard()}`,
+			);
 		});
 
 		await check('a field keeps what is written in it', async () => {

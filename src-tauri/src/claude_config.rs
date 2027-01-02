@@ -1115,7 +1115,7 @@ pub fn permissions(access: &HarnessAccess) -> Option<Value> {
         }
     }
 
-    (!held.is_empty()).then(|| Value::Object(held))
+    (!held.is_empty()).then_some(Value::Object(held))
 }
 
 /// The servers of the app a harness is given, as a file of servers writes them.

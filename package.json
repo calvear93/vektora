@@ -1,7 +1,7 @@
 {
 	"$schema": "https://json.schemastore.org/package.json",
 	"name": "vektora",
-	"version": "0.3.0",
+	"version": "0.3.1",
 	"description": "A lightweight terminal and agent workbench built on your own harnesses",
 	"private": true,
 	"type": "module",

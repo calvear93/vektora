@@ -429,6 +429,7 @@ export const createBrowserConfig = (): Config => ({
 		linkOnClick: false,
 		linkPaths: true,
 		pasteImages: true,
+		programCopies: true,
 		readableColors: true,
 		renderer: 'dom',
 		scrollback: 5000,

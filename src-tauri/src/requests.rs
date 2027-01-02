@@ -10,6 +10,8 @@
 use std::io::{BufRead, BufReader, Write};
 use std::net::{Ipv4Addr, SocketAddr, TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::Arc;
 use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
@@ -25,6 +27,8 @@ const INSTANCE_FILE: &str = "instance.json";
 const PATIENCE: Duration = Duration::from_millis(600);
 /// The most a hand-over says: a path and a word.
 const LONGEST: u64 = 8 * 1024;
+/// How many are heard at once.
+const MOST_HEARD: usize = 16;
 
 /// Something the app is asked to do in one of its windows.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -162,19 +166,14 @@ pub fn deliver(app: &AppHandle, request: Request) {
     }
 }
 
-/// A word nobody can guess, from what the system seeds its hashes with.
-pub(crate) fn word() -> String {
-    use std::collections::hash_map::RandomState;
-    use std::hash::{BuildHasher, Hasher};
+/// A word nobody can guess, from the random source of the system. Nothing when it gives
+/// none: a word that could be guessed is worse than no word.
+pub(crate) fn word() -> Option<String> {
+    let mut bytes = [0u8; 32];
 
-    (0..4)
-        .map(|part| {
-            let mut hasher = RandomState::new().build_hasher();
+    getrandom::fill(&mut bytes).ok()?;
 
-            hasher.write_u32(std::process::id() + part);
-            format!("{:016x}", hasher.finish())
-        })
-        .collect()
+    Some(bytes.iter().map(|byte| format!("{byte:02x}")).collect())
 }
 
 /// Writes a file only the person can read: the word in it is what lets another
@@ -205,7 +204,10 @@ pub fn listen(app: &AppHandle, data_dir: &Path) {
     let Ok(port) = listener.local_addr().map(|address| address.port()) else {
         return;
     };
-    let instance = Instance { port, word: word() };
+    let Some(word) = word() else {
+        return;
+    };
+    let instance = Instance { port, word };
     let written = std::fs::create_dir_all(data_dir).is_ok()
         && serde_json::to_string(&instance)
             .ok()
@@ -218,12 +220,39 @@ pub fn listen(app: &AppHandle, data_dir: &Path) {
     let app = app.clone();
 
     std::thread::spawn(move || {
-        for stream in listener.incoming().flatten() {
-            if let Some(request) = heard(stream, &instance.word) {
-                deliver(&app, request);
-            }
-        }
+        let word: Arc<str> = instance.word.into();
+
+        hear_all(&listener, &word, move |request| deliver(&app, request));
     });
+}
+
+/// Hears everyone who comes, each apart: one that says nothing keeps nobody waiting. Past
+/// the most that are heard at once, who comes is let go.
+fn hear_all(
+    listener: &TcpListener,
+    word: &Arc<str>,
+    take: impl Fn(Request) + Clone + Send + 'static,
+) {
+    let hearing = Arc::new(AtomicUsize::new(0));
+
+    for stream in listener.incoming().flatten() {
+        if hearing.fetch_add(1, Ordering::SeqCst) >= MOST_HEARD {
+            hearing.fetch_sub(1, Ordering::SeqCst);
+
+            continue;
+        }
+
+        let (hearing, word, take) = (hearing.clone(), word.clone(), take.clone());
+
+        std::thread::spawn(move || {
+            let request = heard(stream, &word);
+
+            hearing.fetch_sub(1, Ordering::SeqCst);
+            if let Some(request) = request {
+                take(request);
+            }
+        });
+    }
 }
 
 /// What another Vektora said, when it is one of ours and names a folder to open.
@@ -241,7 +270,7 @@ fn heard(stream: TcpStream, word: &str) -> Option<Request> {
 
     let said: HandOver = serde_json::from_str(line.trim()).ok()?;
 
-    if said.word != word {
+    if !crate::ide::is_same(said.word.as_bytes(), word.as_bytes()) {
         return None;
     }
 
@@ -407,6 +436,36 @@ mod tests {
     }
 
     #[test]
+    fn one_that_says_nothing_keeps_nobody_waiting() {
+        let dir = tempfile::tempdir().unwrap();
+        let folder = dir.path().to_string_lossy().into_owned();
+        let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
+        let address = listener.local_addr().unwrap();
+        let (told, heard) = std::sync::mpsc::channel();
+
+        std::fs::write(
+            dir.path().join(INSTANCE_FILE),
+            format!(r#"{{"port":{},"word":"w"}}"#, address.port()),
+        )
+        .unwrap();
+        std::thread::spawn(move || {
+            hear_all(&listener, &"w".into(), move |request| {
+                let _ = told.send(request);
+            });
+        });
+
+        let _silent: Vec<_> = (0..4)
+            .map(|_| TcpStream::connect(address).unwrap())
+            .collect();
+
+        assert!(hand_over(dir.path(), &folder));
+        assert_eq!(
+            heard.recv_timeout(Duration::from_secs(5)).unwrap(),
+            Request::Folder { path: folder }
+        );
+    }
+
+    #[test]
     fn with_no_vektora_running_the_folder_is_not_handed_over() {
         let dir = tempfile::tempdir().unwrap();
 
@@ -448,7 +507,7 @@ mod tests {
 
     #[test]
     fn the_word_is_long_and_not_the_same_twice() {
-        assert_eq!(word().len(), 64);
+        assert_eq!(word().unwrap().len(), 64);
         assert_ne!(word(), word());
     }
 }

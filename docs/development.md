@@ -71,7 +71,7 @@ node e2e/drafts-check.mjs # what Claude wrote to be copied: its buttons, the pre
 node e2e/agents-check.mjs # the agents by state and by harness, in the panel and in their window, on the mocked core
 node e2e/histories-check.mjs # the versions of a file and what was asked to the agents, on the mocked core
 node e2e/language-check.mjs # the language of a file, chosen from the status bar, on the mocked core
-node e2e/typing-check.mjs # what is written goes to the agent, unless a field has the keyboard, on the mocked core
+node e2e/typing-check.mjs # what is written goes to the agent, unless a field has the keyboard; what is pasted cannot end itself, and a program copies only while it may, on the mocked core
 node e2e/diff-check.mjs  # changes taken by blocks and by lines, on the mocked core
 node e2e/merge-check.mjs # a conflict settled, on the mocked core
 node e2e/runtime-real-check.mjs # the Node of a terminal as its PATH changes: starts the app itself (VEKTORA_EXE)
@@ -187,7 +187,7 @@ drive an installed Edge or the app's own web view: no browser is downloaded.
 
 ### Release a version
 
-`checks.yml` runs the types, the lint and the tests on every push to `main`. `release.yml` builds
+`checks.yml` runs the types, the lint and the tests on every push to `main` and on every pull request. `release.yml` builds
 the files of the four systems: by hand (_Run workflow_) it only leaves them in the run, and with a
 tag it publishes them.
 

@@ -362,7 +362,9 @@ impl PageManager {
             .with("name", file.display().to_string()));
         }
 
-        let key = crate::requests::word();
+        let key = crate::requests::word().ok_or_else(|| {
+            crate::error::AppError::from("the system gave nothing to make a key with")
+        })?;
         let base = base_of(&key);
         let url = format!("{base}{}", encoded(rest));
         let shown = root

@@ -205,8 +205,11 @@ Where to start, how to find a thing and where the app tells you something.
   nothing. _Settings › Terminal › Output › Open with a single click_ has it do so, for the files
   below too. What Claude says it has in the background (`2 shells`) always takes a click alone. _Copy_ in the menu of a terminal takes what is
   selected, also what Claude Code selects itself; _Settings › Terminal › Behavior › Copy on select_
-  copies as you select.
-- **The files a program names** (`src/a.ts:12:3`, `a.ts(12,3)`, `"a b.py", line 33`, a path of
+  copies as you select. A program may copy by itself too, one over SSH among them (OSC 52):
+  _Settings › Terminal › Behavior › Programs may copy_ turns it off, and what it copied then waits
+  for _Copy_ in the menu. No program is ever told what the clipboard has.
+- **What you paste is text and nothing else**: the escapes that a page may have hidden in what you
+  copied are taken out, so that none can end the paste and go on as if you had typed it. (`src/a.ts:12:3`, `a.ts(12,3)`, `"a b.py", line 33`, a path of
   git) open with `Ctrl` and a click, at that line; with `Shift` too, beside. They are looked for
   from the folder of the shell and from the one of its repository, and only the ones that are
   there are marked. A folder opens in the file manager, and a right click offers the rest.

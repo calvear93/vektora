@@ -186,6 +186,8 @@ pub fn note_place(window: &tauri::Window, held: &parking_lot::Mutex<Option<Place
 
 /// Whether an address is a page of the app itself: its own scheme and host, or the
 /// development server while the app is built for it.
+// as `matches!` it would lose that the last but one hangs on how the app is built
+#[allow(clippy::match_like_matches_macro)]
 pub fn is_own_page(url: &tauri::Url) -> bool {
     match (url.scheme(), url.host_str()) {
         ("tauri", _) | ("about", _) => true,

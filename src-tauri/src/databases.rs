@@ -133,8 +133,7 @@ impl<'a> Store<'a> {
         if let Some(dir) = self.file.parent() {
             std::fs::create_dir_all(dir).map_err(failed)?;
         }
-        std::fs::write(&beside, text + "\n").map_err(failed)?;
-        std::fs::rename(&beside, &self.file).map_err(failed)
+        crate::whole::write(&self.file, &beside, &(text + "\n")).map_err(failed)
     }
 
     fn kept(&self, id: &str) -> DbResult<Option<Kept>> {

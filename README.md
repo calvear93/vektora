@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-	<img src="https://img.shields.io/badge/version-0.3.0-3f6df0?style=flat" alt="Version 0.3.0" />
+	<img src="https://img.shields.io/badge/version-0.3.1-3f6df0?style=flat" alt="Version 0.3.1" />
 	<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT--0-12b5a6?style=flat" alt="License MIT-0" /></a>
 	<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-30333c?style=flat" alt="Windows 10 and 11" />
 	<img src="https://img.shields.io/badge/Tauri-2-24c8db?style=flat&logo=tauri&logoColor=white" alt="Tauri 2" />

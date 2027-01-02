@@ -1925,6 +1925,20 @@ mod tests {
                 "hook: pre-commit"
             ]
         );
+        for name in [
+            "core.alternateRefsCommand",
+            "gc.recentObjectsHook",
+            "sequence.editor",
+            "trailer.sign.cmd",
+            "trailer.sign.command",
+        ] {
+            setup(dir.path(), &["config", name, "trap"]);
+            assert!(
+                risks(dir.path()).contains(&name.to_lowercase()),
+                "{name} is not asked about"
+            );
+            setup(dir.path(), &["config", "--unset", name]);
+        }
         // what cannot be read counts as a risk
         assert!(!risks(&dir.path().join("no-such-folder")).is_empty());
         // asking ran nothing

@@ -100,6 +100,9 @@ pub struct TerminalConfig {
     /// Pasting an image keeps it as a file and types its path: a program in a
     /// terminal (an AI tool) can then read it.
     pub paste_images: bool,
+    /// A program of a terminal may put a text in the clipboard (OSC 52). Off, what it
+    /// copies waits for the person to copy it.
+    pub program_copies: bool,
     /// The box a person writes to Claude in is edited as any other field: the pointer
     /// and the usual keys select, cut, paste and drag what is in it.
     pub claude_field: bool,
@@ -443,6 +446,7 @@ impl Default for TerminalConfig {
             cursor_style: "block".into(),
             copy_on_select: false,
             paste_images: true,
+            program_copies: true,
             claude_field: true,
             claude_offers: true,
             link_paths: true,
@@ -1914,8 +1918,8 @@ pub fn save(dir: &Path, defaults: &Config, config: &Config) -> Result<(), Config
     let text = serde_json::to_string_pretty(&changes).map_err(|error| failed(error.to_string()))?;
     // written whole beside the file, then renamed: a crash never leaves half a file
     let temporary = dir.join(format!("{CONFIG_FILE}.tmp"));
-    std::fs::write(&temporary, format!("{text}\n")).map_err(|error| failed(error.to_string()))?;
-    std::fs::rename(&temporary, &path).map_err(|error| failed(error.to_string()))?;
+    crate::whole::write(&path, &temporary, &format!("{text}\n"))
+        .map_err(|error| failed(error.to_string()))?;
 
     let schema = serde_json::to_string_pretty(&Config::schema())
         .map_err(|error| failed(error.to_string()))?;

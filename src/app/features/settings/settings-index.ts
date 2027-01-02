@@ -519,6 +519,11 @@ export const settingEntries = (
 				'terminal.pasteImages',
 			],
 			[
+				terminal.programCopies,
+				'clipboard portapapeles copy copiar osc 52 security seguridad',
+				'terminal.programCopies',
+			],
+			[
 				terminal.pasted,
 				'cache caché clipboard portapapeles delete borrar',
 			],

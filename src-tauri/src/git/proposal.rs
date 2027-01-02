@@ -65,7 +65,7 @@ pub fn proposal_lines(answer: &str) -> String {
     let answer = answer.replace("\r\n", "\n");
     let lines: Vec<&str> = answer.lines().collect();
     let is_fence = |line: &&str| line.trim_start().starts_with("```");
-    let Some(start) = lines.iter().position(|line| is_fence(&line)) else {
+    let Some(start) = lines.iter().position(is_fence) else {
         return answer.trim_matches('\n').to_string();
     };
     let end = lines[start + 1..]

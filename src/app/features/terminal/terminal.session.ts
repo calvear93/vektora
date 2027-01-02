@@ -59,7 +59,7 @@ import { type Away, createFollow, movesHistory } from './follow.model.ts';
 import { glideNow } from './glide.ts';
 import { groundAnswer } from './ground-query.model.ts';
 import { inOrder } from './in-order.ts';
-import { insertedText } from './insert.model.ts';
+import { insertedText, pastedText } from './insert.model.ts';
 import { type LastCommand } from './last-command.store.ts';
 import { isNewlineKey, newlineKeys, windowsShellOf } from './newline.model.ts';
 import { clipboardText } from './osc-clipboard.model.ts';
@@ -476,7 +476,7 @@ export class TerminalSession {
 
 		if (isAsked && !(await this.options.events.onManyLines?.(lines)))
 			return;
-		if (!this.isDisposed) this.terminal.paste(text);
+		if (!this.isDisposed) this.terminal.paste(pastedText(text));
 	}
 	/**
 	 * Tells that its process ended. Called by the registry, which hears it from the
@@ -1726,12 +1726,8 @@ export class TerminalSession {
 			(event) => {
 				const pasted = event.clipboardData?.getData('text/plain') ?? '';
 
-				// several lines into a program that runs each as it comes: asked first
-				if (
-					/[\n\r]./u.test(pasted) &&
-					!this.terminal.modes.bracketedPasteMode &&
-					this.options.events.onManyLines
-				) {
+				// never left to xterm, which would paste it with its escapes
+				if (pasted !== '') {
 					event.preventDefault();
 					event.stopPropagation();
 
@@ -1744,8 +1740,7 @@ export class TerminalSession {
 				const image = items
 					.find((item) => item.type === type)
 					?.getAsFile();
-				const hasFiles =
-					pasted === '' && items.some(({ kind }) => kind === 'file');
+				const hasFiles = items.some(({ kind }) => kind === 'file');
 
 				if (!image && !hasFiles) return;
 
@@ -1879,7 +1874,10 @@ export class TerminalSession {
 			if (text) {
 				this.drawn = text;
 				// refused while the window is not the one in front: it stays for the menu
-				void navigator.clipboard.writeText(text).catch(() => undefined);
+				if (this.options.config.programCopies)
+					void navigator.clipboard
+						.writeText(text)
+						.catch(() => undefined);
 			}
 
 			return true;

@@ -5879,6 +5879,9 @@ export const APP_TEXTS_EN = {
 			'Everything here is saved to this file. It only holds what differs from the defaults.',
 		longCommandHint:
 			'A command that took at least this long marks its tab when it ends, with «Plain terminals too» on.',
+		programCopies: 'Programs may copy',
+		programCopiesHint:
+			'A program of a terminal, also one over SSH, puts text in the clipboard by itself (OSC 52). Off, it waits until you choose Copy.',
 		pasteImagesHint:
 			'Pasting an image (a screenshot) keeps it as a file and types its path, so a tool in the terminal can read it. Kept for a week.',
 		rendererHint:
@@ -5945,6 +5948,8 @@ export const APP_TEXTS_EN = {
 			'App: Vektora itself, its core and its interface. Sessions: what runs in your terminals.',
 		trouble: {
 			context: () => 'The graphics card let go of the terminals',
+			panic: ({ detail = '' }: { detail?: string }) =>
+				`The core failed and the app closed (${detail})`,
 			process: ({ detail = '' }: { detail?: string }) =>
 				`A process that draws it ended (${detail.split(' ').slice(0, 2).join(', ')})`,
 			stall: ({ ms = 0 }: { ms?: number }) =>

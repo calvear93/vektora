@@ -86,7 +86,8 @@ pub fn leads_to_network(path: &Path) -> bool {
 const RISKY: &str =
     "^(filter\\..*\\.(clean|smudge|process)|diff\\.(external|.*\\.(command|textconv))|\
 merge\\..*\\.driver|gpg\\.(.*\\.)?(program|defaultkeycommand)|\
-core\\.(sshcommand|hookspath|fsmonitor|gitproxy|askpass|editor|pager)|\
+core\\.(sshcommand|hookspath|fsmonitor|gitproxy|askpass|editor|pager|alternaterefscommand)|\
+sequence\\.editor|gc\\.recentobjectshook|trailer\\..*\\.(cmd|command)|\
 credential\\.(.*\\.)?helper|uploadpack\\..*|receivepack\\..*|alias\\..*|protocol\\..*|\
 hook\\..*\\.command|extensions\\.worktreeconfig|\
 remote\\..*\\.(uploadpack|receivepack|vcs))$";
